@@ -100,8 +100,8 @@ abstract class AbstractFilter implements FilterInterface
     }
 
     /**
-     * Applies a comparison that automatically switches between EQ/NEQ and IN/NOT_IN
-     * depending on the number of values provided.
+     * One value uses EQ or NEQ. Several values use IN or NOT_IN.
+     * EQ and IN are the same comparison; NEQ and NOT_IN are the same comparison.
      *
      * @param array<mixed> $values
      */
@@ -118,13 +118,24 @@ abstract class AbstractFilter implements FilterInterface
             return;
         }
 
+        $isNegated = \in_array($operator, [ComparisonOperator::NEQ, ComparisonOperator::NOT_IN], true);
+        $isEquality = \in_array($operator, [ComparisonOperator::EQ, ComparisonOperator::IN], true);
+
+        if (!$isNegated && !$isEquality) {
+            throw new \InvalidArgumentException(sprintf('%s only accepts EQ, NEQ, IN, NOT_IN, IS_NULL or IS_NOT_NULL. Got "%s".', __METHOD__, $operator->name));
+        }
+
+        if ($values === []) {
+            throw new \InvalidArgumentException(sprintf('%s requires at least one value.', __METHOD__));
+        }
+
         $isSingle = count($values) === 1;
 
         $resolvedOperator = match (true) {
-            $isSingle && $operator === ComparisonOperator::NOT_IN => ComparisonOperator::NEQ,
+            $isSingle && $isNegated => ComparisonOperator::NEQ,
             $isSingle => ComparisonOperator::EQ,
-            $operator === ComparisonOperator::NEQ => ComparisonOperator::NOT_IN,
-            default => $operator,
+            $isNegated => ComparisonOperator::NOT_IN,
+            default => ComparisonOperator::IN,
         };
 
         $this->applyComparison($qb, $field, $paramName, $isSingle ? $values[0] : $values, $resolvedOperator);
