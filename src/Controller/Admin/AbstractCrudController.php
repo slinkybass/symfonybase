@@ -69,7 +69,7 @@ abstract class AbstractCrudController extends EasyAbstractCrudController
 
         if ('' !== $suffix = $this->getPageTitleSuffix()) {
             foreach ([Crud::PAGE_INDEX, Crud::PAGE_NEW, Crud::PAGE_EDIT, Crud::PAGE_DETAIL] as $page) {
-                $crud->setPageTitle($page, $this->translator->trans('page_title.' . $page, [], 'EasyAdminBundle') . $suffix);
+                $crud->setPageTitle($page, $this->translator->trans('page_title.'.$page, [], 'EasyAdminBundle').$suffix);
             }
         }
 
@@ -418,10 +418,10 @@ abstract class AbstractCrudController extends EasyAbstractCrudController
             'class' => 'icon',
             'width' => 16,
             'height' => 16,
-        ]) . ' ' : '';
+        ]).' ' : '';
 
         $tag = '</h3>';
-        $tag .= '<span class="badge badge-sm bg-primary-lt text-primary me-2">' . $icon . htmlspecialchars((string) $text, ENT_QUOTES) . '</span>';
+        $tag .= '<span class="badge badge-sm bg-primary-lt text-primary me-2">'.$icon.htmlspecialchars((string) $text, ENT_QUOTES).'</span>';
         $tag .= '<h3 class="d-none">';
 
         return $tag;
