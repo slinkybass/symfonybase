@@ -5,7 +5,9 @@
 {% set isToMany = field.customOptions.get('associationType') == 'toMany' %}
 
 {% if isToMany %}
-    {% if ea().crud.currentAction == 'index' %}
+    {% if field.value is null or field.value is empty or field.value|length == 0 %}
+        {{ include(ea().templatePath('label/empty')) }}
+    {% elseif ea().crud.currentAction == 'index' %}
         <a data-bs-toggle="modal" data-bs-target="#info-{{ field.uniqueId }}" role="button">
             <span class="badge badge-outline text-primary">{{ field.value|length }}</span>
         </a>
