@@ -267,7 +267,12 @@ export function createEditor(el, opts = editorOptsFromElement(el)) {
         ...opts,
         target: el,
         setup: (editor) => {
-            editor.on("init", () => applyEditorContentTheme(editor));
+            editor.on("init", () => {
+                applyEditorContentTheme(editor);
+                // TinyMCE autoresize can lock onto a wrong chrome height on first
+                // paint and then skip later mceAutoResize when contentHeight is unchanged.
+                scheduleAutoresize(editor);
+            });
         },
     });
 }
@@ -285,6 +290,78 @@ export function bindThemeSync() {
         attributes: true,
         attributeFilter: ["data-bs-theme"],
     });
+    // Editors in inactive Bootstrap/EA tabs init with a collapsed height.
+    document.addEventListener("shown.bs.tab", (event) => {
+        const trigger = event.target;
+        if (!(trigger instanceof Element)) {
+            return;
+        }
+        const selector = trigger.getAttribute("data-bs-target") || trigger.getAttribute("href");
+        if (!selector || !selector.startsWith("#")) {
+            return;
+        }
+        const pane = document.querySelector(selector);
+        if (!pane) {
+            return;
+        }
+        pane.querySelectorAll(`textarea[${ATTR.PLUGIN}]`).forEach((textarea) => {
+            const editor = tinymce.get(textarea.id);
+            if (editor) {
+                scheduleAutoresize(editor);
+            }
+        });
+    });
+}
+
+/** Re-measure after paint (and on tab show). Bypasses TinyMCE's skip-if-same-contentHeight. */
+function scheduleAutoresize(editor) {
+    if (!editor.plugins?.autoresize) {
+        return;
+    }
+    const run = () => {
+        if (!editor.removed) {
+            resizeEditorToContent(editor);
+        }
+    };
+    requestAnimationFrame(() => {
+        requestAnimationFrame(run);
+    });
+}
+
+/**
+ * Set container height from document offsetHeight + editor chrome.
+ * Prefer offsetHeight over scrollHeight: the latter grows with the iframe.
+ */
+function resizeEditorToContent(editor) {
+    const doc = editor.getDoc();
+    const body = editor.getBody();
+    const container = editor.getContainer();
+    const contentArea = editor.getContentAreaContainer();
+    if (!doc || !body || !container || !contentArea) {
+        return;
+    }
+
+    const html = doc.documentElement;
+    editor.dom.setStyles(html, { height: "auto", "min-height": 0 });
+    editor.dom.setStyles(body, { "min-height": "inherit" });
+
+    const marginTop = Number.parseInt(editor.dom.getStyle(html, "margin-top", true) || "0", 10) || 0;
+    const marginBottom = Number.parseInt(editor.dom.getStyle(html, "margin-bottom", true) || "0", 10) || 0;
+    const bottomMargin = Number(editor.options.get("autoresize_bottom_margin")) || 0;
+    const contentHeight = html.offsetHeight + marginTop + marginBottom + bottomMargin;
+    const chrome = Math.max(0, container.offsetHeight - contentArea.offsetHeight);
+    const minHeight = Number(editor.options.get("min_height")) || 100;
+    const maxHeight = editor.options.get("max_height");
+
+    let height = Math.max(minHeight, contentHeight + chrome);
+    let atMax = false;
+    if (maxHeight && height > maxHeight) {
+        height = maxHeight;
+        atMax = true;
+    }
+
+    body.style.overflowY = atMax ? "" : "hidden";
+    editor.dom.setStyle(container, "height", `${height}px`);
 }
 
 function defaultLanguage() {
