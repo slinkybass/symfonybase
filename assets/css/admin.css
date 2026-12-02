@@ -2,9 +2,21 @@
    EasyAdmin
    ----------------------------------------------------------------------------- */
 
+/* Table row default action */
 .table tr[data-default-action-url] {
     cursor: pointer;
 }
 .table tr[data-default-action-url] td.actions {
     cursor: default;
+}
+
+/* Collection accordion */
+.field-collection .accordion-button .form-collection-item-collapse-marker {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+.field-collection .accordion-button:not(.collapsed) .form-collection-item-collapse-marker {
+    transform: rotate(90deg);
 }

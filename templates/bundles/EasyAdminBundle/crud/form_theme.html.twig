@@ -274,11 +274,9 @@
     {% endfor %}
 {% endblock ea_filters_widget %}
 
-{# Same shape as EA stock (`empty collection-empty` + label/empty); badge comes from our Tabler `label/empty` override. JS swaps `.collection-empty` on first add. #}
+{# Hook only: EA never restores the empty badge after delete, so keep blank. JS swaps `.collection-empty` on first add. #}
 {% block empty_collection %}
-    <div class="empty collection-empty mb-3">
-        {{ include(ea().templatePath('label/empty')) }}
-    </div>
+    <div class="collection-empty"></div>
 {% endblock empty_collection %}
 
 {% block collection_entry_row %}
@@ -302,8 +300,8 @@
             {% endif %}
         {% else %}
             <div class="accordion-item">
-                {# h2 + collapse-marker: same contract as EA stock (a11y / CSS hook); icons & delete stay Tabler. #}
-                <h2 class="accordion-header">
+                {# div (not EA's h2): avoids Tabler h2 font-size inheritance; collapse-marker + icons stay Tabler. #}
+                <div class="accordion-header">
                     <button class="accordion-button {{ render_expanded ? '' : 'collapsed' }}" type="button" data-bs-toggle="collapse" data-bs-target="#{{ id }}-contents">
                         <twig:ea:Icon name="chevron-right" class="form-collection-item-collapse-marker" />
                         {{ value|ea_as_string(to_string_method)|default('#' ~ form.vars.name) }}
@@ -311,7 +309,7 @@
                     {% if allows_deleting_items and not disabled %}
                         {{ delete_item_button }}
                     {% endif %}
-                </h2>
+                </div>
                 <div id="{{ id }}-contents" class="accordion-collapse collapse {{ render_expanded ? 'show' }}">
                     <div class="accordion-body">
                         {# No extra .row: form_widget_compound already adds .row for Tabler cols #}
