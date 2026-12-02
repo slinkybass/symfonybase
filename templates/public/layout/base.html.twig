@@ -12,7 +12,25 @@
         <meta charset="UTF-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
-        <title>{{ appConfig.appName }} - {% block page_title %}{% endblock %}</title>
+        {% set page_title_text %}{% block page_title %}{% endblock %}{% endset %}
+        <title>{{ appConfig.appName }} - {{ page_title_text|striptags|trim }}</title>
+        {% block page_robots %}{% endblock %}
+        {% block page_description %}
+            {% if appConfig.appDescription %}
+                <meta name="description" content="{{ appConfig.appDescription }}">
+            {% endif %}
+        {% endblock %}
+        {% block page_open_graph %}
+            {% set og_title = page_title_text|striptags|trim %}
+            {% set og_title = og_title ? appConfig.appName ~ ' - ' ~ og_title : appConfig.appName %}
+            <meta property="og:title" content="{{ og_title }}">
+            {% if appConfig.appDescription %}
+                <meta property="og:description" content="{{ appConfig.appDescription }}">
+            {% endif %}
+            {% if appConfig.appLogo %}
+                <meta property="og:image" content="{{ absolute_url(appConfig.appLogo) }}">
+            {% endif %}
+        {% endblock %}
         {% block head_favicon %}
             <link rel="shortcut icon" href="{{ asset(appConfig.appFavicon) }}">
         {% endblock %}

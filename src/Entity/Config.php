@@ -30,9 +30,6 @@ class Config
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $appDescription = null;
 
-    #[ORM\Column(type: Types::TEXT, nullable: true)]
-    private ?string $appKeywords = null;
-
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $appTimezone = null;
 
@@ -126,18 +123,6 @@ class Config
     public function setAppDescription(?string $appDescription): static
     {
         $this->appDescription = $appDescription;
-
-        return $this;
-    }
-
-    public function getAppKeywords(): ?string
-    {
-        return $this->appKeywords;
-    }
-
-    public function setAppKeywords(?string $appKeywords): static
-    {
-        $this->appKeywords = $appKeywords;
 
         return $this;
     }

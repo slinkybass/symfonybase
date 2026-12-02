@@ -5,6 +5,10 @@
 {% block page_class 'page-center' %}
 {% block page_title %}{{ page_title is defined ? page_title|raw : (ea() ? ea().dashboardTitle|raw : '') }}{% endblock %}
 
+{% block page_robots %}
+    <meta name="robots" content="noindex, nofollow">
+{% endblock %}
+
 {% block header %}{% endblock %}
 
 {% block page_body %}

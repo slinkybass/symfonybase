@@ -49,7 +49,6 @@ final readonly class ConfigService
             $config->appLogo = $dbConfig->getAppLogo() ?? $config->appLogo;
             $config->appFavicon = $dbConfig->getAppFavicon() ?? $config->appFavicon;
             $config->appDescription = $dbConfig->getAppDescription() ?? $config->appDescription;
-            $config->appKeywords = $dbConfig->getAppKeywords() ?? $config->appKeywords;
             $config->appTimezone = $dbConfig->getAppTimezone() ?? $config->appTimezone;
             $config->enablePublic = $dbConfig->isEnablePublic() ?? $config->enablePublic;
             $config->enableResetPassword = $dbConfig->isEnableResetPassword() ?? $config->enableResetPassword;

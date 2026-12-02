@@ -72,12 +72,7 @@ class SettingsCrudController extends AbstractCrudController
             ->setColumns(6);
         $appDescription = FieldGenerator::textarea('appDescription')
             ->setLabel($this->transEntityField('appDescription'))
-            ->displayIf($isEnablePublic)
-            ->setColumns(6);
-        $appKeywords = FieldGenerator::textarea('appKeywords')
-            ->setLabel($this->transEntityField('appKeywords'))
-            ->displayIf($isEnablePublic)
-            ->setColumns(6);
+            ->displayIf($isEnablePublic);
 
         /*** Privacy ***/
         $privacyPanel = FieldGenerator::panel($this->transEntitySection('privacy'))
@@ -98,7 +93,6 @@ class SettingsCrudController extends AbstractCrudController
         yield $appTimezone;
         yield $senderEmail;
         yield $appDescription;
-        yield $appKeywords;
         yield $privacyPanel;
         yield $privacyText;
         yield $cookiesText;

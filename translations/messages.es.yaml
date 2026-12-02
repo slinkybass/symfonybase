@@ -76,7 +76,6 @@ entities:
       appLogo: Logo
       appFavicon: Icono
       appDescription: Descripción
-      appKeywords: Palabras clave
       appTimezone: Zona horaria
       senderEmail: Email que enviará los correos electrónicos
       privacyText: Texto de política y privacidad

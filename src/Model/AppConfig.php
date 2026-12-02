@@ -14,7 +14,6 @@ final class AppConfig
     public ?string $appLogo = null;
     public ?string $appFavicon = null;
     public string $appDescription = 'Created with Symfony';
-    public string $appKeywords = 'symfony, application';
     public string $appTimezone = 'Europe/Madrid';
     public bool $enablePublic = false;
     public bool $enableResetPassword = false;

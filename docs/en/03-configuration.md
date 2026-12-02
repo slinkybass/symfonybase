@@ -12,7 +12,7 @@ Config (Doctrine entity) ──► ConfigService ──► AppConfig (DTO, cache
 
 Single configuration row stored in the `config` table (`src/Entity/Config.php`). Holds:
 
-- App identity: `appName`, `appColor`, `appLogo`, `appFavicon`, `appDescription`, `appKeywords`, `appTimezone`, `senderEmail`.
+- App identity: `appName`, `appColor`, `appLogo`, `appFavicon`, `appDescription`, `appTimezone`, `senderEmail`.
 - Public-area toggles: `enablePublic`, `enableResetPassword`, `enableRegister`, `enableCookies`.
 - `roleDefaultRegister` — `ManyToOne` to `Role` used when a public visitor registers.
 - Free HTML blocks: `privacyText`, `cookiesText`.
@@ -21,7 +21,7 @@ Logically a singleton; resolved through `ConfigRepository::filterFirst()`.
 
 The settings UI is split between two CRUD controllers that target the same entity:
 
-- `SettingsCrudController` — branding (name, color, logo, favicon, timezone, sender, description, keywords, privacy text, cookies text).
+- `SettingsCrudController` — branding (name, color, logo, favicon, timezone, sender, description, privacy text, cookies text).
 - `ConfigCrudController` — feature toggles (public area, register, reset password, cookies, default register role).
 
 Both force a single existing record (denied `NEW` when one exists) and redirect after save to the detail view.
