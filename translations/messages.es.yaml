@@ -1,5 +1,7 @@
 app:
   messages:
+    success: Los cambios se han guardado correctamente.
+    error: Ha ocurrido un error.
     userDeactivated: Tu cuenta está desactivada.
     userUnverified: Tu cuenta de correo electrónico no está confirmada. Por favor revisa tu bandeja de entrada y haz click en el enlace que te hemos enviado.
     resetPasswordRequestSent: Se acaba de enviar un email que contiene un enlace que puede usar para restablecer su contraseña. Si no recibe este email, revise en la carpeta de SPAM.
@@ -7,6 +9,7 @@ app:
     verifySended: Se acaba de enviar un email que contiene un enlace que debe usar para verificar su dirección de correo electrónico. Si no recibe este email, revise en la carpeta de SPAM.
     verifyDone: Se ha realizado la confirmación de email correctamente. Puede iniciar sesión.
     registerMissingDefaultRole: El registro no está disponible en este momento. Contacte con el administrador.
+    profileDeleted: Tu cuenta se ha cerrado.
 admin:
   home:
     title: Inicio
@@ -20,6 +23,15 @@ public:
     title: Política de privacidad
   cookies:
     title: Política de cookies
+  profile:
+    title: Mi perfil
+    account: Mi cuenta
+    password: Cambiar contraseña
+    passwordIntro: Introduce tu contraseña actual y elige una nueva.
+    currentPassword: Contraseña actual
+    delete: Borrar cuenta
+    deleteIntro: Tu cuenta se desactivará y se cerrará la sesión. No podrás volver a entrar con este usuario.
+    deleteBtn: Borrar mi cuenta
   login:
     register: ¿Aún no tienes cuenta?
     registerLink: Regístrate

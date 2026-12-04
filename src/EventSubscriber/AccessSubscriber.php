@@ -10,7 +10,7 @@ use Symfony\Component\Routing\RouterInterface;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 /**
- * Request-time access rules: public/auth/register/reset/privacy/cookies routes vs `AppConfig` and authentication.
+ * Request-time access rules: public/auth/register/reset/profile/privacy/cookies routes vs `AppConfig` and authentication.
  *
  * Runs only on the main request (priority 7). Extend the route name constants when adding routes under the same policy.
  */
@@ -30,6 +30,11 @@ final class AccessSubscriber
         'reset_password_request',
         'reset_password_request_sent',
         'reset_password',
+    ];
+    private const PROFILE_ROUTES = [
+        'profile',
+        'profile_password',
+        'profile_delete',
     ];
     private const PRIVACY_ROUTE = 'privacy';
     private const COOKIES_ROUTE = 'cookies';
@@ -83,6 +88,12 @@ final class AccessSubscriber
             if ($isLogged) {
                 $redirect = $this->router->generate('home');
             } elseif (!$config->enableResetPassword) {
+                $redirect = $this->router->generate('login');
+            }
+        } elseif (in_array($routeName, self::PROFILE_ROUTES, true)) {
+            if ($isAdmin) {
+                $redirect = $this->router->generate('admin');
+            } elseif (!$isLogged) {
                 $redirect = $this->router->generate('login');
             }
         } elseif ($routeName === self::PRIVACY_ROUTE) {

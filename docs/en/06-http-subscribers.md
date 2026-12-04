@@ -49,6 +49,7 @@ The Artgris config matrix:
 | `LOGIN_ROUTES`    | `login`                                                                   | Logged-in users → `home`                                                   |
 | `REGISTER_ROUTES` | `register`, `verify`                                                      | Logged-in → `home`; otherwise requires `enableRegister`                    |
 | `RESET_ROUTES`    | `reset_password_request`, `reset_password_request_sent`, `reset_password` | Logged-in → `home`; otherwise requires `enableResetPassword`               |
+| `PROFILE_ROUTES`  | `profile`, `profile_password`, `profile_delete`                           | Admins → `admin`; anonymous → `login`                                      |
 | `PRIVACY_ROUTE`   | `privacy`                                                                 | Visible only when `appConfig.privacyText` is non-empty                     |
 | `COOKIES_ROUTE`   | `cookies`                                                                 | Visible only when `appConfig.enableCookies` and `cookiesText` is non-empty |
 

@@ -1,0 +1,43 @@
+{% extends 'public/profile/layout.html.twig' %}
+
+{% set section = 'account' %}
+
+{% block page_title %}
+    {{ 'public.profile.account'|trans }}
+{% endblock %}
+
+{% block profile_content %}
+    {{ form_start(form) }}
+        <div class="card-body">
+            <h2 class="mb-4">
+                <twig:ux:icon class="icon" name="tabler:user" /> {{ 'public.profile.account'|trans }}
+            </h2>
+
+            <div class="row align-items-center">
+                <div class="col-auto">
+                    <twig:UserAvatar :user="app.user" size="xl" />
+                </div>
+            </div>
+
+            <div class="row g-3 mt-1">
+                {{ form_row(form.name) }}
+                {{ form_row(form.lastname) }}
+                {{ form_row(form.email) }}
+                {{ form_row(form.phone) }}
+                {{ form_row(form.birthdate) }}
+                {{ form_row(form.gender) }}
+            </div>
+        </div>
+        <div class="card-footer bg-transparent mt-auto">
+            <div class="btn-list justify-content-end">
+                <button type="submit" class="btn btn-success">
+                    <twig:ux:icon class="icon" name="tabler:device-floppy" /> {{ 'action.save'|trans({}, 'EasyAdminBundle') }}
+                </button>
+            </div>
+        </div>
+    {{ form_end(form) }}
+{% endblock %}
+
+{% block profile_js %}
+    {{ importmap('form-type-date') }}
+{% endblock %}

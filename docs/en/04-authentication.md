@@ -70,6 +70,12 @@ The flow in `AuthController`:
 3. `resetPasswordRequestSent` — relies on `getTokenObjectFromSession()` and shows `app.messages.resetPasswordRequestSent`.
 4. `resetPassword/{token}` — validates the token, builds `ChangePasswordForm`, hashes the new password, removes the request, and redirects to `login` with a success flash.
 
+## Profile
+
+`ProfileController` (`/profile`) is the signed-in account on the public site. An administrator is redirected to `admin` (their record stays in EasyAdmin). Without a session, to `login`.
+
+Email verification stays registration-only: changing the email on the profile is a normal field save, same as in the admin User CRUD. Closing the account sets `active = false` instead of deleting the row, because `ResetPasswordRequest` has no cascade delete and `InactiveUserSubscriber` already kicks inactive accounts out. Password change and account closure are unavailable while impersonating.
+
 ## Related services
 
 - `App\Repository\UserRepository` implements `PasswordUpgraderInterface` so Symfony can rehash passwords transparently.

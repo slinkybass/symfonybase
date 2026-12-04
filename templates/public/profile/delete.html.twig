@@ -1,0 +1,33 @@
+{% extends 'public/profile/layout.html.twig' %}
+
+{% set section = 'delete' %}
+
+{% block page_title %}
+    {{ 'public.profile.delete'|trans }}
+{% endblock %}
+
+{% block profile_content %}
+    {{ form_start(form) }}
+        <div class="card-body">
+            <h2 class="mb-4">
+                <twig:ux:icon class="icon" name="tabler:trash" /> {{ 'public.profile.delete'|trans }}
+            </h2>
+            <p class="card-subtitle">{{ 'public.profile.deleteIntro'|trans }}</p>
+
+            <div class="row g-3 mt-1">
+                {{ form_row(form.currentPassword) }}
+            </div>
+        </div>
+        <div class="card-footer bg-transparent mt-auto">
+            <div class="btn-list justify-content-end">
+                <button type="submit" class="btn btn-danger">
+                    <twig:ux:icon class="icon" name="tabler:trash" /> {{ 'public.profile.deleteBtn'|trans }}
+                </button>
+            </div>
+        </div>
+    {{ form_end(form) }}
+{% endblock %}
+
+{% block profile_js %}
+    {{ importmap('form-type-password') }}
+{% endblock %}

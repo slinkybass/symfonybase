@@ -90,6 +90,7 @@
                                     </div>
                                 {% endif %}
                                 {# User menu / Login button #}
+                                {% if not is_granted('ROLE_ADMIN') or is_granted('IS_IMPERSONATOR') %}
                                 <div class="nav-item {% if is_granted('IS_AUTHENTICATED') %}dropdown{% endif %}">
                                     {% if is_granted('IS_AUTHENTICATED') %}
                                         <a href="#" class="nav-link" data-bs-toggle="dropdown" title="{{ app.user }}">
@@ -97,6 +98,10 @@
                                             <div class="d-none d-md-block ps-2">{{ app.user }}</div>
                                         </a>
                                         <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                                            <a href="{{ path('profile') }}" class="dropdown-item">
+                                                <twig:ux:icon class="icon dropdown-item-icon" name="tabler:user" />
+                                                <span class="action-label">{{ 'public.profile.title'|trans }}</span>
+                                            </a>
                                             {% if is_granted('IS_IMPERSONATOR') %}
                                                 <a href="{{ impersonation_exit_path(path('home')) }}" class="dropdown-item">
                                                     <twig:ux:icon class="icon dropdown-item-icon" name="tabler:user-x" />
@@ -116,6 +121,7 @@
                                         </a>
                                     {% endif %}
                                 </div>
+                                {% endif %}
                             </div>
                             {# Main Menu #}
                             <div id="navbarHeader" class="navbar-collapse collapse">
