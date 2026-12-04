@@ -25,30 +25,16 @@
                         </a>
                     </h2>
                     <div class="row">
-                        <div class="col-md-6">
-                            {{ form_row(form.name) }}
-                        </div>
-                        <div class="col-md-6">
-                            {{ form_row(form.lastname) }}
-                        </div>
-                        <div class="col-md-6">
-                            {{ form_row(form.email) }}
-                        </div>
-                        <div class="col-md-6">
-                            {{ form_row(form.phone) }}
-                        </div>
-                        <div class="col-md-6">
-                            {{ form_row(form.birthdate) }}
-                        </div>
-                        <div class="col-md-6">
-                            {{ form_row(form.gender) }}
-                        </div>
+                        {{ form_row(form.name) }}
+                        {{ form_row(form.lastname) }}
+                        {{ form_row(form.email) }}
+                        {{ form_row(form.phone) }}
+                        {{ form_row(form.birthdate) }}
+                        {{ form_row(form.gender) }}
                         <div class="col-12">
                             {{ form_row(form.plainPassword) }}
                         </div>
-                        <div class="col-12">
-                            {{ form_row(form.acceptTerms) }}
-                        </div>
+                        {{ form_row(form.acceptTerms) }}
                     </div>
                     <div class="form-footer">
                         <div class="row gap-2">

@@ -131,16 +131,16 @@
     {% set isRepeated = parent_ea_field and parent_ea_field.formType == "Symfony\\Component\\Form\\Extension\\Core\\Type\\RepeatedType" %}
     {% set field = isRepeated ? parent_ea_field : ea_field %}
     {# Parent repeated_row already applies field.columns; children split that slot in half.
-       FormGenerator passes columns via row_attr data-ea-columns. #}
+       FormGenerator puts columns on row_attr.class; do not wrap again. #}
     {% if isRepeated %}
         {% set column_class = 'col-md-6' %}
     {% elseif field is not null %}
         {% set column_class = field.columns ?? field.defaultColumns ?? '' %}
     {% else %}
-        {% set column_class = row_attr['data-ea-columns']|default('') %}
+        {% set column_class = '' %}
     {% endif %}
 
-    <div class="{{ column_class }}">
+    {% if column_class %}<div class="{{ column_class }}">{% endif %}
         {%- set row_class = row_class|default(row_attr.class|default('mb-3')) -%}
         <div {% with {attr: row_attr|merge({class: (row_class ~ ((not compound or force_error|default(false)) and not valid ? ' has-error'))|trim})} %}{{ block('attributes') }}{% endwith %}>
             {{- form_label(form) -}}
@@ -191,10 +191,10 @@
                 {{- form_errors(form) -}}
             </div>
         </div>
-    </div>
+    {% if column_class %}</div>{% endif %}
 
-    {# EasyAdmin: flex-fill when columns were not set explicitly. FormGenerator: when data-ea-columns is empty. #}
-    {% if not isRepeated and (field is not null ? field.columns|default(null) is null : column_class is empty) %}
+    {# EasyAdmin: flex-fill when columns were not set explicitly. FormGenerator: columns are on row_attr.class. #}
+    {% if not isRepeated and (field is not null ? field.columns|default(null) is null : 'col-' not in (row_attr.class|default(''))) %}
         <div class="flex-fill"></div>
     {% endif %}
 {% endblock form_row %}

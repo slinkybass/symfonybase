@@ -41,10 +41,11 @@ class FormGenerator
                 $options['attr'] = array_merge($options['attr'] ?? [], $htmlAttributes);
             }
 
-            // EasyAdmin reads columns from FieldDto; outside CRUD pass them for the form theme.
+            // EasyAdmin CRUD reads columns from FieldDto. Outside CRUD, map them onto the row class
+            // so bootstrap_5_layout can place the field in the grid without Twig col wrappers.
             $columns = $fieldDto->getColumns() ?? $fieldDto->getDefaultColumns();
             if ($columns) {
-                $options['row_attr']['data-ea-columns'] = $columns;
+                $options['row_attr']['class'] = trim(($options['row_attr']['class'] ?? 'mb-3').' '.$columns);
             }
 
             if ($entityClass) {

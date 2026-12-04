@@ -38,27 +38,27 @@ class RegistrationForm extends AbstractType
                 ->setLabel('entities.user.fields.name')
                 ->setPlaceholder('entities.user.fields.name')
                 ->setHtmlAttribute('autofocus', true)
-                ->setColumns(2),
+                ->setColumns(6),
             FieldGenerator::text('lastname')
                 ->setLabel('entities.user.fields.lastname')
                 ->setPlaceholder('entities.user.fields.lastname')
-                ->setColumns(3),
+                ->setColumns(6),
             FieldGenerator::email('email')
                 ->setLabel('entities.user.fields.email')
                 ->setPlaceholder('entities.user.fields.email')
-                ->setColumns(4),
+                ->setColumns(6),
             FieldGenerator::phone('phone')
                 ->setLabel('entities.user.fields.phone')
                 ->setPlaceholder('entities.user.fields.phone')
-                ->setColumns(3),
+                ->setColumns(6),
             FieldGenerator::date('birthdate')
                 ->setLabel('entities.user.fields.birthdate')
                 ->setPlaceholder('entities.user.fields.birthdate')
-                ->setColumns(2),
+                ->setColumns(6),
             FieldGenerator::enum('gender')
                 ->setLabel('entities.user.fields.gender')
                 ->setPlaceholder('entities.user.fields.gender')
-                ->setColumns(2),
+                ->setColumns(6),
             FieldGenerator::password('plainPassword')
                 ->isRepeated()
                 ->renderSwitch()
@@ -72,7 +72,8 @@ class RegistrationForm extends AbstractType
             FieldGenerator::switch('acceptTerms')
                 ->setLabel($termsLabel)
                 ->setFormTypeOption('label_html', true)
-                ->isMapped(false),
+                ->isMapped(false)
+                ->setColumns(12),
         ], User::class);
     }
 
