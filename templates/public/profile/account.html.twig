@@ -16,13 +16,8 @@
                 {{ 'public.profile.account'|trans }}
             </h2>
 
-            <div class="row align-items-center">
-                <div class="col-auto">
-                    <twig:UserAvatar :user="app.user" size="xl" />
-                </div>
-            </div>
-
-            <div class="row g-3 mt-1">
+            <div class="row g-3">
+                {{ form_row(form.avatar) }}
                 {{ form_row(form.name) }}
                 {{ form_row(form.lastname) }}
                 {{ form_row(form.email) }}

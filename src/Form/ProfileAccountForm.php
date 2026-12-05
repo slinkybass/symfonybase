@@ -9,7 +9,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
- * Personal data a signed-in user may change (same fields as registration, without password or terms).
+ * Personal data a signed-in user may change (registration fields plus avatar, without password or terms).
  */
 class ProfileAccountForm extends AbstractType
 {
@@ -21,6 +21,10 @@ class ProfileAccountForm extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $this->formGenerator->getFormBuilder($builder, [
+            FieldGenerator::userAvatar('avatar')
+                ->setLabel('entities.user.fields.avatar')
+                ->displayFileManager(false)
+                ->setColumns(12),
             FieldGenerator::text('name')
                 ->setLabel('entities.user.fields.name')
                 ->setPlaceholder('entities.user.fields.name')
