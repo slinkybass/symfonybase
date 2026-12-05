@@ -3,6 +3,8 @@ twig:
     form_themes:
         - bootstrap_5_layout.html.twig
         - form/plugins_layout.html.twig
+        - '@ArkounayUxCollection/ux_collection_form_theme.html.twig'
+        - '@ArkounayUxMedia/ux_media_form_theme.html.twig'
     globals:
         locales: '%locales%'
 
