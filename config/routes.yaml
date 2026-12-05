@@ -13,7 +13,7 @@ controllers:
 artgris_bundle_file_manager:
     resource: "@ArtgrisFileManagerBundle/Controller"
     type: attribute
-    prefix: /media
+    prefix: /file-manager
 ux_media:
     resource: "@ArkounayUxMediaBundle/Controller"
     type: attribute
