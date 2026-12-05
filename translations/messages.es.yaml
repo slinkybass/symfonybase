@@ -3,13 +3,12 @@ app:
     success: Los cambios se han guardado correctamente.
     error: Ha ocurrido un error.
     userDeactivated: Tu cuenta está desactivada.
-    userUnverified: Tu cuenta de correo electrónico no está confirmada. Por favor revisa tu bandeja de entrada y haz click en el enlace que te hemos enviado.
-    resetPasswordRequestSent: Se acaba de enviar un email que contiene un enlace que puede usar para restablecer su contraseña. Si no recibe este email, revise en la carpeta de SPAM.
-    resetPasswordDone: Se ha realizado el cambio de contraseña correctamente. Puede iniciar sesión.
-    verifySended: Se acaba de enviar un email que contiene un enlace que debe usar para verificar su dirección de correo electrónico. Si no recibe este email, revise en la carpeta de SPAM.
-    verifyDone: Se ha realizado la confirmación de email correctamente. Puede iniciar sesión.
-    registerMissingDefaultRole: El registro no está disponible en este momento. Contacte con el administrador.
-    profileDeleted: Tu cuenta se ha cerrado.
+    userUnverified: Tu cuenta de email no está confirmada. Revisa tu bandeja de entrada y haz clic en el enlace que te hemos enviado.
+    resetPasswordRequestSent: Te hemos enviado un email con un enlace para restablecer tu contraseña. Si no lo recibes, revisa la carpeta de spam.
+    resetPasswordDone: La contraseña se ha cambiado correctamente. Ya puedes iniciar sesión.
+    verifySended: Te hemos enviado un email con un enlace para verificar tu dirección. Si no lo recibes, revisa la carpeta de spam.
+    verifyDone: El email se ha confirmado correctamente. Ya puedes iniciar sesión.
+    registerMissingDefaultRole: El registro no está disponible en este momento. Contacta con el administrador.
 admin:
   home:
     title: Inicio
@@ -29,21 +28,21 @@ public:
     password: Cambiar contraseña
     passwordIntro: Introduce tu contraseña actual y elige una nueva.
     currentPassword: Contraseña actual
-    delete: Borrar cuenta
+    delete: Cerrar cuenta
     deleteIntro: Tu cuenta se desactivará y se cerrará la sesión. No podrás volver a entrar con este usuario.
-    deleteBtn: Borrar mi cuenta
+    deleteBtn: Cerrar mi cuenta
   login:
     register: ¿Aún no tienes cuenta?
     registerLink: Regístrate
   reset:
     title: Recuperar contraseña
-    resetText: Ingrese su email y se le enviará un correo electrónico con un enlace para recuperarla.
-    resetBtn: Enviar correo electrónico de recuperación
-    tokenText: Ingrese su nueva contraseña. Tras darle a restaurar, podrá iniciar sesión de nuevo con ella.
+    resetText: Introduce tu email y te enviaremos un correo con un enlace para recuperarla.
+    resetBtn: Enviar correo de recuperación
+    tokenText: Introduce tu nueva contraseña. Tras restaurarla, podrás iniciar sesión de nuevo con ella.
     tokenBtn: Restaurar contraseña
   register:
     title: Registro
-    registerText: Se le enviará un correo electrónico con un enlace para confirmar su dirección de email.
+    registerText: Te enviaremos un correo con un enlace para confirmar tu dirección de email.
     registerBtn: Registrarse
     acceptTerms: Acepto los términos de uso y privacidad
     acceptTermsUrl: Acepto los <a href="%url%" target="_blank">términos de uso y privacidad</a>
@@ -57,7 +56,7 @@ email:
   verify:
     subject: Confirmación de dirección de email.
     content1: ¡Hola!
-    content2: Confirme su dirección de correo electrónico haciendo clic en el siguiente enlace
+    content2: Confirma tu dirección de email haciendo clic en el siguiente enlace.
     postContent1: Este enlace caducará aproximadamente en %time%.
     button: Confirmar mi dirección de correo
 entities:

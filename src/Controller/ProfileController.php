@@ -105,7 +105,7 @@ final class ProfileController extends AbstractController
                 $session = $request->getSession();
                 $session->getFlashBag()->add(
                     'success',
-                    $this->translator->trans('app.messages.profileDeleted'),
+                    $this->translator->trans('app.messages.userDeactivated'),
                 );
             }
 
