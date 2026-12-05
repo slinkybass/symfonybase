@@ -9,8 +9,11 @@
 {% block profile_content %}
     {{ form_start(form) }}
         <div class="card-body">
-            <h2 class="mb-4">
-                <twig:ux:icon class="icon" name="tabler:user" /> {{ 'public.profile.account'|trans }}
+            <h2 class="mb-4 d-flex align-items-center gap-2">
+                <span class="shape shape-sm">
+                    <twig:ux:icon class="icon" name="tabler:user" />
+                </span>
+                {{ 'public.profile.account'|trans }}
             </h2>
 
             <div class="row align-items-center">
