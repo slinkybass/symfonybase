@@ -11,18 +11,18 @@ artgris_file_manager:
       accept: '.apng, .avif, .bmp, .gif, .jpg, .jpeg, .jfif, .pjpeg, .pjp, .png, .svg, .webp'
       tree: false
       upload:
-        max_file_size: 67108864 # 64MB
+        max_file_size: 2097152 # 2MB
     public_config_images:
       dir: "%kernel.project_dir%/public/media/config"
       type: 'image'
       accept: '.apng, .avif, .bmp, .gif, .jpg, .jpeg, .jfif, .pjpeg, .pjp, .png, .svg, .webp'
       tree: false
       upload:
-        max_file_size: 67108864 # 64MB
+        max_file_size: 2097152 # 2MB
     public_user_images:
       dir: "%kernel.project_dir%/public/media/user"
       type: 'image'
       accept: '.apng, .avif, .bmp, .gif, .jpg, .jpeg, .jfif, .pjpeg, .pjp, .png, .svg, .webp'
       tree: false
       upload:
-        max_file_size: 67108864 # 64MB
+        max_file_size: 2097152 # 2MB
