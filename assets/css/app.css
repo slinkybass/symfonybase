@@ -8,6 +8,13 @@
     --tblr-font-sans-serif: "Jost";
 }
 
+/* Flat buttons (drop Tabler 1.7 filled relief: gradient + inset edges) */
+.btn {
+    --tblr-btn-gradient: none;
+    --tblr-btn-box-shadow: none;
+    --tblr-btn-active-shadow: none;
+}
+
 /* -----------------------------------------------------------------------------
    Page color scheme transition
    ----------------------------------------------------------------------------- */
