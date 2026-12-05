@@ -5,6 +5,8 @@ namespace App\Form;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\Mapping\MappingException;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField as EasyChoiceField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\SlugField as EasySlugField;
+use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
 
@@ -36,6 +38,11 @@ class FormGenerator
             // EasyAdmin CommonPostConfigurator sets this; FormGenerator is outside that pipeline.
             $options['label_html'] ??= true;
 
+            $help = $fieldDto->getHelp();
+            if (null !== $help && '' !== $help) {
+                $options['help'] = $help;
+            }
+
             $htmlAttributes = $fieldDto->getHtmlAttributes();
             if ([] !== $htmlAttributes) {
                 $options['attr'] = array_merge($options['attr'] ?? [], $htmlAttributes);
@@ -43,9 +50,21 @@ class FormGenerator
 
             // EasyAdmin CRUD reads columns from FieldDto. Outside CRUD, map them onto the row class
             // so bootstrap_5_layout can place the field in the grid without Twig col wrappers.
+            // RepeatedType ignores the parent row: put half-width cols on first/second (same as EA form theme).
             $columns = $fieldDto->getColumns() ?? $fieldDto->getDefaultColumns();
             if ($columns) {
-                $options['row_attr']['class'] = trim(($options['row_attr']['class'] ?? 'mb-3').' '.$columns);
+                $formType = $fieldDto->getFormType();
+                $isRepeated = RepeatedType::class === $formType
+                    || (\is_string($formType) && is_a($formType, RepeatedType::class, true));
+                if ($isRepeated) {
+                    foreach (['first_options', 'second_options'] as $childOptionsKey) {
+                        $childRowAttr = $options[$childOptionsKey]['row_attr'] ?? [];
+                        $childRowAttr['class'] = trim(($childRowAttr['class'] ?? 'mb-3').' col-md-6');
+                        $options[$childOptionsKey]['row_attr'] = $childRowAttr;
+                    }
+                } else {
+                    $options['row_attr']['class'] = trim(($options['row_attr']['class'] ?? 'mb-3').' '.$columns);
+                }
             }
 
             if ($entityClass) {
@@ -53,6 +72,7 @@ class FormGenerator
             }
 
             $options = $this->resolveChoiceOptions($options, $field);
+            $options = $this->resolveSlugOptions($options, $field);
             $options = $this->resolveAutocomplete($options, $field);
 
             $builder->add($fieldDto->getProperty(), $fieldDto->getFormType(), $options);
@@ -123,6 +143,36 @@ class FormGenerator
         $preferred = $fieldDto->getCustomOption(EasyChoiceField::OPTION_PREFERRED_CHOICES);
         if (null !== $preferred) {
             $options['preferred_choices'] ??= $preferred;
+        }
+
+        return $options;
+    }
+
+    /**
+     * Maps EasyAdmin `SlugField` target custom option onto `SlugType` `target`
+     * (pipe-joined source property names). In CRUD, `SlugConfigurator` does this.
+     *
+     * @param array<string, mixed> $options
+     *
+     * @return array<string, mixed>
+     */
+    private function resolveSlugOptions(array $options, object $field): array
+    {
+        $fieldDto = $field->getAsDto();
+        if (EasySlugField::class !== $fieldDto->getFieldFqcn()) {
+            return $options;
+        }
+
+        if (!isset($options['target'])) {
+            $targetFieldNames = (array) $fieldDto->getCustomOption(EasySlugField::OPTION_TARGET_FIELD_NAME);
+            if ([] === $targetFieldNames) {
+                throw new \RuntimeException(\sprintf(
+                    'The "%s" field must define the name(s) of the field(s) whose contents are used for the slug using the "setTarget()" method.',
+                    $fieldDto->getProperty()
+                ));
+            }
+
+            $options['target'] = implode('|', $targetFieldNames);
         }
 
         return $options;

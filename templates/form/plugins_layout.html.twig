@@ -1,0 +1,112 @@
+{#
+  Shared field widgets for public forms and EasyAdmin.
+  Plugins that only need data-* on a normal input (date, color, mask, slider, …) do not belong here.
+#}
+
+{% block password_widget %}
+    {% set plugin_on = attr['data-password-field']|default('true') not in ['false', '0', false] %}
+    {% set render_switch = plugin_on and (attr['data-password-switch']|default('true') not in ['false', '0', false]) %}
+    {% set render_generator = plugin_on and (attr['data-password-generator']|default('true') not in ['false', '0', false]) %}
+    {% set is_repeated = form.vars.name == 'first' or form.vars.name == 'second' %}
+    {% set group = is_repeated ? form.parent.vars.id : id %}
+
+    {% if plugin_on %}
+        {% set attr = attr|merge({ 'data-password-field': group }) %}
+    {% endif %}
+
+    {% if form.vars.name == 'second' or (not render_switch and not render_generator) %}
+        {{ block('form_widget_simple') }}
+    {% else %}
+        <div class="row g-2">
+            <div class="col">
+                <div class="input-group">
+                    {{ block('form_widget_simple') }}
+                    {% if render_switch %}
+                        <button type="button" class="btn btn-icon" data-password-toggle="{{ group }}">
+                            <twig:ux:icon class="icon" name="tabler:eye" />
+                            <twig:ux:icon class="icon d-none" name="tabler:eye-off" />
+                        </button>
+                    {% endif %}
+                </div>
+            </div>
+            {% if form.vars.name == 'first' and render_generator %}
+                <div class="col-auto">
+                    <button type="button" class="btn btn-icon" data-password-generate="{{ group }}">
+                        <twig:ux:icon class="icon" name="tabler:key" />
+                    </button>
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock password_widget %}
+
+{% block signature_widget %}
+    {% set plugin_on = attr['data-signature-field']|default('true') not in ['false', '0', false] %}
+    {% set show_input = attr['data-signature-show-input']|default('false') not in ['false', '0', false] %}
+    {% set show_undo = plugin_on and (attr['data-signature-show-undo']|default('true') not in ['false', '0', false]) %}
+    {% set show_clear = plugin_on and (attr['data-signature-show-clear']|default('true') not in ['false', '0', false]) %}
+
+    {% if plugin_on %}
+        <div class="signature-pad-wrapper">
+            <canvas class="signature-pad"></canvas>
+        </div>
+    {% endif %}
+
+    {% if plugin_on and not show_input %}
+        {% set attr = attr|merge({ class: (attr.class|default('') ~ ' d-none')|trim }) %}
+    {% endif %}
+    {{ block('form_widget_simple') }}
+
+    {% if show_undo or show_clear %}
+        <div class="signature-pad-actions">
+            {% if show_undo %}
+                <button class="btn btn-icon btn-secondary" type="button" data-signature-undo>
+                    <twig:ux:icon class="icon" name="tabler:arrow-back-up" />
+                </button>
+            {% endif %}
+            {% if show_clear %}
+                <button class="btn btn-icon btn-danger" type="button" data-signature-clear>
+                    <twig:ux:icon class="icon" name="tabler:eraser" />
+                </button>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock signature_widget %}
+
+{# SlugType block prefix is `ea_slug` (EasyAdmin form type reused outside CRUD). #}
+{% block ea_slug_widget %}
+    {% set plugin_on = attr['data-slug-field']|default('true') not in ['false', '0', false] %}
+
+    {% if not plugin_on %}
+        {{ block('form_widget') }}
+    {% else %}
+        {% set attr = attr|merge({
+            'data-slug-target': target|split('|')|map(name => form.parent.children[name].vars.id)|json_encode,
+        }) %}
+        {% if attr['data-slug-confirm-text'] is defined %}
+            {% set attr = attr|merge({
+                'data-slug-confirm-text': attr['data-slug-confirm-text']|trans
+            }) %}
+        {% endif %}
+
+        {# EA form_row may already wrap prepend()/append() in .input-group; don't nest another group. #}
+        {% set ea_addons = ea_addons|default({prepend: [], append: []}) %}
+        {% set is_inside_addon_group = ea_addons.prepend is not empty or ea_addons.append is not empty %}
+
+        {% set slug_widget %}
+            {{ block('form_widget') }}
+            <button type="button" class="btn btn-icon" data-slug-lock
+                    data-slug-icon-locked="{{ ux_icon('tabler:lock', {class: 'icon'})|e('html') }}"
+                    data-slug-icon-unlocked="{{ ux_icon('tabler:lock-open', {class: 'icon'})|e('html') }}"
+                    aria-pressed="true">
+                <twig:ux:icon class="icon" name="tabler:lock" />
+            </button>
+        {% endset %}
+
+        {% if is_inside_addon_group %}
+            {{ slug_widget }}
+        {% else %}
+            <div class="input-group">{{ slug_widget }}</div>
+        {% endif %}
+    {% endif %}
+{% endblock ea_slug_widget %}

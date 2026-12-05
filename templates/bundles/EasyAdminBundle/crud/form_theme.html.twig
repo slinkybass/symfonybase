@@ -1,5 +1,6 @@
 {# @var ea \EasyCorp\Bundle\EasyAdminBundle\Context\AdminContext #}
 {% extends '@!EasyAdmin/crud/form_theme.html.twig' %}
+{% use 'form/plugins_layout.html.twig' %}
 
 {# Skip EasyAdmin `data-ea-i18n-*` on TomSelect widgets; strings live in `assets/js/fields/i18n/tomselect.*.js`. #}
 {% block choice_widget_collapsed %}
@@ -348,43 +349,6 @@
     {% endif %}
 {% endblock form_widget_compound %}
 
-{% block ea_slug_widget %}
-    {% set plugin_on = attr['data-slug-field']|default('true') not in ['false', '0', false] %}
-
-    {% if not plugin_on %}
-        {{ block('form_widget') }}
-    {% else %}
-        {% set attr = attr|merge({
-            'data-slug-target': target|split('|')|map(name => form.parent.children[name].vars.id)|json_encode,
-        }) %}
-        {% if attr['data-slug-confirm-text'] is defined %}
-            {% set attr = attr|merge({
-                'data-slug-confirm-text': attr['data-slug-confirm-text']|trans
-            }) %}
-        {% endif %}
-
-        {# form_row already wraps prepend()/append() in .input-group; don't nest another group. #}
-        {% set ea_addons = ea_addons|default({prepend: [], append: []}) %}
-        {% set is_inside_addon_group = ea_addons.prepend is not empty or ea_addons.append is not empty %}
-
-        {% set slug_widget %}
-            {{ block('form_widget') }}
-            <button type="button" class="btn btn-icon" data-slug-lock
-                    data-slug-icon-locked="{{ component('ea:Icon', {name: 'lock'})|e('html') }}"
-                    data-slug-icon-unlocked="{{ component('ea:Icon', {name: 'lock-open'})|e('html') }}"
-                    aria-pressed="true">
-                <twig:ea:Icon name="lock" />
-            </button>
-        {% endset %}
-
-        {% if is_inside_addon_group %}
-            {{ slug_widget }}
-        {% else %}
-            <div class="input-group">{{ slug_widget }}</div>
-        {% endif %}
-    {% endif %}
-{% endblock %}
-
 {% block ea_fileupload_widget %}
     <div class="d-flex flex-sm-row align-items-center" data-file-field="true">
         {% block currentFiles %}
@@ -463,42 +427,6 @@
     {%- set attr = attr|merge({class: (attr.class|default('') ~ ' text-end pe-2 no-spinners')|trim}) -%}
     {{- block('form_widget_simple') -}}
 {%- endblock percent_widget %}
-{% block password_widget %}
-    {% set plugin_on = attr['data-password-field']|default('true') not in ['false', '0', false] %}
-    {% set render_switch = plugin_on and (attr['data-password-switch']|default('true') not in ['false', '0', false]) %}
-    {% set render_generator = plugin_on and (attr['data-password-generator']|default('true') not in ['false', '0', false]) %}
-    {% set is_repeated = form.vars.name == 'first' or form.vars.name == 'second' %}
-    {% set group = is_repeated ? form.parent.vars.id : id %}
-
-    {% if plugin_on %}
-        {% set attr = attr|merge({ 'data-password-field': group }) %}
-    {% endif %}
-
-    {% if form.vars.name == 'second' or (not render_switch and not render_generator) %}
-        {{ parent() }}
-    {% else %}
-        <div class="row g-2">
-            <div class="col">
-                <div class="input-group">
-                    {{ parent() }}
-                    {% if render_switch %}
-                        <button type="button" class="btn btn-icon" data-password-toggle="{{ group }}">
-                            <twig:ux:icon class="icon" name="tabler:eye" />
-                            <twig:ux:icon class="icon d-none" name="tabler:eye-off" />
-                        </button>
-                    {% endif %}
-                </div>
-            </div>
-            {% if form.vars.name == 'first' and render_generator %}
-                <div class="col-auto">
-                    <button type="button" class="btn btn-icon" data-password-generate="{{ group }}">
-                        <twig:ux:icon class="icon" name="tabler:key" />
-                    </button>
-                </div>
-            {% endif %}
-        </div>
-    {% endif %}
-{% endblock password_widget %}
 
 {% block textarea_widget %}
     {% set field = form.vars.ea_vars.field ?? form_parent(form).vars.ea_vars.field %}
@@ -515,39 +443,6 @@
 {% block color_widget %}
     {{ block('form_widget_simple') }}
 {% endblock color_widget %}
-
-{% block signature_widget %}
-    {% set plugin_on = attr['data-signature-field']|default('true') not in ['false', '0', false] %}
-    {% set show_input = attr['data-signature-show-input']|default('false') not in ['false', '0', false] %}
-    {% set show_undo = plugin_on and (attr['data-signature-show-undo']|default('true') not in ['false', '0', false]) %}
-    {% set show_clear = plugin_on and (attr['data-signature-show-clear']|default('true') not in ['false', '0', false]) %}
-
-    {% if plugin_on %}
-        <div class="signature-pad-wrapper">
-            <canvas class="signature-pad"></canvas>
-        </div>
-    {% endif %}
-
-    {% if plugin_on and not show_input %}
-        {% set attr = attr|merge({ class: (attr.class|default('') ~ ' d-none')|trim }) %}
-    {% endif %}
-    {{ block('form_widget_simple') }}
-
-    {% if show_undo or show_clear %}
-        <div class="signature-pad-actions">
-            {% if show_undo %}
-                <button class="btn btn-icon btn-secondary" type="button" data-signature-undo>
-                    <twig:ea:Icon name="arrow-back-up" />
-                </button>
-            {% endif %}
-            {% if show_clear %}
-                <button class="btn btn-icon btn-danger" type="button" data-signature-clear>
-                    <twig:ea:Icon name="eraser" />
-                </button>
-            {% endif %}
-        </div>
-    {% endif %}
-{% endblock signature_widget %}
 
 {% block datemultiple_widget %}
     {{ block('form_widget_simple') }}
