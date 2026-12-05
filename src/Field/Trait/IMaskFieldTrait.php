@@ -3,38 +3,38 @@
 namespace App\Field\Trait;
 
 /**
- * IMask options for `MaskField` (`data-mask-*`).
+ * IMask options for `MaskField` (`data-imask-*`).
  *
  * Named presets cover prepare/commit (not arbitrary JS callbacks).
  * Not mapped: validate/format/parse functions, blocks, Function/Dynamic/Enum/Date masks.
  */
 trait IMaskFieldTrait
 {
-    public const OPTION_PLUGIN = 'data-mask-field';
+    public const OPTION_PLUGIN = 'data-imask-field';
 
-    public const OPTION_MASK_PATTERN = 'data-mask-pattern';
-    public const OPTION_MASK_REGEX = 'data-mask-regex';
-    public const OPTION_MASK_TYPE = 'data-mask-type';
-    public const OPTION_MASK_LAZY = 'data-mask-lazy';
-    public const OPTION_MASK_PLACEHOLDER = 'data-mask-placeholder';
-    public const OPTION_MASK_DISPLAY_CHAR = 'data-mask-display-char';
-    public const OPTION_MASK_OVERWRITE = 'data-mask-overwrite';
-    public const OPTION_MASK_EAGER = 'data-mask-eager';
-    public const OPTION_MASK_SKIP_INVALID = 'data-mask-skip-invalid';
-    public const OPTION_MASK_AUTOFIX = 'data-mask-autofix';
-    public const OPTION_MASK_UPPERCASE = 'data-mask-uppercase';
-    public const OPTION_MASK_PREPARE = 'data-mask-prepare';
-    public const OPTION_MASK_COMMIT = 'data-mask-commit';
-    public const OPTION_MASK_UNMASK = 'data-mask-unmask';
-    public const OPTION_MASK_DEFINITIONS = 'data-mask-definitions';
-    public const OPTION_MASK_SCALE = 'data-mask-scale';
-    public const OPTION_MASK_RADIX = 'data-mask-radix';
-    public const OPTION_MASK_THOUSANDS_SEPARATOR = 'data-mask-thousands-separator';
-    public const OPTION_MASK_PAD_FRACTIONAL_ZEROS = 'data-mask-pad-fractional-zeros';
-    public const OPTION_MASK_NORMALIZE_ZEROS = 'data-mask-normalize-zeros';
-    public const OPTION_MASK_MIN = 'data-mask-min';
-    public const OPTION_MASK_MAX = 'data-mask-max';
-    public const OPTION_MASK_MAP_TO_RADIX = 'data-mask-map-to-radix';
+    public const OPTION_MASK_PATTERN = 'data-imask-pattern';
+    public const OPTION_MASK_REGEX = 'data-imask-regex';
+    public const OPTION_MASK_TYPE = 'data-imask-type';
+    public const OPTION_MASK_LAZY = 'data-imask-lazy';
+    public const OPTION_MASK_PLACEHOLDER = 'data-imask-placeholder';
+    public const OPTION_MASK_DISPLAY_CHAR = 'data-imask-display-char';
+    public const OPTION_MASK_OVERWRITE = 'data-imask-overwrite';
+    public const OPTION_MASK_EAGER = 'data-imask-eager';
+    public const OPTION_MASK_SKIP_INVALID = 'data-imask-skip-invalid';
+    public const OPTION_MASK_AUTOFIX = 'data-imask-autofix';
+    public const OPTION_MASK_UPPERCASE = 'data-imask-uppercase';
+    public const OPTION_MASK_PREPARE = 'data-imask-prepare';
+    public const OPTION_MASK_COMMIT = 'data-imask-commit';
+    public const OPTION_MASK_UNMASK = 'data-imask-unmask';
+    public const OPTION_MASK_DEFINITIONS = 'data-imask-definitions';
+    public const OPTION_MASK_SCALE = 'data-imask-scale';
+    public const OPTION_MASK_RADIX = 'data-imask-radix';
+    public const OPTION_MASK_THOUSANDS_SEPARATOR = 'data-imask-thousands-separator';
+    public const OPTION_MASK_PAD_FRACTIONAL_ZEROS = 'data-imask-pad-fractional-zeros';
+    public const OPTION_MASK_NORMALIZE_ZEROS = 'data-imask-normalize-zeros';
+    public const OPTION_MASK_MIN = 'data-imask-min';
+    public const OPTION_MASK_MAX = 'data-imask-max';
+    public const OPTION_MASK_MAP_TO_RADIX = 'data-imask-map-to-radix';
 
     /** types */
     public const MASK_TYPE_PATTERN = 'pattern';
@@ -50,18 +50,18 @@ trait IMaskFieldTrait
     /** autofix */
     public const MASK_AUTOFIX_PAD = 'pad';
 
-    /** prepare presets (`data-mask-prepare`, CSV) */
+    /** prepare presets (`data-imask-prepare`, CSV) */
     public const PREPARE_UPPER = 'upper';
     public const PREPARE_LOWER = 'lower';
     public const PREPARE_TRIM = 'trim';
     public const PREPARE_STRIP_SPACES = 'strip-spaces';
     public const PREPARE_DIGITS_ONLY = 'digits-only';
 
-    /** commit presets (`data-mask-commit`, CSV) */
+    /** commit presets (`data-imask-commit`, CSV) */
     public const COMMIT_TRIM = 'trim';
     public const COMMIT_PAD = 'pad';
 
-    /** Load IMask (`data-mask-field`). `false` keeps a plain text input. */
+    /** Load IMask (`data-imask-field`). `false` keeps a plain text input. */
     public function enablePlugin(bool $enable = true): self
     {
         return $this->enableMappedPlugin('form-type-mask', self::OPTION_PLUGIN, $enable);
@@ -96,13 +96,13 @@ trait IMaskFieldTrait
         return $this;
     }
 
-    /** Treat `setPattern()` as a RegExp source (`data-mask-regex`). */
+    /** Treat `setPattern()` as a RegExp source (`data-imask-regex`). */
     public function isRegex(bool $regex = true): self
     {
         return $this->setDataAttr(self::OPTION_MASK_REGEX, $regex);
     }
 
-    /** IMask pattern or RegExp source (`data-mask-pattern`). Required unless type is number. */
+    /** IMask pattern or RegExp source (`data-imask-pattern`). Required unless type is number. */
     public function setPattern(string $pattern): self
     {
         $this->setHtmlAttribute(self::OPTION_MASK_PATTERN, $pattern);
@@ -119,7 +119,7 @@ trait IMaskFieldTrait
         return $this->setDataAttr(self::OPTION_MASK_LAZY, $lazy);
     }
 
-    /** Placeholder character (`data-mask-placeholder`). */
+    /** Placeholder character (`data-imask-placeholder`). */
     public function setMaskPlaceholder(string $placeholder): self
     {
         $this->setHtmlAttribute(self::OPTION_MASK_PLACEHOLDER, $placeholder);
@@ -127,7 +127,7 @@ trait IMaskFieldTrait
         return $this;
     }
 
-    /** Display character for empty slots (`data-mask-display-char`). */
+    /** Display character for empty slots (`data-imask-display-char`). */
     public function setDisplayChar(string $displayChar): self
     {
         $this->setHtmlAttribute(self::OPTION_MASK_DISPLAY_CHAR, $displayChar);
@@ -165,7 +165,7 @@ trait IMaskFieldTrait
         return $this;
     }
 
-    /** Skip keystrokes that do not match the mask (`data-mask-skip-invalid`). */
+    /** Skip keystrokes that do not match the mask (`data-imask-skip-invalid`). */
     public function isSkipInvalid(bool $skip = true): self
     {
         return $this->setDataAttr(self::OPTION_MASK_SKIP_INVALID, $skip);
@@ -237,7 +237,7 @@ trait IMaskFieldTrait
         return $this->setDataAttr(self::OPTION_MASK_DEFINITIONS, $definitions ?? []);
     }
 
-    /** Fractional digits for Number mask (`data-mask-scale`). */
+    /** Fractional digits for Number mask (`data-imask-scale`). */
     public function setScale(int $scale): self
     {
         $this->setHtmlAttribute(self::OPTION_MASK_SCALE, $scale);
@@ -245,7 +245,7 @@ trait IMaskFieldTrait
         return $this;
     }
 
-    /** Decimal separator for Number mask (`data-mask-radix`). */
+    /** Decimal separator for Number mask (`data-imask-radix`). */
     public function setRadix(string $radix): self
     {
         $this->setHtmlAttribute(self::OPTION_MASK_RADIX, $radix);
@@ -253,7 +253,7 @@ trait IMaskFieldTrait
         return $this;
     }
 
-    /** Thousands separator for Number mask (`data-mask-thousands-separator`). */
+    /** Thousands separator for Number mask (`data-imask-thousands-separator`). */
     public function setThousandsSeparator(string $separator): self
     {
         $this->setHtmlAttribute(self::OPTION_MASK_THOUSANDS_SEPARATOR, $separator);
@@ -273,7 +273,7 @@ trait IMaskFieldTrait
         return $this->setDataAttr(self::OPTION_MASK_NORMALIZE_ZEROS, $normalize);
     }
 
-    /** Minimum numeric value (`data-mask-min`). */
+    /** Minimum numeric value (`data-imask-min`). */
     public function setMaskMin(int|float $min): self
     {
         $this->setHtmlAttribute(self::OPTION_MASK_MIN, $min);
@@ -281,7 +281,7 @@ trait IMaskFieldTrait
         return $this;
     }
 
-    /** Maximum numeric value (`data-mask-max`). */
+    /** Maximum numeric value (`data-imask-max`). */
     public function setMaskMax(int|float $max): self
     {
         $this->setHtmlAttribute(self::OPTION_MASK_MAX, $max);
@@ -290,7 +290,7 @@ trait IMaskFieldTrait
     }
 
     /**
-     * Extra characters treated as radix (`data-mask-map-to-radix`, JSON array).
+     * Extra characters treated as radix (`data-imask-map-to-radix`, JSON array).
      *
      * @param list<string>|null $mapToRadix
      */

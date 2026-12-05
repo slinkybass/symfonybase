@@ -130,14 +130,6 @@ aside .navbar-brand img {
     margin-left: auto;
 }
 
-/* Card table bg color bug */
-.card-table tr td:first-child,
-.card-table tr th:first-child,
-.card-table tr td:last-child,
-.card-table tr th:last-child {
-    --tblr-card-border-radius: 0;
-}
-
 /* Active state in menu navbar */
 .navbar-vertical[class*="navbar-expand"] .navbar-collapse .dropdown-menu .dropdown-item.active,
 .navbar-vertical[class*="navbar-expand"] .navbar-collapse .dropdown-menu .dropdown-item:active {
@@ -215,7 +207,7 @@ aside .navbar-brand img {
    ----------------------------------------------------------------------------- */
 
 .ts-wrapper.form-select .ts-control {
-    min-height: 2.731547em;
+    min-height: var(--tblr-control-min-height);
 }
 .ts-wrapper:focus .ts-control,
 .ts-wrapper:focus-within .ts-control {
@@ -574,15 +566,20 @@ div:where(.swal2-container) div:where(.swal2-loader) {
 div:where(.swal2-container) input:where(.swal2-input),
 div:where(.swal2-container) .swal2-select,
 div:where(.swal2-container) textarea:where(.swal2-textarea) {
-    padding: 0.5625rem 1rem !important;
-    font-size: 0.875rem !important;
+    height: auto !important;
+    min-height: calc(
+        var(--tblr-btn-input-line-height) + var(--tblr-btn-input-padding-y) * 2 + var(--tblr-border-width) * 2
+    ) !important;
+    padding: var(--tblr-btn-input-padding-y) var(--tblr-btn-input-padding-x) !important;
+    font-size: var(--tblr-btn-input-font-size) !important;
+    line-height: var(--tblr-btn-input-line-height) !important;
     border: var(--tblr-border-width) solid var(--tblr-border-color) !important;
-    border-radius: var(--tblr-border-radius) !important;
+    border-radius: var(--tblr-btn-input-border-radius) !important;
     box-shadow: var(--tblr-shadow-input) !important;
 }
 div:where(.swal2-container) input:where(.swal2-file) {
-    padding: 0.5625rem 1rem;
-    font-size: 0.875rem !important;
+    padding: var(--tblr-btn-input-padding-y) var(--tblr-btn-input-padding-x);
+    font-size: var(--tblr-btn-input-font-size) !important;
     border: none !important;
     box-shadow: none !important;
 }

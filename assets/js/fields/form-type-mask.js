@@ -12,7 +12,7 @@ import { ATTR, createMask, maskOptsFromElement } from "./lib/imask.js";
 
 definePlugin("formTypeMask", {
     attr: ATTR.PLUGIN,
-    datasetKey: "maskInitialized",
+    datasetKey: "imaskInitialized",
     setup(el) {
         createMask(el, maskOptsFromElement(el));
     },

@@ -60,18 +60,18 @@ return [
         'path' => './vendor/symfony/ux-translator/assets/dist/translator_controller.js',
     ],
     '@tabler/core' => [
-        'version' => '1.6.1',
+        'version' => '1.8.1',
     ],
     '@tabler/core/dist/css/tabler.min.css' => [
-        'version' => '1.6.1',
+        'version' => '1.8.1',
         'type' => 'css',
     ],
     '@tabler/core/dist/css/tabler-flags.min.css' => [
-        'version' => '1.6.1',
+        'version' => '1.8.1',
         'type' => 'css',
     ],
     '@tabler/core/dist/css/tabler-vendors.min.css' => [
-        'version' => '1.6.1',
+        'version' => '1.8.1',
         'type' => 'css',
     ],
     'mark.js' => [
@@ -94,7 +94,7 @@ return [
         'version' => '2.6.2',
     ],
     '@tabler/core/dist/libs/tom-select/dist/css/tom-select.bootstrap5.min.css' => [
-        'version' => '1.6.1',
+        'version' => '1.8.1',
         'type' => 'css',
     ],
     '@orchidjs/sifter' => [
@@ -237,7 +237,7 @@ return [
         'type' => 'css',
     ],
     '@tabler/core/dist/libs/signature_pad/dist/signature_pad.umd.min.js' => [
-        'version' => '1.6.1',
+        'version' => '1.8.1',
     ],
     'basiclightbox' => [
         'version' => '5.0.4',
