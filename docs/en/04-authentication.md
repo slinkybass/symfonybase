@@ -74,7 +74,7 @@ The flow in `AuthController`:
 
 `ProfileController` (`/profile`) is the signed-in account on the public site. An administrator is redirected to `admin` (their record stays in EasyAdmin). Without a session, to `login`.
 
-Email verification stays registration-only: changing the email on the profile is a normal field save, same as in the admin User CRUD. Closing the account sets `active = false` instead of deleting the row, because `ResetPasswordRequest` has no cascade delete and `InactiveUserSubscriber` already kicks inactive accounts out. Password change and account closure are unavailable while impersonating.
+Email verification stays registration-only: changing the email on the profile is a normal field save, same as in the admin User CRUD. The public-profile avatar field is shown only when `enableProfileAvatar` is on (off by default); admins can still set avatars in the User CRUD. Closing the account sets `active = false` instead of deleting the row, because `ResetPasswordRequest` has no cascade delete and `InactiveUserSubscriber` already kicks inactive accounts out. Password change and account closure are unavailable while impersonating.
 
 ## Related services
 

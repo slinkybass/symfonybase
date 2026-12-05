@@ -74,6 +74,7 @@ entities:
       enableResetPassword: Habilitar restablecimiento de contraseña
       enableRegister: Habilitar registro de usuarios
       roleDefaultRegister: Rol por defecto para el registro
+      enableProfileAvatar: Permitir avatar en el perfil público
       enableCookies: Habilitar cookies
   settings:
     singular: Ajustes

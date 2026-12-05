@@ -74,7 +74,7 @@ El flujo en `AuthController`:
 
 `ProfileController` (`/profile`) es la cuenta del usuario en la zona pública. Un administrador se redirige a `admin` (su ficha sigue en EasyAdmin). Sin sesión, a `login`.
 
-La verificación de email queda solo en el registro: cambiar el email en el perfil es un guardado normal de campo, igual que en el CRUD de User del admin. Borrar la cuenta pone `active = false` en lugar de eliminar la fila, porque `ResetPasswordRequest` no tiene borrado en cascada e `InactiveUserSubscriber` ya expulsa las cuentas inactivas. Cambiar la contraseña o borrar la cuenta no está disponible mientras se suplanta.
+La verificación de email queda solo en el registro: cambiar el email en el perfil es un guardado normal de campo, igual que en el CRUD de User del admin. El avatar en el perfil público solo aparece si `enableProfileAvatar` está activo (por defecto no); en admin el avatar del User CRUD sigue disponible. Borrar la cuenta pone `active = false` en lugar de eliminar la fila, porque `ResetPasswordRequest` no tiene borrado en cascada e `InactiveUserSubscriber` ya expulsa las cuentas inactivas. Cambiar la contraseña o borrar la cuenta no está disponible mientras se suplanta.
 
 ## Servicios relacionados
 

@@ -54,6 +54,7 @@ final readonly class ConfigService
             $config->enableResetPassword = $dbConfig->isEnableResetPassword() ?? $config->enableResetPassword;
             $config->enableRegister = $dbConfig->isEnableRegister() ?? $config->enableRegister;
             $config->roleDefaultRegisterId = $dbConfig->getRoleDefaultRegister()?->getId() ?? $config->roleDefaultRegisterId;
+            $config->enableProfileAvatar = $dbConfig->isEnableProfileAvatar() ?? $config->enableProfileAvatar;
             $config->enableCookies = $dbConfig->isEnableCookies() ?? $config->enableCookies;
             $config->senderEmail = $dbConfig->getSenderEmail() ?? $config->senderEmail;
             $config->privacyText = $dbConfig->getPrivacyText() ?? $config->privacyText;

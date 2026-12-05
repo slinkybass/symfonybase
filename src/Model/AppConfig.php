@@ -19,6 +19,7 @@ final class AppConfig
     public bool $enableResetPassword = false;
     public bool $enableRegister = false;
     public ?int $roleDefaultRegisterId = null;
+    public bool $enableProfileAvatar = false;
     public bool $enableCookies = false;
     public string $senderEmail = 'israel@garaballu.com';
     public ?string $privacyText = null;

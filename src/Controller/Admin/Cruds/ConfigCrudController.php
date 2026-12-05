@@ -66,6 +66,12 @@ class ConfigCrudController extends AbstractCrudController
             ->setHtmlAttribute('data-hf-child', 'enableRegister')
             ->displayIf($isForm || $isEnableRegister)
             ->isRequired();
+        $enableProfileAvatar = FieldGenerator::switch('enableProfileAvatar')
+            ->setLabel($this->transEntityField('enableProfileAvatar'))
+            ->isSwitch($isForm)
+            ->setHtmlAttribute('data-hf-child', 'enablePublic')
+            ->displayIf($isForm || $isEnablePublic)
+            ->setColumns(12);
 
         /*** Privacy ***/
         $privacyPanel = FieldGenerator::panel($this->transEntitySection('privacy'))
@@ -85,6 +91,7 @@ class ConfigCrudController extends AbstractCrudController
         yield $enableResetPassword;
         yield $enableRegister;
         yield $roleDefaultRegister;
+        yield $enableProfileAvatar;
         yield $privacyPanel;
         yield $enableCookies;
     }

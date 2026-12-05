@@ -46,6 +46,9 @@ class Config
     private ?Role $roleDefaultRegister = null;
 
     #[ORM\Column]
+    private ?bool $enableProfileAvatar = false;
+
+    #[ORM\Column]
     private ?bool $enableCookies = false;
 
     #[ORM\Column(length: 255, nullable: true)]
@@ -183,6 +186,18 @@ class Config
     public function setRoleDefaultRegister(?Role $roleDefaultRegister): static
     {
         $this->roleDefaultRegister = $roleDefaultRegister;
+
+        return $this;
+    }
+
+    public function isEnableProfileAvatar(): ?bool
+    {
+        return $this->enableProfileAvatar;
+    }
+
+    public function setEnableProfileAvatar(bool $enableProfileAvatar): static
+    {
+        $this->enableProfileAvatar = $enableProfileAvatar;
 
         return $this;
     }

@@ -13,7 +13,7 @@ Config (entidad Doctrine) ──► ConfigService ──► AppConfig (DTO, en c
 Fila de configuración única almacenada en la tabla `config` (`src/Entity/Config.php`). Contiene:
 
 - Identidad de la app: `appName`, `appColor`, `appLogo`, `appFavicon`, `appDescription`, `appTimezone`, `senderEmail`.
-- Toggles del área pública: `enablePublic`, `enableResetPassword`, `enableRegister`, `enableCookies`.
+- Toggles del área pública: `enablePublic`, `enableResetPassword`, `enableRegister`, `enableProfileAvatar`, `enableCookies`.
 - `roleDefaultRegister` — `ManyToOne` hacia `Role`, utilizado cuando un visitante público se registra.
 - Bloques HTML libres: `privacyText`, `cookiesText`.
 
@@ -22,7 +22,7 @@ Lógicamente es un singleton; se resuelve a través de `ConfigRepository::filter
 La interfaz de ajustes se divide entre dos CRUD controllers que apuntan a la misma entidad:
 
 - `SettingsCrudController` — identidad visual (nombre, color, logo, favicon, zona horaria, remitente, descripción, texto de privacidad, texto de cookies).
-- `ConfigCrudController` — toggles de funcionalidades (área pública, registro, recuperación de contraseña, cookies, rol por defecto en el registro).
+- `ConfigCrudController` — toggles de funcionalidades (área pública, registro, recuperación de contraseña, avatar en perfil, cookies, rol por defecto en el registro).
 
 Ambos fuerzan un único registro existente (se deniega `NEW` si ya existe uno) y redirigen tras guardar a la vista de detalle.
 

@@ -4,27 +4,36 @@ namespace App\Form;
 
 use App\Entity\User;
 use App\Field\FieldGenerator;
+use App\Service\ConfigService;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
- * Personal data a signed-in user may change (registration fields plus avatar, without password or terms).
+ * Personal data a signed-in user may change (registration fields, optional avatar, without password or terms).
  */
 class ProfileAccountForm extends AbstractType
 {
     public function __construct(
         private readonly FormGenerator $formGenerator,
+        private readonly ConfigService $configService,
     ) {
     }
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $this->formGenerator->getFormBuilder($builder, [
-            FieldGenerator::userAvatar('avatar')
+        $config = $this->configService->get();
+        $fields = [];
+
+        if ($config->enableProfileAvatar) {
+            $fields[] = FieldGenerator::userAvatar('avatar')
                 ->setLabel('entities.user.fields.avatar')
                 ->displayFileManager(false)
-                ->setColumns(12),
+                ->setColumns(12);
+        }
+
+        $fields = [
+            ...$fields,
             FieldGenerator::text('name')
                 ->setLabel('entities.user.fields.name')
                 ->setPlaceholder('entities.user.fields.name')
@@ -49,7 +58,9 @@ class ProfileAccountForm extends AbstractType
                 ->setLabel('entities.user.fields.gender')
                 ->setPlaceholder('entities.user.fields.gender')
                 ->setColumns(6),
-        ], User::class);
+        ];
+
+        $this->formGenerator->getFormBuilder($builder, $fields, User::class);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

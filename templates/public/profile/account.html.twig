@@ -17,7 +17,9 @@
             </h2>
 
             <div class="row g-3">
-                {{ form_row(form.avatar) }}
+                {% if form.avatar is defined %}
+                    {{ form_row(form.avatar) }}
+                {% endif %}
                 {{ form_row(form.name) }}
                 {{ form_row(form.lastname) }}
                 {{ form_row(form.email) }}
