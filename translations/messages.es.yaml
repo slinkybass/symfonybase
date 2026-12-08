@@ -24,7 +24,6 @@ public:
     title: Política de cookies
   profile:
     title: Mi perfil
-    account: Mi cuenta
     password: Cambiar contraseña
     passwordIntro: Introduce tu contraseña actual y elige una nueva.
     currentPassword: Contraseña actual

@@ -4,43 +4,50 @@
     <meta name="robots" content="noindex, nofollow">
 {% endblock %}
 
-{% block page_body %}
-    <div class="page-wrapper">
-        <div class="page-header d-print-none">
-            <div class="container-xl">
-                <div class="row align-items-center">
-                    <div class="col-lg-auto col-12">
-                        <h3 class="page-title">{{ 'public.profile.title'|trans }}</h3>
+{% block main %}
+    {% set user = app.user %}
+    <div class="card">
+        <div class="card-status-top bg-primary"></div>
+        <div class="card-body">
+            <div class="row align-items-center g-3">
+                <div class="col-auto">
+                    <twig:UserAvatar :user="user" size="xl" />
+                </div>
+                <div class="col min-w-0">
+                    <h1 class="h2 mb-1 text-truncate">{{ user.fullName }}</h1>
+                    <div class="d-inline-flex align-items-center gap-1 text-secondary">
+                        <twig:ux:icon class="icon icon-sm" name="tabler:mail" /> {{ user.email }}
                     </div>
+                    {% if roles|length > 1 %}
+                        <div class="mt-2">
+                            <twig:Role :role="user.role" />
+                        </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
-        {{ parent() }}
-    </div>
-{% endblock %}
-
-{% block main %}
-    <div class="card">
-        <div class="row g-0">
-            <div class="col-12 col-md-3 border-end">
-                <div class="card-body">
-                    <nav class="list-group list-group-transparent" aria-label="{{ 'public.profile.title'|trans }}">
-                        <a href="{{ path('profile') }}" class="list-group-item list-group-item-action d-flex align-items-center text-decoration-none {{ section|default('') == 'account' ? 'active' : '' }}">
-                            <twig:ux:icon class="icon me-2" name="tabler:user" /> {{ 'public.profile.account'|trans }}
-                        </a>
-                        {% if not is_granted('IS_IMPERSONATOR') %}
-                            <a href="{{ path('profile_password') }}" class="list-group-item list-group-item-action d-flex align-items-center text-decoration-none {{ section|default('') == 'password' ? 'active' : '' }}">
-                                <twig:ux:icon class="icon me-2" name="tabler:lock" /> {{ 'public.profile.password'|trans }}
+        <div class="border-top">
+            <div class="row g-0">
+                <div class="col-12 col-md-2 border-end">
+                    <div class="card-body">
+                        <nav class="list-group list-group-transparent" aria-label="{{ 'public.profile.title'|trans }}">
+                            <a href="{{ path('profile') }}" class="list-group-item list-group-item-action d-flex align-items-center text-decoration-none {{ section == 'account' ? 'active' : '' }}">
+                                <twig:ux:icon class="icon me-2" name="tabler:user" /> {{ 'entities.user.sections.data'|trans }}
                             </a>
-                            <a href="{{ path('profile_delete') }}" class="list-group-item list-group-item-action d-flex align-items-center text-decoration-none text-danger {{ section|default('') == 'delete' ? 'active' : '' }}">
-                                <twig:ux:icon class="icon me-2 text-danger" name="tabler:trash" /> {{ 'public.profile.delete'|trans }}
-                            </a>
-                        {% endif %}
-                    </nav>
+                            {% if not is_granted('IS_IMPERSONATOR') %}
+                                <a href="{{ path('profile_password') }}" class="list-group-item list-group-item-action d-flex align-items-center text-decoration-none {{ section == 'password' ? 'active' : '' }}">
+                                    <twig:ux:icon class="icon me-2" name="tabler:lock" /> {{ 'public.profile.password'|trans }}
+                                </a>
+                                <a href="{{ path('profile_delete') }}" class="list-group-item list-group-item-action d-flex align-items-center text-decoration-none text-danger {{ section == 'delete' ? 'active' : '' }}">
+                                    <twig:ux:icon class="icon me-2 text-danger" name="tabler:trash" /> {{ 'public.profile.delete'|trans }}
+                                </a>
+                            {% endif %}
+                        </nav>
+                    </div>
                 </div>
-            </div>
-            <div class="col-12 col-md-9 d-flex flex-column">
-                {% block profile_content %}{% endblock %}
+                <div class="col-12 col-md-10 d-flex flex-column">
+                    {% block profile_content %}{% endblock %}
+                </div>
             </div>
         </div>
     </div>

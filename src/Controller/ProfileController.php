@@ -2,10 +2,12 @@
 
 namespace App\Controller;
 
+use App\Entity\Role;
 use App\Entity\User;
 use App\Form\ProfileAccountForm;
 use App\Form\ProfileDeleteForm;
 use App\Form\ProfilePasswordForm;
+use App\Repository\Filter\Role as RoleFilter;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -54,6 +56,7 @@ final class ProfileController extends AbstractController
 
         return $this->render('public/profile/account.html.twig', [
             'form' => $form,
+            'roles' => $this->em->getRepository(Role::class)->filter([new RoleFilter\IsAdminFilter(false)]),
         ]);
     }
 
@@ -79,6 +82,7 @@ final class ProfileController extends AbstractController
 
         return $this->render('public/profile/password.html.twig', [
             'form' => $form,
+            'roles' => $this->em->getRepository(Role::class)->filter([new RoleFilter\IsAdminFilter(false)]),
         ]);
     }
 
@@ -114,6 +118,7 @@ final class ProfileController extends AbstractController
 
         return $this->render('public/profile/delete.html.twig', [
             'form' => $form,
+            'roles' => $this->em->getRepository(Role::class)->filter([new RoleFilter\IsAdminFilter(false)]),
         ]);
     }
 }
