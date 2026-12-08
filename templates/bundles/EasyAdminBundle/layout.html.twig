@@ -262,18 +262,20 @@
                                         <div class="container-xl">
                                             <div class="row align-items-center">
                                                 {% block content_header %}
-                                                    <div class="col-lg-auto col-12">
-                                                        <h3 class="page-title">
-                                                            {% block content_title %}{% endblock %}
-                                                            {% block content_help %}
-                                                                {% if has_help_message %}
-                                                                    <a role="button" tabindex="0" class="content-header-help" data-bs-toggle="popover" data-bs-custom-class="ea-content-help-popover" data-bs-animation="true" data-bs-html="true" data-bs-placement="bottom" data-bs-trigger="focus" data-bs-content="{{ ea().crud.helpMessage|trans|e('html') }}">
-                                                                        <twig:ea:Icon class="icon ms-1" name="help" />
-                                                                    </a>
-                                                                {% endif %}
-                                                            {% endblock %}
-                                                        </h3>
-                                                    </div>
+                                                    {% block content_header_title %}
+                                                        <div class="col-lg-auto col-12">
+                                                            <h3 class="page-title">
+                                                                {% block content_title %}{% endblock %}
+                                                                {% block content_help %}
+                                                                    {% if has_help_message %}
+                                                                        <a role="button" tabindex="0" class="content-header-help" data-bs-toggle="popover" data-bs-custom-class="ea-content-help-popover" data-bs-animation="true" data-bs-html="true" data-bs-placement="bottom" data-bs-trigger="focus" data-bs-content="{{ ea().crud.helpMessage|trans|e('html') }}">
+                                                                            <twig:ea:Icon class="icon ms-1" name="help" />
+                                                                        </a>
+                                                                    {% endif %}
+                                                                {% endblock %}
+                                                            </h3>
+                                                        </div>
+                                                    {% endblock content_header_title %}
                                                     {% block page_actions_wrapper %}
                                                         <div class="col-auto ms-auto d-print-none">
                                                             {% block page_actions %}{% endblock %}
