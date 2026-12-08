@@ -102,7 +102,7 @@ entities:
     plural: Usuarios
     sections:
       data: Datos de usuario
-      password: Contraseña
+      security: Seguridad
     actions:
       impersonate: Impersonar
     fields:

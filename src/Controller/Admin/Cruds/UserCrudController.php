@@ -77,7 +77,7 @@ class UserCrudController extends AbstractCrudController
         $roleDefaultValue = 1 === count($roles) ? $roles[0] : $roleFilter;
 
         /*** Data ***/
-        $dataPanel = FieldGenerator::panel($this->transEntitySection())
+        $dataTab = FieldGenerator::tab($this->transEntitySection())
             ->setIcon('user');
         $userIndexSelf = FieldGenerator::text('name')
             ->setLabel($this->transEntityField('name'))
@@ -103,6 +103,17 @@ class UserCrudController extends AbstractCrudController
         $avatar = FieldGenerator::userAvatar('avatar')
             ->setLabel($this->transEntityField('avatar'))
             ->setColumns(8);
+        $createdAt = FieldGenerator::datetime('createdAt')
+            ->setLabel($this->transEntityField('createdAt'));
+
+        /*** Security ***/
+        $securityTab = FieldGenerator::tab($this->transEntitySection('security'))
+            ->setIcon('lock');
+        $password = FieldGenerator::password('plainPassword')
+            ->isRepeated()
+            ->isRequired($this->isNew())
+            ->setFirstLabel($this->transEntityField('password'))
+            ->setSecondLabel($this->transEntityField('repeatPassword'));
         $role = FieldGenerator::role('role')
             ->setLabel($this->transEntitySingular('role'))
             ->isRequired()
@@ -116,18 +127,6 @@ class UserCrudController extends AbstractCrudController
         }
         $active = FieldGenerator::switch('active')
             ->setLabel($this->transEntityField('active'));
-        $createdAt = FieldGenerator::datetime('createdAt')
-            ->setLabel($this->transEntityField('createdAt'))
-            ->setColumns(6);
-
-        /*** Password ***/
-        $passwordPanel = FieldGenerator::panel($this->transEntitySection('password'))
-            ->setIcon('key');
-        $password = FieldGenerator::password('plainPassword')
-            ->isRepeated()
-            ->isRequired($this->isNew())
-            ->setFirstLabel($this->transEntityField('password'))
-            ->setSecondLabel($this->transEntityField('repeatPassword'));
 
         if ($this->isIndex()) {
             yield $userIndexSelf;
@@ -135,19 +134,19 @@ class UserCrudController extends AbstractCrudController
             yield $role->displayIf(count($roles) > 1 && !$roleFilter);
             yield $active->isSwitch(false)->addCssClass('w-1');
         } elseif ($this->isDetail()) {
-            yield $dataPanel;
-            yield $avatar->setColumns(12);
-            yield $name;
-            yield $lastname;
-            yield $email;
-            yield $phone;
-            yield $birthdate;
-            yield $gender;
-            yield $role->displayIf(count($roles) > 1)->setColumns(2);
-            yield $active->setColumns(2);
+            yield $dataTab;
+            yield $name->setColumns(6);
+            yield $lastname->setColumns(6);
+            yield $email->setColumns(6);
+            yield $phone->setColumns(6);
+            yield $birthdate->setColumns(6);
+            yield $gender->setColumns(6);
             yield $createdAt;
+            yield $securityTab;
+            yield $role->displayIf(count($roles) > 1)->setColumns(2);
+            yield $active;
         } elseif ($this->isForm()) {
-            yield $dataPanel;
+            yield $dataTab;
             yield $name;
             yield $lastname;
             yield $email;
@@ -155,10 +154,10 @@ class UserCrudController extends AbstractCrudController
             yield $birthdate;
             yield $gender;
             yield $avatar;
+            yield $securityTab;
+            yield $password;
             yield $role;
             yield $active;
-            yield $passwordPanel;
-            yield $password;
         }
     }
 
