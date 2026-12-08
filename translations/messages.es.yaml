@@ -119,6 +119,7 @@ entities:
       phone: Teléfono
       avatar: Avatar
       active: Activo
+      inactive: Inactivo
       verified: Verificado
       createdAt: Fecha de alta
   role:

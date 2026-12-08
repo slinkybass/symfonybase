@@ -59,6 +59,7 @@ class UserCrudController extends AbstractCrudController
     {
         $crud = parent::configureCrud($crud);
         $crud->setDefaultSort(['name' => 'ASC', 'lastname' => 'ASC']);
+        $crud->overrideTemplate('crud/detail', 'admin/user/detail.html.twig');
 
         return $crud;
     }
@@ -234,5 +235,18 @@ class UserCrudController extends AbstractCrudController
                 $user->setPlainPassword(null);
             }
         });
+    }
+
+    public function configureResponseParameters(KeyValueStore $responseParameters): KeyValueStore
+    {
+        $pageName = $responseParameters->get('pageName');
+
+        if ($pageName === Crud::PAGE_DETAIL) {
+            $responseParameters->set('roles',
+                $this->em->getRepository(Role::class)->filter([new RoleFilter\IsAdminFilter(false)]),
+            );
+        }
+
+        return $responseParameters;
     }
 }

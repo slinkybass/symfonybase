@@ -1,0 +1,85 @@
+{% extends 'bundles/EasyAdminBundle/crud/detail.html.twig' %}
+{% import 'bundles/EasyAdminBundle/crud/detail.html.twig' as detail %}
+
+{% set tab_list_type = 'EasyCorp\\Bundle\\EasyAdminBundle\\Form\\Type\\Layout\\EaFormTabListType' %}
+{% set tab_group_open_type = 'EasyCorp\\Bundle\\EasyAdminBundle\\Form\\Type\\Layout\\EaFormTabPaneGroupOpenType' %}
+{% set tab_group_close_type = 'EasyCorp\\Bundle\\EasyAdminBundle\\Form\\Type\\Layout\\EaFormTabPaneGroupCloseType' %}
+{% set tab_pane_open_type = 'EasyCorp\\Bundle\\EasyAdminBundle\\Form\\Type\\Layout\\EaFormTabPaneOpenType' %}
+{% set tab_pane_close_type = 'EasyCorp\\Bundle\\EasyAdminBundle\\Form\\Type\\Layout\\EaFormTabPaneCloseType' %}
+{% set tab_id_option = constant('EasyCorp\\Bundle\\EasyAdminBundle\\Field\\FormField::OPTION_TAB_ID') %}
+{% set tab_active_option = constant('EasyCorp\\Bundle\\EasyAdminBundle\\Field\\FormField::OPTION_TAB_IS_ACTIVE') %}
+
+{% block content_header_title %}{% endblock %}
+
+{% block detail_fields %}
+    {% set user = entity.instance %}
+    <div class="card">
+        <div class="card-status-top bg-primary"></div>
+        <div class="card-body">
+            <div class="row align-items-center g-3">
+                <div class="col-auto">
+                    <twig:UserAvatar :user="user" size="xl" :zoom="true" />
+                </div>
+                <div class="col min-w-0">
+                    <h1 class="h2 mb-1 text-truncate">{{ user.fullName }}</h1>
+                    <a class="d-inline-flex align-items-center gap-1 text-secondary text-decoration-none" href="mailto:{{ user.email }}">
+                        <twig:ux:icon class="icon icon-sm" name="tabler:mail" /> {{ user.email }}
+                    </a>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                        {% if roles|length > 1 %}
+                            <twig:Role :role="user.role" />
+                        {% endif %}
+                        {% if user.active %}
+                            <span class="badge bg-success-lt">{{ 'entities.user.fields.active'|trans }}</span>
+                        {% else %}
+                            <span class="badge bg-secondary-lt">{{ 'entities.user.fields.inactive'|trans }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="border-top">
+            {% for field in entity.fields %}
+                {% if field.formType == tab_list_type %}
+                    <div class="row g-0">
+                        <div class="col-12 col-md-2 border-end">
+                            <div class="card-body">
+                                <nav class="list-group list-group-transparent">
+                                    {% for tab in field.getCustomOption('tabs') %}
+                                        <a
+                                            href="#{{ tab.getCustomOption(tab_id_option) }}"
+                                            id="tablist-{{ tab.getCustomOption(tab_id_option) }}"
+                                            class="list-group-item list-group-item-action d-flex align-items-center text-decoration-none {{ tab.getCustomOption(tab_active_option) ? 'active' : '' }}"
+                                            data-bs-toggle="tab"
+                                        >
+                                            {% if tab.getCustomOption('icon')|default(false) %}
+                                                <twig:ea:Icon class="icon me-2" name="{{ tab.getCustomOption('icon') }}" />
+                                            {% endif %}
+                                            {{ tab.label|trans(domain: ea().i18n.translationDomain)|raw }}
+                                        </a>
+                                    {% endfor %}
+                                </nav>
+                            </div>
+                        </div>
+                {% elseif field.formType == tab_group_open_type %}
+                        <div class="col-12 col-md-10 d-flex flex-column">
+                            <div class="card-body">
+                                <div class="tab-content">
+                {% elseif field.formType == tab_pane_open_type %}
+                                    {{ detail.render_tab_open(field) }}
+                {% elseif field.formType == tab_pane_close_type %}
+                                    {{ detail.render_tab_close(field) }}
+                {% elseif field.formType == tab_group_close_type %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% elseif field.isFormLayoutField %}
+                    {{ detail.render_layout_field(field) }}
+                {% else %}
+                    {{ detail.render_field_contents(entity, field) }}
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
