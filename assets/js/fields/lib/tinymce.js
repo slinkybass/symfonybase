@@ -695,7 +695,11 @@ function editorContentStyle(el) {
         return [
             `html, body { background-color: ${theme.canvas}; margin: 0; padding: 0; }`,
             `body { font-family: ${theme.fontFamily}; font-size: ${theme.fontSize}; line-height: ${theme.lineHeight}; color: ${theme.color}; }`,
-            `#${EMAIL_BODY_ID} { min-height: 1.5em; outline: none; }`,
+            // Zero first/last child margins so gaps to layout siblings match preview
+            // margin-collapse (a wrapping div otherwise doubles the space).
+            `#${EMAIL_BODY_ID} { min-height: 1.5em; outline: none; margin: 0; padding: 0; }`,
+            `#${EMAIL_BODY_ID} > :first-child { margin-top: 0; }`,
+            `#${EMAIL_BODY_ID} > :last-child { margin-bottom: 0; }`,
             `.mce-content-body[data-mce-placeholder]:not(.mce-visualblocks)::before {`,
             `content: attr(data-mce-placeholder); position: absolute; opacity: 0.5;`,
             `pointer-events: none; color: ${theme.color};`,

@@ -44,12 +44,19 @@ class EmailTemplate
 
     /**
      * Merges optional layout shell (`{{ content }}`) with the body HTML.
+     *
+     * Prefers replacing a wrapping `<p>{{ content }}</p>` so block body HTML
+     * is not nested inside a paragraph (invalid HTML, uneven spacing vs TinyMCE).
      */
     public function getFullContent(): string
     {
         $body = $this->body ?? '';
         $layoutBody = $this->layout?->getBody() ?? '';
         if ($layoutBody !== '') {
+            if (str_contains($layoutBody, '<p>{{ content }}</p>')) {
+                return str_replace('<p>{{ content }}</p>', $body, $layoutBody);
+            }
+
             return str_replace('{{ content }}', $body, $layoutBody);
         }
 
