@@ -53,9 +53,14 @@ email:
   reset_password:
     subject: Solicitud de recuperación de contraseña
     body: '<p>Has recibido este email porque has solicitado la recuperación de tu contraseña.</p><p><a href="{{ url }}" target="_blank">Recuperar contraseña</a></p><p>Este enlace caducará aproximadamente en {{ expiresIn }}.</p>'
+  user_welcome:
+    subject: Nueva cuenta creada
+    body: '<p>Hola {{ name }},</p><p>Se ha creado una cuenta para ti con el email <strong>{{ email }}</strong>.</p><p>Puedes iniciar sesión aquí:</p><p><a href="{{ url }}" target="_blank">Acceder</a></p>'
   variables:
     url: Enlace
     expiresIn: Tiempo de caducidad
+    name: Nombre
+    email: Email
 entities:
   demoEntity:
     singular: Demo
@@ -120,6 +125,7 @@ entities:
       inactive: Inactivo
       verified: Verificado
       createdAt: Fecha de alta
+      sendWelcomeEmail: Enviar email de bienvenida
   role:
     singular: Rol
     plural: Roles

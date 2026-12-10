@@ -3,6 +3,8 @@
 namespace App\Controller\Admin\Cruds;
 
 use App\Controller\Admin\AbstractCrudController;
+use App\Email\EmailCode;
+use App\Email\EmailComposer;
 use App\Entity\Enum\UserGender;
 use App\Entity\Role;
 use App\Entity\User;
@@ -37,6 +39,7 @@ use Symfony\Component\Form\FormEvents;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\Icons\IconRendererInterface;
 
@@ -49,6 +52,7 @@ class AdminCrudController extends AbstractCrudController
         public RolePermissions $rolePermissions,
         public IconRendererInterface $iconRenderer,
         public readonly UserPasswordHasherInterface $passwordHasher,
+        public readonly EmailComposer $emailComposer,
     ) {
         parent::__construct($em, $translator, $configService, $rolePermissions, $iconRenderer);
     }
@@ -119,6 +123,8 @@ class AdminCrudController extends AbstractCrudController
         $createdAt = FieldGenerator::datetime('createdAt')
             ->setLabel($this->transEntityField('createdAt'))
             ->setColumns(6);
+        $sendWelcomeEmail = FieldGenerator::switch('sendWelcomeEmail')
+            ->setLabel($this->transEntityField('sendWelcomeEmail'));
 
         /*** Security ***/
         $securityTab = FieldGenerator::tab($this->transEntitySection('security'))
@@ -168,6 +174,9 @@ class AdminCrudController extends AbstractCrudController
             yield $birthdate;
             yield $gender;
             yield $avatar;
+            if ($this->isNew()) {
+                yield $sendWelcomeEmail;
+            }
             yield $securityTab;
             yield $password;
             yield $role->displayIf($entity !== $user);
@@ -287,6 +296,28 @@ class AdminCrudController extends AbstractCrudController
                 $user->setPlainPassword(null);
             }
         });
+    }
+
+    public function persistEntity(EntityManagerInterface $entityManager, $entityInstance): void
+    {
+        parent::persistEntity($entityManager, $entityInstance);
+
+        if ($entityInstance instanceof User && $entityInstance->isSendWelcomeEmail()) {
+            $this->dispatchWelcomeEmail($entityInstance);
+        }
+    }
+
+    private function dispatchWelcomeEmail(User $user): void
+    {
+        $sent = $this->emailComposer->send(EmailCode::USER_WELCOME, [$user->getEmail()], [
+            'name' => $user->getName(),
+            'email' => $user->getEmail(),
+            'url' => $this->generateUrl('login', [], UrlGeneratorInterface::ABSOLUTE_URL),
+        ]);
+
+        if (!$sent) {
+            $this->addFlash('error', $this->translator->trans('app.messages.emailSendFailed'));
+        }
     }
 
     public function edit(AdminContext $context): KeyValueStore|Response

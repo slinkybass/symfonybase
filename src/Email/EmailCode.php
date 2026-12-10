@@ -11,6 +11,7 @@ final class EmailCode
 {
     public const VERIFY_EMAIL = 'verify_email';
     public const RESET_PASSWORD = 'reset_password';
+    public const USER_WELCOME = 'user_welcome';
 
     /**
      * code => placeholder names (without braces).
@@ -20,6 +21,7 @@ final class EmailCode
     public const VARIABLES = [
         self::VERIFY_EMAIL => ['url', 'expiresIn'],
         self::RESET_PASSWORD => ['url', 'expiresIn'],
+        self::USER_WELCOME => ['name', 'email', 'url'],
     ];
 
     private function __construct()

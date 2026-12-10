@@ -30,6 +30,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     private ?string $plainPassword = null;
 
+    private bool $sendWelcomeEmail = true;
+
     #[ORM\ManyToOne(inversedBy: 'users')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Role $role = null;
@@ -120,6 +122,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
+    public function isSendWelcomeEmail(): bool
+    {
+        return $this->sendWelcomeEmail;
+    }
+
+    public function setSendWelcomeEmail(bool $sendWelcomeEmail): static
+    {
+        $this->sendWelcomeEmail = $sendWelcomeEmail;
+
+        return $this;
+    }
+
     /**
      * Session payload: CRC32C of the password hash (not the hash itself) and no plaintext password.
      * Symfony 8 dropped UserInterface::eraseCredentials(); sensitive fields belong here.
@@ -128,7 +142,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $data = (array) $this;
         $data["\0".self::class."\0password"] = hash('crc32c', (string) $this->password);
-        unset($data["\0".self::class."\0plainPassword"]);
+        unset($data["\0".self::class."\0plainPassword"], $data["\0".self::class."\0sendWelcomeEmail"]);
 
         return $data;
     }
