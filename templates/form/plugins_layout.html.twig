@@ -19,6 +19,7 @@
 {% endblock %}
 
 {% block password_widget %}
+    {% set type = type|default('password') %}
     {% set plugin_on = attr['data-password-field']|default('true') not in ['false', '0', false] %}
     {% set render_switch = plugin_on and (attr['data-password-switch']|default('true') not in ['false', '0', false]) %}
     {% set render_generator = plugin_on and (attr['data-password-generator']|default('true') not in ['false', '0', false]) %}
