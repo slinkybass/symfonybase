@@ -78,5 +78,5 @@ Añade el filtro Twig `json_decode` que envuelve la función PHP `json_decode()`
 - `templates/privacy/` — páginas de privacidad y cookies.
 - `templates/public/` — `home.html.twig` más los parciales compartidos de `layout/` e `includes/`.
 - `templates/field/` — plantillas de campos personalizados de EasyAdmin / formulario.
-- `templates/mails/` — plantilla maestra `base.html.twig` + `template.html.twig` renderizado por `MailService` (ver [email](14-email.md)).
+- `templates/mails/` — chrome HTML de correo (`base`, `db_body`); el contenido va en BD (ver [email](14-email.md)).
 - `templates/bundles/` — sobrescrituras de EasyAdmin / Artgris / UxMedia (ver [templates](12-templates.md)).

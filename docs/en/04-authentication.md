@@ -45,7 +45,7 @@ After interactive login, [`UserLoginSubscriber`](06-http-subscribers.md#userlogi
 1. Builds `RegistrationForm` (`src/Form/RegistrationForm.php`) on a fresh `User`. The form pulls fields through `App\Form\FormGenerator` and includes a repeated unmapped `plainPassword` plus an unmapped `acceptTerms` switch.
 2. On submit, looks up the default role using `AppConfig::roleDefaultRegisterId`. If missing or no longer present, a flash `app.messages.registerMissingDefaultRole` is added and the user is redirected to `register`.
 3. Persists the new user with the hashed password, `verified = false`, and the resolved role.
-4. Calls `sendVerifyEmail()` which signs a verification URL through `VerifyEmailHelperInterface`, renders `templates/mails/template.html.twig`, and dispatches via `App\Service\MailService`.
+4. Calls `sendVerifyEmail()` which signs a verification URL through `VerifyEmailHelperInterface` and sends it with `App\Email\EmailComposer` (`verify_email`).
 
 The registration link in the login page is conditional on `appConfig.enableRegister`.
 
@@ -66,7 +66,7 @@ The registration link in the login page is conditional on `appConfig.enableRegis
 The flow in `AuthController`:
 
 1. `resetPasswordRequest` — collects email through `ResetPasswordRequestForm`, looks the user up via `UserRepository::filterOne([new EmailFilter(...)])`. If the user exists and is inactive/unverified, a translated flash is added; otherwise `sendResetPasswordRequestEmail()` is invoked.
-2. `sendResetPasswordRequestEmail` — generates a reset token (when the user exists), renders `mails/template.html.twig`, sends through `MailService`, stores the token object in the session, and always redirects to `reset_password_request_sent` to prevent email enumeration.
+2. `sendResetPasswordRequestEmail` — generates a reset token (when the user exists), sends with `EmailComposer` (`reset_password`), stores the token object in the session, and always redirects to `reset_password_request_sent` to prevent email enumeration.
 3. `resetPasswordRequestSent` — relies on `getTokenObjectFromSession()` and shows `app.messages.resetPasswordRequestSent`.
 4. `resetPassword/{token}` — validates the token, builds `ChangePasswordForm`, hashes the new password, removes the request, and redirects to `login` with a success flash.
 
@@ -79,5 +79,5 @@ Email verification stays registration-only: changing the email on the profile is
 ## Related services
 
 - `App\Repository\UserRepository` implements `PasswordUpgraderInterface` so Symfony can rehash passwords transparently.
-- `App\Service\MailService` is responsible for the actual delivery — see [email](14-email.md).
+- `App\Email\EmailComposer` + `App\Service\MailService` handle delivery — see [email](14-email.md).
 - `App\EventSubscriber\InactiveUserSubscriber` keeps deactivated users out of the application even between login and logout — see [http-subscribers](06-http-subscribers.md).

@@ -2,6 +2,8 @@
 
 namespace App\Controller;
 
+use App\Email\EmailCode;
+use App\Email\EmailComposer;
 use App\Entity\Role;
 use App\Entity\User;
 use App\Form\ChangePasswordForm;
@@ -11,7 +13,6 @@ use App\Repository\Filter\User as UserFilter;
 use App\Repository\RoleRepository;
 use App\Repository\UserRepository;
 use App\Service\ConfigService;
-use App\Service\MailService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Attribute\Template;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -43,7 +44,7 @@ final class AuthController extends AbstractController
         private readonly UserRepository $userRepo,
         private readonly RoleRepository $roleRepository,
         private readonly ConfigService $configService,
-        private readonly MailService $mailService,
+        private readonly EmailComposer $emailComposer,
         private readonly TranslatorInterface $translator,
         private readonly ResetPasswordHelperInterface $resetPasswordHelper,
         private readonly VerifyEmailHelperInterface $verifyEmailHelper,
@@ -173,21 +174,16 @@ final class AuthController extends AbstractController
             return $this->redirectToRoute('reset_password_request');
         }
 
-        $subject = $this->translator->trans('email.resetPasswordRequest.subject');
-        $content = [
-            $this->translator->trans('email.resetPasswordRequest.content1'),
-            $this->translator->trans('email.resetPasswordRequest.content2'),
-        ];
-        $buttons = [
-            $this->translator->trans('email.resetPasswordRequest.button') => $this->generateUrl('reset_password', ['token' => $resetToken->getToken()], UrlGeneratorInterface::ABSOLUTE_URL),
-        ];
         $timeToExpire = $this->translator->trans($resetToken->getExpirationMessageKey(), $resetToken->getExpirationMessageData(), 'ResetPasswordBundle');
-        $postContent = [
-            $this->translator->trans('email.resetPasswordRequest.postContent1', ['%time%' => $timeToExpire]),
-        ];
-        $html = $this->renderView('mails/template.html.twig', ['subject' => $subject, 'content' => $content, 'buttons' => $buttons, 'postContent' => $postContent]);
-        $emails = [$user->getEmail()];
-        $this->mailService->send($subject, $html, $emails);
+        $sent = $this->emailComposer->send(EmailCode::RESET_PASSWORD, [$user->getEmail()], [
+            'url' => $this->generateUrl('reset_password', ['token' => $resetToken->getToken()], UrlGeneratorInterface::ABSOLUTE_URL),
+            'expiresIn' => $timeToExpire,
+        ]);
+        if (!$sent) {
+            $this->addFlash('error', $this->translator->trans('app.messages.emailSendFailed'));
+
+            return $this->redirectToRoute('reset_password_request');
+        }
 
         $this->setTokenObjectInSession($resetToken);
 
@@ -255,28 +251,16 @@ final class AuthController extends AbstractController
     {
         $signatureComponents = $this->verifyEmailHelper->generateSignature('verify', (string) $user->getId(), $user->getEmail(), ['id' => $user->getId()]);
 
-        $subject = $this->translator->trans('email.verify.subject');
-        $content = [
-            $this->translator->trans('email.verify.content1'),
-            $this->translator->trans('email.verify.content2'),
-        ];
-        $buttons = [
-            $this->translator->trans('email.verify.button') => $signatureComponents->getSignedUrl(),
-        ];
         $timeToExpire = $this->translator->trans($signatureComponents->getExpirationMessageKey(), $signatureComponents->getExpirationMessageData(), 'VerifyEmailBundle');
-        $postContent = [
-            $this->translator->trans('email.verify.postContent1', ['%time%' => $timeToExpire]),
-        ];
-        $html = $this->renderView('mails/template.html.twig', [
-            'subject' => $subject,
-            'content' => $content,
-            'buttons' => $buttons,
-            'postContent' => $postContent,
+        $sent = $this->emailComposer->send(EmailCode::VERIFY_EMAIL, [$user->getEmail()], [
+            'url' => $signatureComponents->getSignedUrl(),
+            'expiresIn' => $timeToExpire,
         ]);
-        $emails = [$user->getEmail()];
-        $this->mailService->send($subject, $html, $emails);
 
-        $this->addFlash('success', $this->translator->trans('app.messages.verifySended'));
+        $this->addFlash(
+            $sent ? 'success' : 'error',
+            $this->translator->trans($sent ? 'app.messages.verifySended' : 'app.messages.emailSendFailed'),
+        );
 
         return $this->redirectToRoute('home');
     }

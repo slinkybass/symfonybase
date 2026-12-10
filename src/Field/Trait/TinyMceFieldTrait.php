@@ -20,6 +20,7 @@ trait TinyMceFieldTrait
     public const OPTION_PRESET = 'data-texteditor-preset';
 
     public const PRESET_BASIC = 'basic';
+    public const PRESET_EMAIL = 'email';
 
     public const OPTION_RESIZE = 'data-texteditor-resize';
     public const OPTION_SPELLCHECK = 'data-texteditor-spellcheck';
@@ -62,6 +63,7 @@ trait TinyMceFieldTrait
      * Named TinyMCE option bundle. Pass a `PRESET_*` constant.
      * `PRESET_BASIC` = safe public content (undo/b/i/u/lists/link/emoticons/charmap/preview;
      * paste_as_text; no fonts/colors/blocks; autoresize min≈5 rows / max 200px).
+     * `PRESET_EMAIL` = mail body WYSIWYG (`data-texteditor-email-chrome` + web-safe fonts).
      * Per-option setters override the preset.
      *
      * @param self::PRESET_* $preset
@@ -270,7 +272,7 @@ trait TinyMceFieldTrait
         return $this;
     }
 
-    /** Extra CSS appended after Tabler content theme (`content_style`). */
+    /** Extra CSS appended after the content theme (`content_style`; Tabler or email preset). */
     public function setContentStyle(string $css): self
     {
         $this->setHtmlAttribute(self::OPTION_CONTENT_STYLE, $css);

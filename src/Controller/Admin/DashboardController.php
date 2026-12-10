@@ -16,6 +16,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Locale;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Option\EA;
 use EasyCorp\Bundle\EasyAdminBundle\Config\UserMenu;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
 use EasyCorp\Bundle\EasyAdminBundle\Twig\Component\Option\ButtonStyle;
@@ -53,13 +54,10 @@ final class DashboardController extends AbstractDashboardController
         $dashboard->setDefaultColorScheme('light');
         $dashboard->renderContentMaximized();
 
-        $localesStr = explode('|', $this->getParameter('locales'));
-        $locales = [];
-        foreach ($localesStr as $localeStr) {
-            if ($localeStr) {
-                $locales[] = Locale::new($localeStr, ucfirst(Locales::getName($localeStr)).' ('.$localeStr.')', 'language');
-            }
-        }
+        $locales = array_map(
+            fn ($locale) => Locale::new($locale, ucfirst(Locales::getName($locale)).' ('.$locale.')', 'language'),
+            array_filter(explode('|', $this->getParameter('locales'))),
+        );
         if (count($locales) > 1) {
             $dashboard->setLocales($locales);
         }
@@ -107,6 +105,7 @@ final class DashboardController extends AbstractDashboardController
         $permissionMedia = Permission::MEDIA;
         $permissionSettings = Permission::crud('settings');
         $permissionConfig = Permission::crud('config');
+        $permissionEmailTemplate = Permission::crud('emailTemplate');
         $permissionDemoEntity = Permission::crud('demoEntity');
         if ($config->enablePublic) {
             $userItems[] = MenuItem::linkTo(Cruds\UserCrudController::class, $this->translator->trans('entities.user.plural'), 'user')->setPermission($permissionUser);
@@ -126,6 +125,13 @@ final class DashboardController extends AbstractDashboardController
 
         $configItems = [];
         $configItemsAvailable = [];
+        $configItems[] = MenuItem::linkTo(Cruds\EmailTemplateCrudController::class, $this->translator->trans('entities.emailTemplate.plural'), 'mail')
+            ->setQueryParameter(EA::FILTERS, [
+                'isLayout' => ['value' => false],
+                'hidden_filters' => ['isLayout' => true],
+            ])
+            ->setPermission($permissionEmailTemplate);
+        $configItemsAvailable[] = $this->isGranted($permissionEmailTemplate);
         $settingsLink = MenuItem::linkTo(Cruds\SettingsCrudController::class, $this->translator->trans('entities.settings.singular'), 'tool')->setPermission($permissionSettings);
         $configItemsAvailable[] = $this->isGranted($permissionSettings);
         $configItems[] = $configId ? $settingsLink->setAction(Crud::PAGE_DETAIL)->setEntityId($configId) : $settingsLink->setAction(Crud::PAGE_NEW);

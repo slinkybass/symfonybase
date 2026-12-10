@@ -45,7 +45,7 @@ Tras el login interactivo, el [`UserLoginSubscriber`](06-http-subscribers.md#use
 1. Construye `RegistrationForm` (`src/Form/RegistrationForm.php`) sobre un `User` nuevo. El formulario obtiene los campos a través de `App\Form\FormGenerator` e incluye un `plainPassword` repetido no mapeado y un switch `acceptTerms` también no mapeado.
 2. Al enviar, busca el rol por defecto usando `AppConfig::roleDefaultRegisterId`. Si no existe o ya no está disponible, se añade un flash `app.messages.registerMissingDefaultRole` y se redirige a `register`.
 3. Persiste el nuevo usuario con la contraseña hasheada, `verified = false` y el rol resuelto.
-4. Llama a `sendVerifyEmail()`, que firma una URL de verificación mediante `VerifyEmailHelperInterface`, renderiza `templates/mails/template.html.twig` y la envía a través de `App\Service\MailService`.
+4. Llama a `sendVerifyEmail()`, que firma una URL de verificación mediante `VerifyEmailHelperInterface` y la envía con `App\Email\EmailComposer` (`verify_email`).
 
 El enlace de registro en la página de login es condicional según `appConfig.enableRegister`.
 
@@ -66,7 +66,7 @@ El login interactivo rechaza las cuentas no verificadas (ver [UserLoginSubscribe
 El flujo en `AuthController`:
 
 1. `resetPasswordRequest` — recoge el email mediante `ResetPasswordRequestForm` y busca el usuario con `UserRepository::filterOne([new EmailFilter(...)])`. Si el usuario existe pero está inactivo o no verificado, se añade un flash traducido; en caso contrario se invoca `sendResetPasswordRequestEmail()`.
-2. `sendResetPasswordRequestEmail` — genera un token de recuperación (cuando el usuario existe), renderiza `mails/template.html.twig`, lo envía a través de `MailService`, almacena el objeto token en la sesión y redirige siempre a `reset_password_request_sent` para evitar la enumeración de emails.
+2. `sendResetPasswordRequestEmail` — genera un token de recuperación (cuando el usuario existe), lo envía con `EmailComposer` (`reset_password`), almacena el objeto token en la sesión y redirige siempre a `reset_password_request_sent` para evitar la enumeración de emails.
 3. `resetPasswordRequestSent` — depende de `getTokenObjectFromSession()` y muestra `app.messages.resetPasswordRequestSent`.
 4. `resetPassword/{token}` — valida el token, construye `ChangePasswordForm`, hashea la nueva contraseña, elimina la solicitud y redirige a `login` con un flash de éxito.
 
@@ -79,5 +79,5 @@ La verificación de email queda solo en el registro: cambiar el email en el perf
 ## Servicios relacionados
 
 - `App\Repository\UserRepository` implementa `PasswordUpgraderInterface` para que Symfony pueda rehaschear contraseñas de forma transparente.
-- `App\Service\MailService` se encarga del envío real de correos — ver [email](14-email.md).
+- `App\Email\EmailComposer` + `App\Service\MailService` se encargan del correo — ver [email](14-email.md).
 - `App\EventSubscriber\InactiveUserSubscriber` mantiene a los usuarios desactivados fuera de la aplicación incluso entre el login y el logout — ver [http-subscribers](06-http-subscribers.md).

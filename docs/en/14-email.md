@@ -1,74 +1,43 @@
 # Email
 
-The base sends only transactional email out of the box (verification and reset password) using **Symfony Mailer**.
+The base sends transactional mail with **Symfony Mailer**. Content lives in the **database** (`EmailTemplate`), editable in EasyAdmin. Defaults are created with a bootstrap command.
 
 ## Transport
 
-`config/packages/mailer.yaml`:
+`config/packages/mailer.yaml` → `MAILER_DSN` (defaults to `null://null`).
 
-```yaml
-framework:
-    mailer:
-        dsn: "%env(MAILER_DSN)%"
-```
+`App\Service\MailService` is the sole delivery entry point (From from `AppConfig`, recipient redirect outside prod).
 
-`MAILER_DSN` defaults to `null://null`, so no email is sent until you configure a real transport in `.env.local` (SMTP, SendGrid, Mailgun, ...).
+## Composer
 
-## `App\Service\MailService`
+`App\Email\EmailComposer` loads the template by `code` + locale (falling back to `kernel.default_locale`), interpolates `{{ placeholders }}`, and sends via `MailService`. `send()` returns `false` if the template is missing or transport fails.
 
-`src/Service/MailService.php`. Single entry point for outgoing email.
+Always wrapped in `templates/mails/db_body.html.twig` (chrome over `base.html.twig`). If a layout is set, `getFullContent()` puts layout+body (`{{ content }}`) inside; otherwise just the body. The admin TinyMCE editor loads the same chrome (`mails/editor_chrome.html.twig`) as a non-editable region and persists only the body.
 
 ```php
-public function send(
-    string $subject,
-    string $html,
-    array $to = [],
-    array $cc = [],
-    array $bcc = [],
-    array $attachments = [],
-): bool;
-```
-
-Behavior:
-
-- Builds the `From` address from `AppConfig`: `new Address($config->senderEmail, $config->appName)`.
-- In **non-prod environments** every recipient is replaced by `appConfig.senderEmail` so test emails never reach real users.
-- In prod, an empty `$to` list is treated as an error (logged and `false`).
-- Attachments are added with `attachFromPath()`.
-- Transport errors are logged via `LoggerInterface` and swallowed; the method returns `true` only when the transport accepted the message.
-
-## Templates
-
-`templates/mails/`:
-
-- `base.html.twig` — master HTML email skeleton (reusable layout).
-- `template.html.twig` — extends the base and renders the standard transactional email shape: subject heading, paragraphs, call-to-action button(s), post-content paragraphs.
-
-`AuthController` renders `template.html.twig` with these variables:
-
-```php
-$this->renderView('mails/template.html.twig', [
-    'subject'     => ..., // string used as the email H1
-    'content'     => [...], // array of paragraphs above the button
-    'buttons'     => [label => url, ...],
-    'postContent' => [...], // array of paragraphs below the button
+$this->emailComposer->send(EmailCode::VERIFY_EMAIL, [$email], [
+    'url' => $url,
+    'expiresIn' => $expiresIn,
 ]);
 ```
 
-## Where it is used
+Codes and variables: `App\Email\EmailCode` (`VARIABLES`).
 
-Currently only by `App\Controller\AuthController`:
+## Bootstrap
 
-| Email                  | Subject (i18n key)                   | Triggered when                                   |
-| ---------------------- | ------------------------------------ | ------------------------------------------------ |
-| Email verification     | `email.verify.subject`               | After successful registration                    |
-| Reset password request | `email.resetPasswordRequest.subject` | A reset is requested for an active+verified user |
+```bash
+php bin/console app:create-email-templates
+```
 
-Translations for subject, content paragraphs, button labels, and post-content live under `email.*` in `translations/messages.es.yaml`.
+Idempotent: creates `verify_email` and `reset_password` from `email.<code>.subject` / `email.<code>.body` when missing.
 
-## Adding a new email
+## Entity / admin
 
-1. Translate the subject / body fragments under `email.<name>.*` in `translations/messages.<locale>.yaml`.
-2. Build the `subject`, `content`, `buttons`, and `postContent` arrays in the calling service or controller.
-3. Render `mails/template.html.twig` (or `mails/base.html.twig` for a bespoke layout).
-4. Send through `MailService::send()`.
+`App\Entity\EmailTemplate` (`email_template`): unique `code`+`locale`, `subject`/`body`, optional layout (`isLayout` + `{{ content }}`). In admin, non-layout emails disallow NEW/DELETE (seed owns the catalog); detail shows merged HTML. Features are toggled in Config (`enableRegister`, `enableResetPassword`), not on the template.
+
+## Adding an email in a product app
+
+1. Constant + entry in `EmailCode::VARIABLES`.
+2. `email.<code>.subject` and `email.<code>.body` translation keys (seed defaults).
+3. Extend / run `app:create-email-templates`.
+4. `EmailComposer::send($code, $to, $context)`.

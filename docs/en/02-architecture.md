@@ -25,6 +25,7 @@ src/
 ├── Repository/                  # AbstractRepository + entity repositories
 │   └── Filter/                  # Filter system: AbstractFilter + per-entity filter classes
 ├── Security/                    # AdminUserTrait + Permission helper + PermissionVoter + VirtualPermission sentinel
+├── Email/                       # EmailComposer, EmailCode, PlaceholderRenderer (DB content)
 ├── Service/                     # ConfigService, MailService, RolePermissions
 ├── Twig/
 │   ├── Components/              # Live components (User, Role, UserAvatar, Media)

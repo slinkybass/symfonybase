@@ -1,0 +1,7 @@
+{% extends 'mails/base.html.twig' %}
+
+{% block subject %}{{ subject }}{% endblock %}
+
+{% block content %}
+    {{ body|raw }}
+{% endblock %}

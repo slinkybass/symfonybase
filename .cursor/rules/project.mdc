@@ -60,7 +60,8 @@ src/
 │   ├── AuthController.php      # Login, registro, verify-email, reset-password (SymfonyCasts traits + repos/filtros)
 │   ├── PrivacyController.php   # Páginas legales/cookies condicionadas por Config
 │   └── PublicController.php    # Ruta home pública
-├── Entity/                     # Modelo persistido: User, Role, Config, ResetPasswordRequest; Enum/UserGender
+├── Email/                      # EmailComposer, EmailCode, PlaceholderRenderer (contenido en BD)
+├── Entity/                     # Modelo persistido: User, Role, Config, EmailTemplate, ResetPasswordRequest; Enum/UserGender
 ├── EventListener/              # Doctrine entity listener: invalidación cache config (ConfigCacheListener)
 ├── EventSubscriber/            # Locale (40), Media/Artgris dirs (30), Access por listas de rutas + constantes privacy/cookies (7), InactiveUser (5), UserLogin (security.interactive_login)
 ├── Field/                      # Wrappers EasyAdmin + FieldGenerator; traits de plugin en Field/Trait/ (FieldTrait)
@@ -68,9 +69,9 @@ src/
 ├── Model/
 │   └── AppConfig.php           # DTO mutable de configuración resuelta (no es entidad Doctrine); ids, no proxies, en lo cacheado
 ├── Repository/
-│   ├── Filter/                 # Filtros composables por entidad (User/, Role/), OrderFilter, enums ComparisonOperator / OrderDirection
+│   ├── Filter/                 # Filtros composables por entidad (User/, Role/, EmailTemplate/), OrderFilter, enums ComparisonOperator / OrderDirection
 │   ├── AbstractRepository.php  # API común: filter, filterOne, filterFirst, filterCount, filterExists, filterPaginated, applyFilters
-│   └── *Repository.php         # UserRepository (+ PasswordUpgraderInterface), RoleRepository, ConfigRepository, ResetPasswordRequestRepository
+│   └── *Repository.php         # UserRepository (+ PasswordUpgraderInterface), RoleRepository, ConfigRepository, EmailTemplateRepository, ResetPasswordRequestRepository
 ├── Security/
 │   ├── AdminUserTrait.php      # user(): User en controladores bajo ^/admin
 │   ├── Permission.php          # Ids y registros EXTRA_PERMISSIONS, EXTRA_CRUD_ACTIONS, DISABLED_CRUD_ACTIONS
@@ -79,11 +80,11 @@ src/
 │       └── PermissionVoter.php # isGranted() / setPermission() contra RolePermissions
 ├── Service/
 │   ├── ConfigService.php       # Ensambla AppConfig (defaults + fila Config + rutas AssetMapper para logo/favicon) y cachea
-│   ├── MailService.php         # Envío de correo
+│   ├── MailService.php         # Transporte de correo
 │   └── RolePermissions.php     # Árbol y comprobación de permisos; escanea `src/Controller/Admin/Cruds/*CrudController.php` con Finder
 ├── Twig/
 │   ├── Components/             # Clases PHP de Twig Components (User, Role, Media, UserAvatar)
-│   └── *Extension.php          # AppConfig global, enums, JSON, HEX/RGB, permisos en Twig…
+│   └── *Extension.php          # AppConfig global, enums, JSON, HEX/RGB, permisos, variables de email en Twig…
 ├── Util/                       # Utilidades p.ej. PasswordGenerator
 └── Kernel.php
 ```
@@ -98,10 +99,11 @@ src/
 | `Role` | `role` | **OneToMany** `User` (`users`, mappedBy `role`). Campo JSON `permissions`. `displayName` + generación de `name` tipo `ROLE_*` en `setDisplayName` si aún sin `id`. |
 | `Config` | `config` | En **BD / Doctrine** sigue existiendo **ManyToOne** opcional a `Role` en el campo persistido **`roleDefaultRegister`** (formularios EasyAdmin y entidad `Config`). El DTO cacheado `AppConfig` usa **`roleDefaultRegisterId`** (véase Rules → Configuration). Singleton lógico vía `ConfigRepository::filterFirst()` + `ConfigService`. |
 | `ResetPasswordRequest` | `resetPasswordRequest` | **ManyToOne** `User` obligatorio. Implementa `ResetPasswordRequestInterface` + trait SymfonyCasts. |
+| `EmailTemplate` | `email_template` | Contenido de emails tipados (`code`+`locale` únicos). **ManyToOne** opcional a otro `EmailTemplate` como layout (`isLayout`). Defaults: `app:create-email-templates`. |
 
 **`AppConfig` (no es entidad):** vista materializada en runtime/caché; para el rol por defecto de registro expone **`roleDefaultRegisterId` (`?int`)**, derivado del id de `Config::getRoleDefaultRegister()`, para no serializar entidades Doctrine dentro de `CacheInterface`.
 
-No hay más entidades en `src/Entity/`. `ResetPasswordRequest` es la única entidad “de integración” con SymfonyCasts además del núcleo User/Role/Config.
+`ResetPasswordRequest` es la única entidad “de integración” con SymfonyCasts además del núcleo User/Role/Config/EmailTemplate.
 
 ---
 

@@ -9,6 +9,7 @@ app:
     verifySended: Te hemos enviado un email con un enlace para verificar tu dirección. Si no lo recibes, revisa la carpeta de spam.
     verifyDone: El email se ha confirmado correctamente. Ya puedes iniciar sesión.
     registerMissingDefaultRole: El registro no está disponible en este momento. Contacta con el administrador.
+    emailSendFailed: No se ha podido enviar el email. Inténtalo de nuevo más tarde o contacta con el administrador.
 admin:
   home:
     title: Inicio
@@ -46,18 +47,15 @@ public:
     acceptTerms: Acepto los términos de uso y privacidad
     acceptTermsUrl: Acepto los <a href="%url%" target="_blank">términos de uso y privacidad</a>
 email:
-  resetPasswordRequest:
-    subject: Solicitud de recuperación de contraseña.
-    content1: ¡Hola!
-    content2: Has recibido este email porque has solicitado la recuperación de tu contraseña.
-    postContent1: Este enlace caducará aproximadamente en %time%.
-    button: Recuperar contraseña
-  verify:
-    subject: Confirmación de dirección de email.
-    content1: ¡Hola!
-    content2: Confirma tu dirección de email haciendo clic en el siguiente enlace.
-    postContent1: Este enlace caducará aproximadamente en %time%.
-    button: Confirmar mi dirección de correo
+  verify_email:
+    subject: Confirmación de dirección de email
+    body: '<p>Confirma tu dirección de email haciendo clic en el siguiente enlace.</p><p><a href="{{ url }}" target="_blank">Confirmar mi dirección de correo</a></p><p>Este enlace caducará aproximadamente en {{ expiresIn }}.</p>'
+  reset_password:
+    subject: Solicitud de recuperación de contraseña
+    body: '<p>Has recibido este email porque has solicitado la recuperación de tu contraseña.</p><p><a href="{{ url }}" target="_blank">Recuperar contraseña</a></p><p>Este enlace caducará aproximadamente en {{ expiresIn }}.</p>'
+  variables:
+    url: Enlace
+    expiresIn: Tiempo de caducidad
 entities:
   demoEntity:
     singular: Demo
@@ -140,6 +138,19 @@ entities:
       media_upload: Subir archivos
       media_edit: Editar archivos
       media_folders: Crear carpetas
+  emailTemplate:
+    singular: Plantilla de email
+    plural: Plantillas de emails
+    singularLayout: Plantilla base
+    pluralLayout: Plantillas base
+    sections:
+      data: Datos de la plantilla
+    fields:
+      code: ID
+      locale: Idioma
+      subject: Asunto
+      name: Nombre
+      body: Contenido
   media:
     singular: Media
     plural: Media

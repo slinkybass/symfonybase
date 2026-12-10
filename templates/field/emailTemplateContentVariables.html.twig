@@ -1,0 +1,110 @@
+{% block texteditor_variables_widget %}
+    {% set entity = form.parent.vars.data is defined ? form.parent.vars.data : null %}
+    {% set isLayout = entity and attribute(entity, 'isLayout') is defined ? entity.isLayout : false %}
+    {% set code = entity and attribute(entity, 'code') is defined ? entity.code : null %}
+    {% set layoutBody = (entity and not isLayout and entity.layout) ? entity.layout.body : null %}
+    {% set emailChrome = include('mails/editor_chrome.html.twig', { layoutBody: layoutBody }) %}
+
+    {% set chromeMap = null %}
+    {% if not isLayout %}
+        {# Keys must be non-numeric: Twig |merge uses array_merge and renumbers "5" → 0. #}
+        {% set chromeMap = { '_none': include('mails/editor_chrome.html.twig', { layoutBody: null }) } %}
+        {% for layout in email_layout_templates() %}
+            {% set chromeMap = chromeMap|merge({
+                ('id_' ~ layout.id): include('mails/editor_chrome.html.twig', { layoutBody: layout.body }),
+            }) %}
+        {% endfor %}
+    {% endif %}
+
+    {% set commands = [] %}
+    {% if isLayout %}
+        {% set commands = [{ value: '{{ content }}', label: 'entities.emailTemplate.singular'|trans }] %}
+    {% elseif code %}
+        {% for variable in email_definition_variables(code) %}
+            {% set commands = commands|merge([{ value: '{{ ' ~ variable.name ~ ' }}', label: variable.label|trans }]) %}
+        {% endfor %}
+    {% endif %}
+
+    {% if commands|length %}
+        <div class="btn-list mb-2">
+            {% for command in commands %}
+                <button type="button" class="btn btn-sm" data-email-var="{{ command.value }}">
+                    {{ command.label }}
+                </button>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div
+        data-texteditor-email-chrome="{{ emailChrome|e('html_attr') }}"
+        {% if chromeMap %}data-email-layout-chromes="{{ chromeMap|json_encode|e('html_attr') }}"{% endif %}
+    >
+        {{ block('ea_text_editor_widget') }}
+    </div>
+
+    <script type="module">
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('[data-email-var]').forEach(($button) => {
+                $button.addEventListener('click', () => {
+                    const value = $button.getAttribute('data-email-var');
+                    const $root = $button.closest('.form-widget, .field-text_editor, .ea-text-editor-wrapper')?.parentElement
+                        ?? $button.parentElement?.parentElement;
+                    const $textarea = $root?.querySelector('textarea');
+                    if (!$textarea) {
+                        return;
+                    }
+                    const editor = window.tinymce?.get($textarea.id);
+                    if (editor) {
+                        editor.insertContent(value);
+                        return;
+                    }
+                    $textarea.value += value;
+                    $textarea.dispatchEvent(new Event('input', { bubbles: true }));
+                });
+            });
+
+            document.querySelectorAll('[data-email-layout-chromes]').forEach(($wrap) => {
+                let chromes = {};
+                try {
+                    chromes = JSON.parse($wrap.getAttribute('data-email-layout-chromes') || '{}');
+                } catch {
+                    return;
+                }
+                const $select = $wrap.closest('form')?.querySelector('select[name$="[layout]"]');
+                if (!$select) {
+                    return;
+                }
+
+                const applyChrome = () => {
+                    const raw = $select.tomselect ? $select.tomselect.getValue() : $select.value;
+                    const key = !raw ? '_none' : ('id_' + String(Array.isArray(raw) ? raw[0] : raw));
+                    const chrome = chromes[key] ?? chromes._none;
+                    if (!chrome) {
+                        return;
+                    }
+                    $wrap.setAttribute('data-texteditor-email-chrome', chrome);
+                    const $textarea = $wrap.querySelector('textarea');
+                    const editor = $textarea && window.tinymce?.get($textarea.id);
+                    if (!editor) {
+                        return;
+                    }
+                    const editable = editor.getBody()?.querySelector('#mce-email-body');
+                    editor.setContent(editable ? editable.innerHTML : editor.getContent());
+                };
+
+                $select.addEventListener('change', applyChrome);
+                if ($select.tomselect) {
+                    $select.tomselect.on('change', applyChrome);
+                    $select.tomselect.on('clear', applyChrome);
+                } else {
+                    document.addEventListener('ea.autocomplete.connect', (event) => {
+                        if (event.target === $select && $select.tomselect) {
+                            $select.tomselect.on('change', applyChrome);
+                            $select.tomselect.on('clear', applyChrome);
+                        }
+                    }, { once: true });
+                }
+            });
+        });
+    </script>
+{% endblock %}

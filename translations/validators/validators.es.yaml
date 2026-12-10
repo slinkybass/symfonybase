@@ -1,2 +1,3 @@
 userEmailAlreadyExists: Ya existe un usuario con la misma dirección de email.
 currentPasswordInvalid: La contraseña actual no es correcta.
+emailTemplateCodeLocaleAlreadyExists: Ya existe una plantilla con este ID e idioma.

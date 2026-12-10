@@ -1,0 +1,26 @@
+{# @var ea \EasyCorp\Bundle\EasyAdminBundle\Context\AdminContext #}
+{# @var field \EasyCorp\Bundle\EasyAdminBundle\Dto\FieldDto #}
+{# @var entity \EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto #}
+{#
+ # Detail preview — same as EmailComposer: always mails/db_body.html.twig
+ # around getFullContent() (layout+body if a layout is set, else body only).
+ # Iframe isolates mail chrome from Tabler/EasyAdmin CSS.
+ #}
+{% set email = entity.instance %}
+{% set content = email.fullContent %}
+
+{% if content is empty %}
+    {{ include(ea().templatePath('label/empty')) }}
+{% else %}
+    {% set previewHtml = include('mails/db_body.html.twig', {
+        subject: email.subject ?? '',
+        body: content,
+    }) %}
+
+    <iframe
+        class="email-template-preview w-100 rounded border"
+        style="min-height: 480px; background-color: #f6f6f6;"
+        title="{{ field.label|trans }}"
+        src="data:text/html;charset=utf-8,{{ previewHtml|url_encode }}"
+    ></iframe>
+{% endif %}

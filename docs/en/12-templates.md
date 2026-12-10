@@ -26,9 +26,9 @@ templates/
 │   ├── user.html.twig
 │   ├── userAvatar.html.twig
 │   └── userIndexSelf.html.twig
-├── mails/                       # Email templates rendered by MailService
+├── mails/                       # Email HTML chrome (content in DB)
 │   ├── base.html.twig
-│   └── template.html.twig
+│   └── db_body.html.twig
 ├── privacy/                     # /privacy and /cookies pages
 │   ├── cookies.html.twig
 │   └── privacy.html.twig
@@ -51,7 +51,7 @@ templates/
 - `templates/bundles/EasyAdminBundle/components/` overrides `ActionMenu`, `Button`, and `Icon` Live Components used by EasyAdmin.
 - `templates/bundles/EasyAdminBundle/label/empty.html.twig` is a blank label used by some custom field templates.
 - `templates/bundles/ArtgrisFileManagerBundle/` and `templates/bundles/ArkounayUxMediaBundle/` adapt the file manager and the UX Media widget to the same look-and-feel.
-- `templates/mails/base.html.twig` is the email skeleton extended by `template.html.twig`, which `MailService` renders for transactional emails (verification, password reset). See [email](14-email.md).
+- `templates/mails/base.html.twig` + `db_body.html.twig` always wrap `EmailTemplate` content (optional layout + body). See [email](14-email.md).
 - `templates/admin/media.html.twig` is rendered by `AdminController::media` (`#[AdminRoute('/media')]`) and embeds the Artgris file manager.
 
 ## Field templates

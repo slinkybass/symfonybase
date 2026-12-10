@@ -26,9 +26,9 @@ templates/
 │   ├── user.html.twig
 │   ├── userAvatar.html.twig
 │   └── userIndexSelf.html.twig
-├── mails/                       # Plantillas de correo renderizadas por MailService
+├── mails/                       # Chrome HTML de correo (contenido en BD)
 │   ├── base.html.twig
-│   └── template.html.twig
+│   └── db_body.html.twig
 ├── privacy/                     # Páginas /privacy y /cookies
 │   ├── cookies.html.twig
 │   └── privacy.html.twig
@@ -51,7 +51,7 @@ templates/
 - `templates/bundles/EasyAdminBundle/components/` sobrescribe los Live Components `ActionMenu`, `Button` e `Icon` utilizados por EasyAdmin.
 - `templates/bundles/EasyAdminBundle/label/empty.html.twig` es una etiqueta vacía usada por algunas plantillas de campos personalizados.
 - `templates/bundles/ArtgrisFileManagerBundle/` y `templates/bundles/ArkounayUxMediaBundle/` adaptan el gestor de archivos y el widget UX Media al mismo aspecto visual.
-- `templates/mails/base.html.twig` es el esqueleto de correo extendido por `template.html.twig`, que `MailService` renderiza para los correos transaccionales (verificación, restablecimiento de contraseña). Ver [email](14-email.md).
+- `templates/mails/base.html.twig` + `db_body.html.twig` envuelven siempre el contenido de `EmailTemplate` (layout opcional + body). Ver [email](14-email.md).
 - `templates/admin/media.html.twig` es renderizado por `AdminController::media` (`#[AdminRoute('/media')]`) e integra el gestor de archivos de Artgris.
 
 ## Plantillas de campos

@@ -20,6 +20,9 @@
  * before per-option attrs (explicit attrs win). `basic` ≈ safe public content
  * (no chrome; autoresize; min 120 / max 200; toolbar: undo/redo, b/i/u, lists,
  * link, emoticons, charmap, preview; paste_as_text + valid_elements).
+ * `email` ≈ real mail chrome from `data-texteditor-email-chrome` (base ± layout;
+ * editable `#mce-email-body` only; GetContent strips chrome). Fallback content_style
+ * card when chrome attr is absent. Web-safe fonts; no Tabler theme.
  *
  * Height vs autoresize: TinyMCE ignores `height` while `autoresize` is loaded.
  * `data-texteditor-height` drops `autoresize` from the default plugin list (fixed
@@ -28,7 +31,9 @@
  * autoresize bounds.
  *
  * App infra (not data-*): oxide/oxide-dark skin toggle via data-bs-theme;
- * content body colors from Tabler CSS vars; license_key gpl; skin/content_css false.
+ * content body colors from Tabler CSS vars (skipped for `email` preset);
+ * license_key gpl; skin/content_css false; entity_encoding raw (UTF-8 literals
+ * instead of named HTML entities).
  *
  * Not mapped: setup/init callbacks; file_picker_callback; custom formats/style_formats;
  * images_upload_*; paste_preprocess; dynamic plugin loading beyond the bundled set.
@@ -104,9 +109,25 @@ export const ATTR = {
     QUICKBARS_SELECTION_TOOLBAR: "data-texteditor-quickbars-selection-toolbar",
     QUICKBARS_INSERT_TOOLBAR: "data-texteditor-quickbars-insert-toolbar",
     CONTENT_STYLE: "data-texteditor-content-style",
+    EMAIL_CHROME: "data-texteditor-email-chrome",
 };
 
+/** Placeholder in `data-texteditor-email-chrome` HTML; swapped for `#mce-email-body`. */
+export const EMAIL_BODY_MARKER = "[[[MCE_EMAIL_BODY]]]";
+export const EMAIL_BODY_ID = "mce-email-body";
+
 export const PRESET_BASIC = "basic";
+export const PRESET_EMAIL = "email";
+
+/** Default canvas/card theme when email chrome HTML is absent (not Tabler admin theme). */
+export const EMAIL_CONTENT_THEME = {
+    canvas: "#f6f6f6",
+    background: "#ffffff",
+    color: "#182433",
+    fontFamily: "sans-serif",
+    fontSize: "14px",
+    lineHeight: "1.5",
+};
 
 /** Named option bundles. Applied before per-attr overrides. */
 export const PRESETS = {
@@ -126,6 +147,24 @@ export const PRESETS = {
         max_height: 200,
         paste_as_text: true,
         valid_elements: "p,br,strong/b,em/i,u,a[href|target|rel],ul,ol,li",
+    },
+    // Email body: optional chrome via data-texteditor-email-chrome; web-safe fonts.
+    // table_toolbar false: default floats on any <td> ancestor; re-enabled only for
+    // tables inside #mce-email-body.
+    [PRESET_EMAIL]: {
+        plugins: ["advlist", "autolink", "autoresize", "charmap", "code", "emoticons", "image", "link", "lists", "preview", "table", "wordcount"],
+        toolbar: "undo redo | bold italic underline strikethrough | fontfamily fontsize | alignleft aligncenter alignright alignjustify | outdent indent | numlist bullist | forecolor removeformat | link image table | emoticons charmap | code preview",
+        font_family_formats:
+            "Sans Serif=sans-serif;Arial=arial,helvetica,sans-serif;Georgia=georgia,palatino,serif;Courier New=courier new,courier,monospace;Tahoma=tahoma,arial,helvetica,sans-serif;Times New Roman=times new roman,times,serif;Verdana=verdana,geneva,sans-serif",
+        table_toolbar: false,
+        menubar: false,
+        contextmenu: false,
+        quickbars_selection_toolbar: false,
+        quickbars_insert_toolbar: false,
+        browser_spellcheck: true,
+        resize: false,
+        min_height: 280,
+        convert_urls: false,
     },
 };
 
@@ -157,6 +196,7 @@ export function editorDefaults() {
         content_css: false,
         branding: false,
         convert_urls: false,
+        entity_encoding: "raw",
         license_key: "gpl",
     };
 }
@@ -253,7 +293,7 @@ export function editorOptsFromElement(el, defaults = editorDefaults()) {
     }
 
     const extraContentStyle = el.hasAttribute(ATTR.CONTENT_STYLE) ? strAttr(el, ATTR.CONTENT_STYLE, "") : "";
-    opts.content_style = [editorContentStyle(), extraContentStyle].filter(Boolean).join(" ");
+    opts.content_style = [editorContentStyle(el), extraContentStyle].filter(Boolean).join(" ");
 
     return opts;
 }
@@ -267,8 +307,14 @@ export function createEditor(el, opts = editorOptsFromElement(el)) {
         ...opts,
         target: el,
         setup: (editor) => {
+            bindEmailChrome(editor, el);
             editor.on("init", () => {
                 applyEditorContentTheme(editor);
+                // TinyMCE paints the iframe element white by default; for email
+                // preset that hides the gray canvas around the 580px card.
+                if (isEmailPreset(el) && editor.iframeElement) {
+                    editor.iframeElement.style.backgroundColor = EMAIL_CONTENT_THEME.canvas;
+                }
                 // TinyMCE autoresize can lock onto a wrong chrome height on first
                 // paint and then skip later mceAutoResize when contentHeight is unchanged.
                 scheduleAutoresize(editor);
@@ -464,12 +510,222 @@ function tablerContentTheme() {
     };
 }
 
-function editorContentStyle() {
-    const { background, color, fontFamily } = tablerContentTheme();
+/**
+ * @param {Element|null|undefined} el
+ * @returns {boolean}
+ */
+function isEmailPreset(el) {
+    if (!el || typeof el.hasAttribute !== "function") {
+        return false;
+    }
+
+    return strAttr(el, ATTR.PRESET, null) === PRESET_EMAIL;
+}
+
+/**
+ * Chrome HTML from the textarea or a wrapping `[data-texteditor-email-chrome]`.
+ *
+ * @param {Element|null|undefined} el
+ * @returns {string|null}
+ */
+function emailChromeTemplate(el) {
+    if (!el) {
+        return null;
+    }
+    const own = strAttr(el, ATTR.EMAIL_CHROME, null);
+    if (own) {
+        return own;
+    }
+    const wrap = el.closest?.(`[${ATTR.EMAIL_CHROME}]`);
+    if (!wrap) {
+        return null;
+    }
+
+    return wrap.getAttribute(ATTR.EMAIL_CHROME);
+}
+
+/**
+ * @param {Element|null|undefined} el
+ * @returns {boolean}
+ */
+function hasEmailChrome(el) {
+    const chrome = emailChromeTemplate(el);
+
+    return Boolean(chrome && chrome.includes(EMAIL_BODY_MARKER));
+}
+
+/**
+ * Wrap stored body HTML in `data-texteditor-email-chrome` for WYSIWYG editing.
+ *
+ * @param {string} bodyHtml
+ * @param {string} chrome
+ * @returns {string}
+ */
+function wrapEmailBody(bodyHtml, chrome) {
+    return chrome.replaceAll(
+        EMAIL_BODY_MARKER,
+        `<div id="${EMAIL_BODY_ID}" contenteditable="true">${bodyHtml}</div>`,
+    );
+}
+
+/**
+ * Lock chrome nodes; keep `#mce-email-body` as the only editable island.
+ *
+ * @param {import('tinymce').Editor} editor
+ */
+function lockEmailChrome(editor) {
+    const root = editor.getBody?.();
+    const editable = root?.querySelector?.(`#${EMAIL_BODY_ID}`);
+    if (!root || !editable) {
+        return;
+    }
+    editable.setAttribute("contenteditable", "true");
+    root.querySelectorAll("*").forEach((node) => {
+        if (node === editable || editable.contains(node)) {
+            if (node !== editable) {
+                node.removeAttribute("contenteditable");
+            }
+            return;
+        }
+        node.setAttribute("contenteditable", "false");
+    });
+}
+
+/**
+ * Wire BeforeSetContent / GetContent / SetContent so only the body is persisted.
+ *
+ * @param {import('tinymce').Editor} editor
+ * @param {HTMLElement} el
+ */
+function bindEmailChrome(editor, el) {
+    if (!hasEmailChrome(el)) {
+        return;
+    }
+
+    editor.on("BeforeSetContent", (event) => {
+        if (event.selection) {
+            return;
+        }
+        // Re-read from DOM so callers can swap `data-texteditor-email-chrome` live.
+        const chrome = emailChromeTemplate(el);
+        if (!chrome || !chrome.includes(EMAIL_BODY_MARKER)) {
+            return;
+        }
+        const html = String(event.content ?? "");
+        if (html.includes(`id="${EMAIL_BODY_ID}"`) || html.includes(`id='${EMAIL_BODY_ID}'`)) {
+            return;
+        }
+        event.content = wrapEmailBody(html, chrome);
+    });
+
+    editor.on("GetContent", (event) => {
+        if (event.selection) {
+            return;
+        }
+        const editable = editor.getBody()?.querySelector(`#${EMAIL_BODY_ID}`);
+        if (!editable) {
+            return;
+        }
+        if (event.format === "text") {
+            event.content = editable.innerText ?? editable.textContent ?? "";
+            return;
+        }
+        event.content = editable.innerHTML;
+    });
+
+    editor.on("SetContent", () => {
+        lockEmailChrome(editor);
+    });
+
+    editor.on("init", () => {
+        lockEmailChrome(editor);
+        bindEmailBodyTableToolbar(editor);
+        const editable = editor.getBody()?.querySelector(`#${EMAIL_BODY_ID}`);
+        if (editable) {
+            editor.selection.select(editable, true);
+            editor.selection.collapse(true);
+        }
+    });
+}
+
+/**
+ * Table floating UI only for tables the user inserted inside `#mce-email-body`
+ * (not chrome / layout ancestors).
+ *
+ * @param {import('tinymce').Editor} editor
+ */
+function bindEmailBodyTableToolbar(editor) {
+    editor.ui.registry.addContextToolbar("emailbodytable", {
+        predicate: (node) => {
+            const emailBody = editor.getBody()?.querySelector(`#${EMAIL_BODY_ID}`);
+            if (!emailBody) {
+                return false;
+            }
+            const table = editor.dom.getParent(node, "table");
+            return Boolean(table && emailBody.contains(table));
+        },
+        items: "tableprops tabledelete | tableinsertrowbefore tableinsertrowafter tabledeleterow | tableinsertcolbefore tableinsertcolafter tabledeletecol",
+        scope: "node",
+        position: "node",
+    });
+}
+
+/**
+ * @param {Element|null|undefined} el
+ * @returns {{ background: string, color: string, fontFamily: string, fontSize?: string, lineHeight?: string, canvas?: string }}
+ */
+function contentThemeFor(el) {
+    if (isEmailPreset(el)) {
+        return EMAIL_CONTENT_THEME;
+    }
+
+    return tablerContentTheme();
+}
+
+/**
+ * @param {Element|null|undefined} el
+ */
+function editorContentStyle(el) {
+    const theme = contentThemeFor(el);
     // content_css is disabled for Tabler theming; resolve CSS vars in the parent
     // document and inject computed values (iframe cannot see --tblr-* otherwise).
     // Placeholder ::before is normally shipped in the content skin.
-    return [`body { background-color: ${background}; color: ${color}; font-family: ${fontFamily}; position: relative; }`, `.mce-content-body[data-mce-placeholder]:not(.mce-visualblocks)::before {`, `content: attr(data-mce-placeholder); position: absolute; opacity: 0.5;`, `pointer-events: none; color: ${color};`, `}`].join(" ");
+    if (isEmailPreset(el) && hasEmailChrome(el)) {
+        // Real chrome HTML supplies the card; only theme the canvas + editable island.
+        return [
+            `html, body { background-color: ${theme.canvas}; margin: 0; padding: 0; }`,
+            `body { font-family: ${theme.fontFamily}; font-size: ${theme.fontSize}; line-height: ${theme.lineHeight}; color: ${theme.color}; }`,
+            `#${EMAIL_BODY_ID} { min-height: 1.5em; outline: none; }`,
+            `.mce-content-body[data-mce-placeholder]:not(.mce-visualblocks)::before {`,
+            `content: attr(data-mce-placeholder); position: absolute; opacity: 0.5;`,
+            `pointer-events: none; color: ${theme.color};`,
+            `}`,
+        ].join(" ");
+    }
+    // Email preset without chrome attr: simulate the base content card.
+    if (isEmailPreset(el)) {
+        return [
+            `html { background-color: ${theme.canvas}; }`,
+            `body {`,
+            `box-sizing: border-box; max-width: 580px; margin: 20px auto; padding: 24px;`,
+            `background-color: ${theme.background}; color: ${theme.color};`,
+            `font-family: ${theme.fontFamily}; font-size: ${theme.fontSize}; line-height: ${theme.lineHeight};`,
+            `border-radius: 4px; position: relative;`,
+            `}`,
+            `.mce-content-body[data-mce-placeholder]:not(.mce-visualblocks)::before {`,
+            `content: attr(data-mce-placeholder); position: absolute; opacity: 0.5;`,
+            `pointer-events: none; color: ${theme.color};`,
+            `}`,
+        ].join(" ");
+    }
+
+    return [
+        `body { background-color: ${theme.background}; color: ${theme.color}; font-family: ${theme.fontFamily}; position: relative; }`,
+        `.mce-content-body[data-mce-placeholder]:not(.mce-visualblocks)::before {`,
+        `content: attr(data-mce-placeholder); position: absolute; opacity: 0.5;`,
+        `pointer-events: none; color: ${theme.color};`,
+        `}`,
+    ].join(" ");
 }
 
 function applyEditorContentTheme(editor) {
@@ -477,10 +733,31 @@ function applyEditorContentTheme(editor) {
     if (!body) {
         return;
     }
-    const { background, color, fontFamily } = tablerContentTheme();
-    body.style.backgroundColor = background;
-    body.style.color = color;
-    body.style.fontFamily = fontFamily;
+    const el = editor.getElement?.();
+    const theme = contentThemeFor(el);
+    // Email + real chrome: canvas gray on the iframe body (card comes from HTML).
+    if (isEmailPreset(el) && hasEmailChrome(el)) {
+        body.style.backgroundColor = theme.canvas;
+        body.style.color = theme.color;
+        body.style.fontFamily = theme.fontFamily;
+        body.style.fontSize = theme.fontSize;
+        body.style.lineHeight = theme.lineHeight;
+        body.style.margin = "0";
+        body.style.padding = "0";
+        return;
+    }
+    // Email fallback card simulation.
+    if (isEmailPreset(el)) {
+        body.style.backgroundColor = theme.background;
+        body.style.color = theme.color;
+        body.style.fontFamily = theme.fontFamily;
+        body.style.fontSize = theme.fontSize;
+        body.style.lineHeight = theme.lineHeight;
+        return;
+    }
+    body.style.backgroundColor = theme.background;
+    body.style.color = theme.color;
+    body.style.fontFamily = theme.fontFamily;
 }
 
 function syncTinyMceSkin() {
