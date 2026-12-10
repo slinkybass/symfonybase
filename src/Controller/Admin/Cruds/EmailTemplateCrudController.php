@@ -16,6 +16,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Option\EA;
 use EasyCorp\Bundle\EasyAdminBundle\Contracts\Field\FieldInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Filter\BooleanFilter;
 use EasyCorp\Bundle\EasyAdminBundle\Filter\ChoiceFilter;
+use EasyCorp\Bundle\EasyAdminBundle\Form\Type\ComparisonType;
 use Symfony\Component\Intl\Locales;
 
 class EmailTemplateCrudController extends AbstractCrudController
@@ -117,11 +118,16 @@ class EmailTemplateCrudController extends AbstractCrudController
             $actions->disable(Action::NEW, Action::DELETE);
         }
 
+        $localeFilter = $this->filter('locale');
+        $locale = \is_array($localeFilter) && isset($localeFilter['value']) && \is_string($localeFilter['value'])
+            ? $localeFilter['value']
+            : $this->translator->getLocale();
         $layouts = Action::new('layouts', $this->translator->trans('entities.emailTemplate.pluralLayout'))->setIcon('layout-board')
             ->linkToUrl(fn () => $this->adminUrl()->unsetAll()
                 ->setController(self::class)
                 ->setAction(Action::INDEX)
                 ->set(EA::FILTERS, [
+                    'locale' => ['comparison' => ComparisonType::EQ, 'value' => $locale],
                     'isLayout' => ['value' => true],
                     'hidden_filters' => ['isLayout' => true],
                 ])
@@ -134,6 +140,7 @@ class EmailTemplateCrudController extends AbstractCrudController
                 ->setController(self::class)
                 ->setAction(Action::INDEX)
                 ->set(EA::FILTERS, [
+                    'locale' => ['comparison' => ComparisonType::EQ, 'value' => $locale],
                     'isLayout' => ['value' => false],
                     'hidden_filters' => ['isLayout' => true],
                 ])

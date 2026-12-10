@@ -19,6 +19,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Option\EA;
 use EasyCorp\Bundle\EasyAdminBundle\Config\UserMenu;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
+use EasyCorp\Bundle\EasyAdminBundle\Form\Type\ComparisonType;
 use EasyCorp\Bundle\EasyAdminBundle\Twig\Component\Option\ButtonStyle;
 use EasyCorp\Bundle\EasyAdminBundle\Twig\Component\Option\ButtonVariant;
 use Symfony\Component\HttpFoundation\Response;
@@ -127,6 +128,7 @@ final class DashboardController extends AbstractDashboardController
         $configItemsAvailable = [];
         $configItems[] = MenuItem::linkTo(Cruds\EmailTemplateCrudController::class, $this->translator->trans('entities.emailTemplate.plural'), 'mail')
             ->setQueryParameter(EA::FILTERS, [
+                'locale' => ['comparison' => ComparisonType::EQ, 'value' => $this->translator->getLocale()],
                 'isLayout' => ['value' => false],
                 'hidden_filters' => ['isLayout' => true],
             ])
