@@ -108,7 +108,7 @@
                                                     <span class="action-label">{{ 'user.exit_impersonation'|trans({}, 'EasyAdminBundle') }}</span>
                                                 </a>
                                             {% else %}
-                                                <a href="{{ path('_logout_main') }}" class="dropdown-item">
+                                                <a href="{{ logout_path() }}" class="dropdown-item">
                                                     <twig:ux:icon class="icon dropdown-item-icon" name="tabler:logout" />
                                                     <span class="action-label">{{ 'user.sign_out'|trans({}, 'EasyAdminBundle') }}</span>
                                                 </a>

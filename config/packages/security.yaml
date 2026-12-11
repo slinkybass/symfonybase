@@ -22,8 +22,13 @@ security:
             form_login:
                 login_path: login
                 check_path: login
+                enable_csrf: true
+            login_throttling:
+                max_attempts: 5
+                interval: '1 minute'
             logout:
                 path: /logout
+                enable_csrf: true
             remember_me:
                 secret: '%kernel.secret%'
             switch_user: { role: ROLE_ADMIN }
@@ -37,8 +42,8 @@ security:
     # Note: Only the *first* matching rule is applied
     access_control:
         - { path: ^/admin, roles: ROLE_ADMIN, requires_channel: '%env(REQUIRED_SCHEME)%' }
-        - { path: ^/file-manager, roles: IS_AUTHENTICATED, requires_channel: '%env(REQUIRED_SCHEME)%' }
-        - { path: ^/ux-media, roles: IS_AUTHENTICATED, requires_channel: '%env(REQUIRED_SCHEME)%' }
+        - { path: ^/file-manager, roles: ROLE_ADMIN, requires_channel: '%env(REQUIRED_SCHEME)%' }
+        - { path: ^/ux-media, roles: ROLE_ADMIN, requires_channel: '%env(REQUIRED_SCHEME)%' }
         - { path: ^/, requires_channel: '%env(REQUIRED_SCHEME)%' }
 
 when@test:

@@ -33,7 +33,7 @@ use SymfonyCasts\Bundle\VerifyEmail\VerifyEmailHelperInterface;
 /**
  * Public authentication flows: EasyAdmin-styled login, registration (default role from config), email verification, and SymfonyCasts reset password.
  *
- * Uses `ResetPasswordControllerTrait`; reset requests avoid email enumeration and skip inactive/unverified users.
+ * Uses `ResetPasswordControllerTrait`; reset requests always fake success (no email/status enumeration).
  */
 final class AuthController extends AbstractController
 {
@@ -85,20 +85,12 @@ final class AuthController extends AbstractController
                 new UserFilter\EmailFilter($email),
             ]);
 
-            $error = null;
-            if ($user) {
-                if (!$user->isActive()) {
-                    $error = $this->translator->trans('app.messages.userDeactivated');
-                } elseif (!$user->isVerified()) {
-                    $error = $this->translator->trans('app.messages.userUnverified');
-                }
+            // Missing, inactive, and unverified share the same response as a successful send.
+            if (!$user || !$user->isActive() || !$user->isVerified()) {
+                $user = null;
             }
 
-            if ($error) {
-                $this->addFlash('error', $error);
-            } else {
-                return $this->sendResetPasswordRequestEmail($user);
-            }
+            return $this->sendResetPasswordRequestEmail($user);
         }
 
         return $this->render('auth/reset_password_request.html.twig', [
@@ -109,7 +101,7 @@ final class AuthController extends AbstractController
     #[Route('/reset-password-request/sent', name: 'reset_password_request_sent')]
     public function resetPasswordRequestSent(): Response
     {
-        // Validates that a reset token exists in session before showing the confirmation page.
+        // Same success flash whether or not a token was stored (anti-enumeration).
         $this->getTokenObjectFromSession();
         $this->addFlash('success', $this->translator->trans('app.messages.resetPasswordRequestSent'));
 
@@ -161,31 +153,22 @@ final class AuthController extends AbstractController
 
     private function sendResetPasswordRequestEmail(?User $user): RedirectResponse
     {
-        // Redirect even if user not found to prevent email enumeration.
-        if (!$user) {
-            return $this->redirectToRoute('reset_password_request_sent');
+        // Always the same redirect; only eligible users get a mail/token.
+        if ($user) {
+            try {
+                $resetToken = $this->resetPasswordHelper->generateResetToken($user);
+                $timeToExpire = $this->translator->trans($resetToken->getExpirationMessageKey(), $resetToken->getExpirationMessageData(), 'ResetPasswordBundle');
+                $sent = $this->emailComposer->send(EmailCode::RESET_PASSWORD, [$user->getEmail()], [
+                    'url' => $this->generateUrl('reset_password', ['token' => $resetToken->getToken()], UrlGeneratorInterface::ABSOLUTE_URL),
+                    'expiresIn' => $timeToExpire,
+                ]);
+                if ($sent) {
+                    $this->setTokenObjectInSession($resetToken);
+                }
+            } catch (ResetPasswordExceptionInterface) {
+                // Throttle / helper errors must not differ from the missing-email path.
+            }
         }
-
-        try {
-            $resetToken = $this->resetPasswordHelper->generateResetToken($user);
-        } catch (ResetPasswordExceptionInterface $e) {
-            $this->addFlash('error', $this->translator->trans($e->getReason(), [], 'ResetPasswordBundle'));
-
-            return $this->redirectToRoute('reset_password_request');
-        }
-
-        $timeToExpire = $this->translator->trans($resetToken->getExpirationMessageKey(), $resetToken->getExpirationMessageData(), 'ResetPasswordBundle');
-        $sent = $this->emailComposer->send(EmailCode::RESET_PASSWORD, [$user->getEmail()], [
-            'url' => $this->generateUrl('reset_password', ['token' => $resetToken->getToken()], UrlGeneratorInterface::ABSOLUTE_URL),
-            'expiresIn' => $timeToExpire,
-        ]);
-        if (!$sent) {
-            $this->addFlash('error', $this->translator->trans('app.messages.emailSendFailed'));
-
-            return $this->redirectToRoute('reset_password_request');
-        }
-
-        $this->setTokenObjectInSession($resetToken);
 
         return $this->redirectToRoute('reset_password_request_sent');
     }
