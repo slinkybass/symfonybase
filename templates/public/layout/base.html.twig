@@ -154,14 +154,37 @@
                     <footer class="footer footer-transparent d-print-none">
                         <div class="container-xl">
                             <div class="row text-center align-items-center flex-row-reverse">
-                                <span class="text-muted">
-                                    © {{ 'now'|date('Y') }}
-                                </span>
+                                <div class="col-12">
+                                    {% set showPrivacyLink = (appConfig.privacyText ?? '') is not empty %}
+                                    {% set showCookiesLinks = appConfig.enableCookies and (appConfig.cookiesText ?? '') is not empty %}
+                                    {% if showPrivacyLink or showCookiesLinks %}
+                                        <ul class="list-inline list-inline-dots mb-2">
+                                            {% if showPrivacyLink %}
+                                                <li class="list-inline-item">
+                                                    <a href="{{ path('privacy') }}">{{ 'public.privacy.title'|trans }}</a>
+                                                </li>
+                                            {% endif %}
+                                            {% if showCookiesLinks %}
+                                                <li class="list-inline-item">
+                                                    <a href="{{ path('cookies') }}">{{ 'public.cookies.title'|trans }}</a>
+                                                </li>
+                                                <li class="list-inline-item">
+                                                    <a href="#" data-cookie-open-settings>{{ 'public.cookies.settingsTitle'|trans }}</a>
+                                                </li>
+                                            {% endif %}
+                                        </ul>
+                                    {% endif %}
+                                    <span class="text-muted">
+                                        © {{ 'now'|date('Y') }}
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </footer>
                 {% endblock %}
             </div>
+
+            {{ include('public/includes/_cookie_banner.html.twig') }}
         </body>
     {% endblock %}
 

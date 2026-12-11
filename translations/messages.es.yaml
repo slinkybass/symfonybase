@@ -23,6 +23,25 @@ public:
     title: Política de privacidad
   cookies:
     title: Política de cookies
+    bannerText: Usamos cookies propias y de terceros. Puedes aceptarlas, rechazarlas o configurarlas.
+    learnMore: Más información
+    acceptAll: Aceptar todas
+    reject: Rechazar
+    configure: Configurar
+    settingsTitle: Configurar cookies
+    categories:
+      essential:
+        label: Esenciales
+        help: Necesarias para el funcionamiento del sitio (seguridad, sesión, consentimiento y tema de interfaz). Siempre activas.
+      preferences:
+        label: Preferencias
+        help: Guardan opciones adicionales de personalización que no son imprescindibles para usar el sitio.
+      analytics:
+        label: Análisis
+        help: Permiten medir el uso del sitio de forma agregada para mejorar el servicio.
+      marketing:
+        label: Marketing
+        help: Permiten personalizar contenidos o publicidad según tu actividad.
   profile:
     title: Mi perfil
     password: Cambiar contraseña

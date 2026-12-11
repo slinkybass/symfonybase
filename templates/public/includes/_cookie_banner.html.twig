@@ -1,0 +1,126 @@
+{# AEPD-oriented cookie CMP: first layer + granular settings. #}
+{% set cookieBannerExcludedRoutes = [
+    'login',
+    'register',
+    'verify',
+    'reset_password_request',
+    'reset_password_request_sent',
+    'reset_password',
+] %}
+{% set showCookieCmp = appConfig.enableCookies and (appConfig.cookiesText ?? '') is not empty %}
+{% set showCookieBanner = showCookieCmp and app.request.attributes.get('_route') not in cookieBannerExcludedRoutes %}
+{% if showCookieCmp %}
+    <div data-cookie-consent-root {% if not showCookieBanner %}data-cookie-consent-banner-disabled{% endif %}>
+        {% if showCookieBanner %}
+            {# First layer: accept / reject / configure (equal weight) #}
+            <div
+                class="offcanvas offcanvas-bottom h-auto"
+                tabindex="-1"
+                id="cookieBanner"
+                aria-labelledby="cookieBannerLabel"
+                data-bs-scroll="true"
+                data-bs-backdrop="static"
+                data-bs-keyboard="false"
+            >
+                <div class="offcanvas-body">
+                    <div class="container-xl">
+                        <div class="row align-items-center g-2">
+                            <div class="col-12 col-lg" id="cookieBannerLabel">
+                                {{ 'public.cookies.bannerText'|trans }}
+                                <a href="{{ path('cookies') }}" target="_blank" rel="noopener">{{ 'public.cookies.learnMore'|trans }}</a>
+                            </div>
+                            <div class="col-auto">
+                                <button type="button" class="btn btn-primary" data-cookie-accept-all>
+                                    <twig:ux:icon class="icon" name="tabler:check" />
+                                    {{ 'public.cookies.acceptAll'|trans }}
+                                </button>
+                            </div>
+                            <div class="col-auto">
+                                <button type="button" class="btn btn-primary" data-cookie-reject-all>
+                                    <twig:ux:icon class="icon" name="tabler:x" />
+                                    {{ 'public.cookies.reject'|trans }}
+                                </button>
+                            </div>
+                            <div class="col-auto">
+                                <button type="button" class="btn btn-primary" data-cookie-open-settings>
+                                    <twig:ux:icon class="icon" name="tabler:settings" />
+                                    {{ 'public.cookies.configure'|trans }}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        {# Second layer: purpose categories (none pre-checked) #}
+        <div
+            class="offcanvas offcanvas-bottom h-auto"
+            tabindex="-1"
+            id="cookieSettings"
+            aria-labelledby="cookieSettingsLabel"
+            data-bs-scroll="true"
+            data-bs-backdrop="true"
+        >
+            <div class="offcanvas-header">
+                <h2 class="offcanvas-title" id="cookieSettingsLabel">{{ 'public.cookies.settingsTitle'|trans }}</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="{{ 'action.close'|trans({}, 'EasyAdminBundle') }}"></button>
+            </div>
+            <div class="offcanvas-body">
+                <div class="container-xl">
+                    <div class="mb-3">
+                        <label class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" checked disabled>
+                            <span class="form-check-label">
+                                <strong>{{ 'public.cookies.categories.essential.label'|trans }}</strong>
+                                <span class="form-hint d-block">{{ 'public.cookies.categories.essential.help'|trans }}</span>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="cookie-cat-preferences">
+                            <span class="form-check-label">
+                                <strong>{{ 'public.cookies.categories.preferences.label'|trans }}</strong>
+                                <span class="form-hint d-block">{{ 'public.cookies.categories.preferences.help'|trans }}</span>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="cookie-cat-analytics">
+                            <span class="form-check-label">
+                                <strong>{{ 'public.cookies.categories.analytics.label'|trans }}</strong>
+                                <span class="form-hint d-block">{{ 'public.cookies.categories.analytics.help'|trans }}</span>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="cookie-cat-marketing">
+                            <span class="form-check-label">
+                                <strong>{{ 'public.cookies.categories.marketing.label'|trans }}</strong>
+                                <span class="form-hint d-block">{{ 'public.cookies.categories.marketing.help'|trans }}</span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 justify-content-end">
+                        <button type="button" class="btn btn-primary" data-cookie-accept-all>
+                            <twig:ux:icon class="icon" name="tabler:check" />
+                            {{ 'public.cookies.acceptAll'|trans }}
+                        </button>
+                        <button type="button" class="btn btn-primary" data-cookie-reject-all>
+                            <twig:ux:icon class="icon" name="tabler:x" />
+                            {{ 'public.cookies.reject'|trans }}
+                        </button>
+                        <button type="button" class="btn btn-primary" data-cookie-save-settings>
+                            <twig:ux:icon class="icon" name="tabler:device-floppy" />
+                            {{ 'action.save'|trans({}, 'EasyAdminBundle') }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}

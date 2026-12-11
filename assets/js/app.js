@@ -63,6 +63,9 @@ import "@tabler/core/dist/css/tabler-vendors.min.css";
 import { trans } from "../translator.js";
 window.trans = trans;
 
+// Cookie consent
+import "./base/cookie-consent.js";
+
 // Page color scheme
 import "./base/color-scheme.js";
 
