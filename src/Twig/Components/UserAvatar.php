@@ -7,7 +7,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 
 /**
- * Avatar or initials for a user; anonymous users get the translated `user.anonymous` label.
+ * Avatar or initials for a user; anonymous users get the translated `ui.session.anonymous` label.
  */
 #[AsTwigComponent]
 class UserAvatar
@@ -33,7 +33,7 @@ class UserAvatar
 
     public function getLabel(): string
     {
-        return $this->user ? $this->user->getFullName() : $this->translator->trans('user.anonymous', [], 'EasyAdminBundle');
+        return $this->user ? $this->user->getFullName() : $this->translator->trans('ui.session.anonymous');
     }
 
     public function getInitial(): string

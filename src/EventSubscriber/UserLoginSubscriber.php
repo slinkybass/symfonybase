@@ -31,8 +31,8 @@ final class UserLoginSubscriber
         $user = $event->getAuthenticationToken()->getUser();
 
         $error = match (true) {
-            !$user->isActive() => $this->translator->trans('app.messages.userDeactivated'),
-            !$user->isVerified() => $this->translator->trans('app.messages.userUnverified'),
+            !$user->isActive() => $this->translator->trans('app.auth.userDeactivated'),
+            !$user->isVerified() => $this->translator->trans('app.auth.userUnverified'),
             default => null,
         };
 

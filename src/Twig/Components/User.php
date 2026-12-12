@@ -31,7 +31,7 @@ class User
 
     public function getLabel(): string
     {
-        return $this->user ? $this->user->getFullName() : $this->translator->trans('user.anonymous', [], 'EasyAdminBundle');
+        return $this->user ? $this->user->getFullName() : $this->translator->trans('ui.session.anonymous');
     }
 
     public function isBadge(): bool

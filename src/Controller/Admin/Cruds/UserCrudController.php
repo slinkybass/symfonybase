@@ -264,7 +264,7 @@ class UserCrudController extends AbstractCrudController
         ]);
 
         if (!$sent) {
-            $this->addFlash('error', $this->translator->trans('app.messages.emailSendFailed'));
+            $this->addFlash('error', $this->translator->trans('app.auth.emailSendFailed'));
         }
     }
 

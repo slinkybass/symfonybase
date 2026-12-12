@@ -73,7 +73,7 @@ Al añadir una ruta bajo alguna de estas políticas, registra su nombre en la co
 
 `src/EventSubscriber/UserLoginSubscriber.php`. Escucha el login interactivo (`InteractiveLoginEvent`). Lanza `DisabledException` (y añade un flash de error si existe una sesión) cuando el usuario recién autenticado:
 
-- No está activo → `app.messages.userDeactivated`.
-- No ha verificado el email → `app.messages.userUnverified`.
+- No está activo → `app.auth.userDeactivated`.
+- No ha verificado el email → `app.auth.userUnverified`.
 
 Symfony trata entonces el login como fallido.

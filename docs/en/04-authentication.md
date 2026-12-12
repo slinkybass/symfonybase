@@ -43,7 +43,7 @@ After interactive login, [`UserLoginSubscriber`](06-http-subscribers.md#userlogi
 `AuthController::register` (`src/Controller/AuthController.php`):
 
 1. Builds `RegistrationForm` (`src/Form/RegistrationForm.php`) on a fresh `User`. The form pulls fields through `App\Form\FormGenerator` and includes a repeated unmapped `plainPassword` plus an unmapped `acceptTerms` switch.
-2. On submit, looks up the default role using `AppConfig::roleDefaultRegisterId`. If missing or no longer present, a flash `app.messages.registerMissingDefaultRole` is added and the user is redirected to `register`.
+2. On submit, looks up the default role using `AppConfig::roleDefaultRegisterId`. If missing or no longer present, a flash `app.auth.registerMissingDefaultRole` is added and the user is redirected to `register`.
 3. Persists the new user with the hashed password, `verified = false`, and the resolved role.
 4. Calls `sendVerifyEmail()` which signs a verification URL through `VerifyEmailHelperInterface` and sends it with `App\Email\EmailComposer` (`verify_email`).
 
@@ -55,7 +55,7 @@ The registration link in the login page is conditional on `appConfig.enableRegis
 
 - Loads the user by `?id`.
 - Validates the signature with `VerifyEmailHelperInterface`.
-- Sets `verified = true`, persists, flashes `app.messages.verifyDone` and redirects to `login`.
+- Sets `verified = true`, persists, flashes `app.auth.verifyDone` and redirects to `login`.
 
 `InteractiveLogin` rejects unverified accounts (see [UserLoginSubscriber](06-http-subscribers.md#userloginsubscriber)).
 
@@ -67,7 +67,7 @@ The flow in `AuthController`:
 
 1. `resetPasswordRequest` — collects email through `ResetPasswordRequestForm`, looks the user up via `UserRepository::filterOne([new EmailFilter(...)])`, then always calls `sendResetPasswordRequestEmail()`. Missing, inactive, and unverified accounts are treated as “no user” so the response never leaks existence or status.
 2. `sendResetPasswordRequestEmail` — only for an eligible user: generates a reset token, sends with `EmailComposer` (`reset_password`), and stores the token object in the session. Helper/send failures are swallowed. Always redirects to `reset_password_request_sent` (anti-enumeration).
-3. `resetPasswordRequestSent` — shows `app.messages.resetPasswordRequestSent` whether or not a token was stored, then redirects to `login`.
+3. `resetPasswordRequestSent` — shows `app.auth.resetPasswordRequestSent` whether or not a token was stored, then redirects to `login`.
 4. `resetPassword/{token}` — validates the token, builds `ChangePasswordForm`, hashes the new password, removes the request, and redirects to `login` with a success flash.
 
 ## Profile

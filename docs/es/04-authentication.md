@@ -43,7 +43,7 @@ Tras el login interactivo, el [`UserLoginSubscriber`](06-http-subscribers.md#use
 `AuthController::register` (`src/Controller/AuthController.php`):
 
 1. Construye `RegistrationForm` (`src/Form/RegistrationForm.php`) sobre un `User` nuevo. El formulario obtiene los campos a través de `App\Form\FormGenerator` e incluye un `plainPassword` repetido no mapeado y un switch `acceptTerms` también no mapeado.
-2. Al enviar, busca el rol por defecto usando `AppConfig::roleDefaultRegisterId`. Si no existe o ya no está disponible, se añade un flash `app.messages.registerMissingDefaultRole` y se redirige a `register`.
+2. Al enviar, busca el rol por defecto usando `AppConfig::roleDefaultRegisterId`. Si no existe o ya no está disponible, se añade un flash `app.auth.registerMissingDefaultRole` y se redirige a `register`.
 3. Persiste el nuevo usuario con la contraseña hasheada, `verified = false` y el rol resuelto.
 4. Llama a `sendVerifyEmail()`, que firma una URL de verificación mediante `VerifyEmailHelperInterface` y la envía con `App\Email\EmailComposer` (`verify_email`).
 
@@ -55,7 +55,7 @@ El enlace de registro en la página de login es condicional según `appConfig.en
 
 - Carga el usuario por `?id`.
 - Valida la firma con `VerifyEmailHelperInterface`.
-- Establece `verified = true`, persiste, añade el flash `app.messages.verifyDone` y redirige a `login`.
+- Establece `verified = true`, persiste, añade el flash `app.auth.verifyDone` y redirige a `login`.
 
 El login interactivo rechaza las cuentas no verificadas (ver [UserLoginSubscriber](06-http-subscribers.md#userloginsubscriber)).
 
@@ -67,7 +67,7 @@ El flujo en `AuthController`:
 
 1. `resetPasswordRequest` — recoge el email mediante `ResetPasswordRequestForm`, busca el usuario con `UserRepository::filterOne([new EmailFilter(...)])` y siempre llama a `sendResetPasswordRequestEmail()`. Cuentas inexistentes, inactivas o no verificadas se tratan como “sin usuario” para no filtrar existencia ni estado.
 2. `sendResetPasswordRequestEmail` — solo si el usuario es elegible: genera el token, lo envía con `EmailComposer` (`reset_password`) y lo guarda en sesión. Los fallos del helper/envío se silencian. Siempre redirige a `reset_password_request_sent` (anti-enumeración).
-3. `resetPasswordRequestSent` — muestra `app.messages.resetPasswordRequestSent` haya o no token en sesión, y redirige a `login`.
+3. `resetPasswordRequestSent` — muestra `app.auth.resetPasswordRequestSent` haya o no token en sesión, y redirige a `login`.
 4. `resetPassword/{token}` — valida el token, construye `ChangePasswordForm`, hashea la nueva contraseña, elimina la solicitud y redirige a `login` con un flash de éxito.
 
 ## Perfil

@@ -13,11 +13,11 @@
 
 {% block page_body %}
     {% set page_title = block('page_title') %}
-    {% set _username_label = username_label is defined ? username_label|trans : 'login_page.username'|trans({}, 'EasyAdminBundle') %}
-    {% set _password_label = password_label is defined ? password_label|trans : 'login_page.password'|trans({}, 'EasyAdminBundle') %}
-    {% set _forgot_password_label = forgot_password_label is defined ? forgot_password_label|trans : 'login_page.forgot_password'|trans({}, 'EasyAdminBundle') %}
-    {% set _remember_me_label = remember_me_label is defined ? remember_me_label|trans : 'login_page.remember_me'|trans({}, 'EasyAdminBundle') %}
-    {% set _sign_in_label = sign_in_label is defined ? sign_in_label|trans : 'login_page.sign_in'|trans({}, 'EasyAdminBundle') %}
+    {% set _username_label = username_label is defined ? username_label|trans : 'ui.login.username'|trans %}
+    {% set _password_label = password_label is defined ? password_label|trans : 'ui.login.password'|trans %}
+    {% set _forgot_password_label = forgot_password_label is defined ? forgot_password_label|trans : 'ui.login.forgot_password'|trans %}
+    {% set _remember_me_label = remember_me_label is defined ? remember_me_label|trans : 'ui.login.remember_me'|trans %}
+    {% set _sign_in_label = sign_in_label is defined ? sign_in_label|trans : 'ui.login.sign_in'|trans %}
 
     <main class="container container-tight py-4">
         {% block main %}

@@ -35,7 +35,7 @@ final readonly class PlaceholderRenderer
         }
 
         if (\is_bool($value)) {
-            return $this->translator->trans('label.'.($value ? 'true' : 'false'), [], 'EasyAdminBundle');
+            return $this->translator->trans($value ? 'ui.state.yes' : 'ui.state.no');
         }
 
         return (string) $value;

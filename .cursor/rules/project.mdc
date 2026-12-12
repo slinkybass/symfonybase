@@ -22,7 +22,7 @@ This starter is meant to be **cloned**; apps typically pull base updates via a m
 
 - Prefer **adding** domain entities/CRUDs/repos over editing User/Role/Config platform code.
 - Do not reformat or “clean” platform files in a product branch.
-- Product i18n for EA: add or override `entities.*` (and optional `admin`/`public` keys) in `translations/project/messages.es.yaml` — same `messages` domain; project catalogue loads after platform so duplicate keys are overridden. `transEntityField()` etc. keep working unchanged.
+- Product i18n: add or override `entities.*`, `ui.*`, `app.flash.*` / `app.auth.*`, `admin`/`public` in `translations/project/messages.es.yaml` (same `messages` domain; project loads last). EasyAdmin / EA-only (incl. Arkounay media) use `EasyAdminBundle`; public and project-owned code use `ui.*` / `public.*` / `app.*` — never EA keys there. `transEntityField()` etc. unchanged.
 
 ---
 
@@ -142,7 +142,7 @@ Normas y patrones del código, por ámbito (una sola lectura; evita repetir lo m
 - Toggles y textos de aplicación: lectura vía **`ConfigService::get()` → `AppConfig`**. La sesión no sustituye eso (salvo usos puntuos como `_locale` en `LocaleSubscriber`).
 - **`Config`** (entidad): persiste **`roleDefaultRegister`** como relación Doctrine **ManyToOne → `Role`** (igual que en base de datos).
 - **`AppConfig`** (DTO en caché): **`roleDefaultRegisterId`**; `ConfigService` rellena el id desde la entidad. No guardar entidades/proxies Doctrine dentro del objeto cacheado.
-- **Registro:** `AuthController::register` comprueba id y existencia del `Role` en BD antes de persistir; si falta configuración, flash `app.messages.registerMissingDefaultRole` y redirección a `register`.
+- **Registro:** `AuthController::register` comprueba id y existencia del `Role` en BD antes de persistir; si falta configuración, flash `app.auth.registerMissingDefaultRole` y redirección a `register`.
 - Invalidación: `ConfigCacheListener` en `postPersist` / `postUpdate` de `Config`.
 
 ### Permissions & EasyAdmin

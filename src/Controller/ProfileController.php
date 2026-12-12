@@ -44,7 +44,7 @@ final class ProfileController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $this->em->flush();
-            $this->addFlash('success', $this->translator->trans('app.messages.success'));
+            $this->addFlash('success', $this->translator->trans('app.flash.success'));
 
             return $this->redirectToRoute('profile');
         }
@@ -75,7 +75,7 @@ final class ProfileController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $user->setPassword($passwordHasher->hashPassword($user, (string) $form->get('plainPassword')->getData()));
             $this->em->flush();
-            $this->addFlash('success', $this->translator->trans('app.messages.success'));
+            $this->addFlash('success', $this->translator->trans('app.flash.success'));
 
             return $this->redirectToRoute('profile');
         }
@@ -109,7 +109,7 @@ final class ProfileController extends AbstractController
                 $session = $request->getSession();
                 $session->getFlashBag()->add(
                     'success',
-                    $this->translator->trans('app.messages.userDeactivated'),
+                    $this->translator->trans('app.auth.userDeactivated'),
                 );
             }
 

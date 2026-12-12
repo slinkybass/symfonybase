@@ -73,7 +73,7 @@ When adding a route under any of these policies, register its name in the matchi
 
 `src/EventSubscriber/UserLoginSubscriber.php`. Listens to interactive login (`InteractiveLoginEvent`). Throws `DisabledException` (and adds an error flash if a session exists) when the freshly authenticated user is:
 
-- Not active → `app.messages.userDeactivated`.
-- Not email-verified → `app.messages.userUnverified`.
+- Not active → `app.auth.userDeactivated`.
+- Not email-verified → `app.auth.userUnverified`.
 
 Symfony then treats the login as failed.

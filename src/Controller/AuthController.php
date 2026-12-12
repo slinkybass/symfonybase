@@ -62,7 +62,7 @@ final class AuthController extends AbstractController
             'last_username' => $authenticationUtils->getLastUsername(),
             'translation_domain' => 'admin',
             'favicon_path' => $config->appFavicon,
-            'page_title' => $this->translator->trans('login_page.sign_in', [], 'EasyAdminBundle'),
+            'page_title' => $this->translator->trans('ui.login.sign_in'),
             'csrf_token_intention' => 'authenticate',
             'target_path' => $this->generateUrl('home'),
             'username_label' => $this->translator->trans('entities.user.fields.email'),
@@ -103,7 +103,7 @@ final class AuthController extends AbstractController
     {
         // Same success flash whether or not a token was stored (anti-enumeration).
         $this->getTokenObjectFromSession();
-        $this->addFlash('success', $this->translator->trans('app.messages.resetPasswordRequestSent'));
+        $this->addFlash('success', $this->translator->trans('app.auth.resetPasswordRequestSent'));
 
         return $this->redirectToRoute('login');
     }
@@ -141,7 +141,7 @@ final class AuthController extends AbstractController
             $this->em->persist($user);
             $this->em->flush();
             $this->cleanSessionAfterReset();
-            $this->addFlash('success', $this->translator->trans('app.messages.resetPasswordDone'));
+            $this->addFlash('success', $this->translator->trans('app.auth.resetPasswordDone'));
 
             return $this->redirectToRoute('login');
         }
@@ -186,7 +186,7 @@ final class AuthController extends AbstractController
             $roleId = $config->roleDefaultRegisterId;
             $role = $roleId !== null ? $this->roleRepository->find($roleId) : null;
             if (!$role instanceof Role) {
-                $this->addFlash('error', $this->translator->trans('app.messages.registerMissingDefaultRole'));
+                $this->addFlash('error', $this->translator->trans('app.auth.registerMissingDefaultRole'));
 
                 return $this->redirectToRoute('register');
             }
@@ -225,7 +225,7 @@ final class AuthController extends AbstractController
 
             return $this->redirectToRoute('login');
         }
-        $this->addFlash('success', $this->translator->trans('app.messages.verifyDone'));
+        $this->addFlash('success', $this->translator->trans('app.auth.verifyDone'));
 
         return $this->redirectToRoute('login');
     }
@@ -242,7 +242,7 @@ final class AuthController extends AbstractController
 
         $this->addFlash(
             $sent ? 'success' : 'error',
-            $this->translator->trans($sent ? 'app.messages.verifySended' : 'app.messages.emailSendFailed'),
+            $this->translator->trans($sent ? 'app.auth.verifySent' : 'app.auth.emailSendFailed'),
         );
 
         return $this->redirectToRoute('home');
