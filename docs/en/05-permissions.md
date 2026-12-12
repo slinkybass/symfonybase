@@ -25,7 +25,7 @@ A `User` always has exactly one `Role` (DB-level `nullable: false` on the join c
 
 ## `App\Service\RolePermissions`
 
-`src/Service/RolePermissions.php`. Single source of truth for the permission list and the per-user / per-role checks. Built dynamically by scanning `src/Controller/Admin/Cruds/*CrudController.php` with Symfony Finder.
+`src/Service/RolePermissions.php`. Single source of truth for the permission list and the per-user / per-role checks. Built dynamically by scanning `*CrudController.php` under `CRUD_PATHS` (`Cruds/` and `Cruds/Project/`, non-recursive) with Symfony Finder.
 
 ### Permission identifier conventions
 
@@ -50,7 +50,7 @@ All starter-specific permission declarations live in `src/Security/Permission.ph
 
 `RolePermissions` only scans CrudControllers and applies this registry; it does not define permission names.
 
-Adding a new CRUD: drop `FooCrudController.php` under `src/Controller/Admin/Cruds/` and re-run `app:update-permissions` (see [console](16-console.md)) to refresh `ROLE_SUPERADMIN`.
+Adding a platform CRUD: `src/Controller/Admin/Cruds/FooCrudController.php`. On a clone, product CRUDs go in `Cruds/Project/` (`namespace App\Controller\Admin\Cruds\Project`). Then re-run `app:update-permissions` (see [console](16-console.md)) to refresh `ROLE_SUPERADMIN`.
 
 ### Permission tree
 

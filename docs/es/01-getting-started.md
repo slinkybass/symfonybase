@@ -53,9 +53,9 @@ El panel de administración está en `/admin/{_locale}` (`DashboardController`);
 
 Al construir una app sobre un clon (y traer actualizaciones de la base por merge):
 
-- Escribe el producto bajo islas **`project`**: `assets/js/project/`, `assets/css/project/`, `templates/project/`, `translations/project/messages.es.yaml` (mismo dominio `messages`; p. ej. `entities.*` de dominio).
-- Trata el resto de la plataforma como de solo lectura salvo goma deliberada: `DashboardController`, home pública, `.env*`.
-- Añade entidades/CRUDs/repos de dominio como archivos nuevos; evita reformatear ficheros de plataforma en la rama de producto.
+- Escribe el producto bajo islas **`project`**: `assets/js/project/`, `assets/css/project/`, `templates/project/`, `translations/project/messages.es.yaml` (mismo dominio `messages`; p. ej. `entities.*` de dominio), y CRUDs en `src/Controller/Admin/Cruds/Project/` (`App\Controller\Admin\Cruds\Project`).
+- Trata el resto de la plataforma como de solo lectura salvo goma deliberada: `DashboardController` (menú), home pública, `.env*`.
+- Añade entidades/repos de dominio como archivos nuevos; evita reformatear ficheros de plataforma en la rama de producto.
 
 Detalle de ownership: rules del repo (`.cursor/rules/project.mdc`) y [assets](13-assets.md).
 

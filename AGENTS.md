@@ -59,7 +59,7 @@ Easy to get wrong:
 - Schema changes via migrations only — never `doctrine:schema:update` or
   hand-written SQL in normal workflow.
 - New permissions: register in `Permission.php`, add CRUD under
-  `Controller/Admin/Cruds/`, run `app:update-permissions`.
+  `Controller/Admin/Cruds/` (product: `Cruds/Project/`), run `app:update-permissions`.
 
 ## Everyday workflow
 

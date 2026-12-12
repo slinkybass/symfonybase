@@ -17,7 +17,7 @@ This starter is meant to be **cloned**; apps typically pull base updates via a m
 | Layer | Where | Who writes |
 | --- | --- | --- |
 | Platform | `assets/js/{shell,base,fields}`, `assets/css/base`, Auth/Security/Field/…, base CRUDs, `templates/bundles`, `messages.es.yaml`, … | Base repo / merge from base |
-| Product (`project`) | `assets/js/project/`, `assets/css/project/`, `templates/project/`, `translations/project/messages.*.yaml` (later also `Cruds/Project/`) | Clone only |
+| Product (`project`) | `assets/js/project/`, `assets/css/project/`, `templates/project/`, `translations/project/messages.*.yaml`, `Controller/Admin/Cruds/Project/` | Clone only |
 | Glue | `DashboardController`, public home, `.env*` | Clone may override; conflicts expected |
 
 - Prefer **adding** domain entities/CRUDs/repos over editing User/Role/Config platform code.
@@ -72,7 +72,7 @@ src/
 ├── Command/                    # Consola: email templates, usuarios, permisos, demo (CreateEmailTemplatesCommand, CreateUsersCommand, UpdatePermissionsCommand, DemoCommand)
 ├── Controller/
 │   ├── Admin/
-│   │   ├── Cruds/              # Un *CrudController por entidad expuesta en EA
+│   │   ├── Cruds/              # CRUDs de plataforma; producto en Cruds/Project/
 │   │   ├── AbstractCrudController.php   # EasyAdmin base: $em + translator + ConfigService + RolePermissions por constructor; adminUrl()/request() vía container; Config, Settings, Admin…
 │   │   └── DashboardController.php
 │   ├── AdminController.php     # Punto de entrada admin (no CRUD de entidad)
@@ -101,7 +101,7 @@ src/
 ├── Service/
 │   ├── ConfigService.php       # Ensambla AppConfig (defaults + fila Config + rutas AssetMapper para logo/favicon) y cachea
 │   ├── MailService.php         # Transporte de correo
-│   └── RolePermissions.php     # Árbol y comprobación de permisos; escanea `src/Controller/Admin/Cruds/*CrudController.php` con Finder (listas memoizadas por request)
+│   └── RolePermissions.php     # Árbol y comprobación de permisos; escanea `CRUD_PATHS` (Cruds + Cruds/Project, depth 0) con Finder (listas memoizadas por request)
 ├── Twig/
 │   ├── Components/             # Clases PHP de Twig Components (User, Role, Media, UserAvatar)
 │   └── *Extension.php          # AppConfig global, enums, JSON, HEX/RGB, permisos, variables de email en Twig…
@@ -147,9 +147,9 @@ Normas y patrones del código, por ámbito (una sola lectura; evita repetir lo m
 
 ### Permissions & EasyAdmin
 
-- CRUDs bajo `Controller/Admin/Cruds/*`; base **`AbstractCrudController`:** primer argumento del constructor **`EntityManagerInterface $em`** (propiedad pública; los CRUD hijos con constructor propio llaman `parent::__construct($em, …)`). **`RolePermissions`** + **`VirtualPermission::DENY`**, themes UxCollection/UxMedia, `setDefaultSort(['id' => 'DESC'])`.
+- CRUDs de plataforma bajo `Controller/Admin/Cruds/*`; de producto bajo `Cruds/Project/` (`App\Controller\Admin\Cruds\Project`). Base **`AbstractCrudController`:** primer argumento del constructor **`EntityManagerInterface $em`** (propiedad pública; los CRUD hijos con constructor propio llaman `parent::__construct($em, …)`). **`RolePermissions`** + **`VirtualPermission::DENY`**, themes UxCollection/UxMedia, `setDefaultSort(['id' => 'DESC'])`.
 - **`adminUrl()`** y **`request()`** siguen obteniendo servicios con **`$this->container->get(…)`** (patrón residual del bundle); **`entity()`** usa `request_stack` del contenedor y **`$this->em`** para resolver la entidad por id de request cuando hace falta.
-- **`RolePermissions`:** claves `crud_<entidad>` y `crud_<entidad>_<acción>` desde `*CrudController.php` y `Action::NEW|DETAIL|EDIT|DELETE`, más las listas de `Permission`: `DISABLED_CRUD_ACTIONS`, `EXTRA_CRUD_ACTIONS`, `EXTRA_PERMISSIONS`.
+- **`RolePermissions`:** claves `crud_<entidad>` y `crud_<entidad>_<acción>` desde `*CrudController.php` en `CRUD_PATHS` (sin recursión) y `Action::NEW|DETAIL|EDIT|DELETE`, más las listas de `Permission`: `DISABLED_CRUD_ACTIONS`, `EXTRA_CRUD_ACTIONS`, `EXTRA_PERMISSIONS`.
 - No acortar visibilidad de acciones CRUD sin pasar por ese modelo (rompe el árbol `crud_*`).
 
 ### HTTP subscribers & access

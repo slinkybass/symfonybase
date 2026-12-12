@@ -27,9 +27,12 @@ final class RolePermissions
 {
     /**
      * Paths relative to the project root where CrudControllers are scanned.
+     * Each path is scanned non-recursively (depth 0): platform CRUDs stay in
+     * Cruds/, product CRUDs go in Cruds/Project/ (clone island).
      */
     private const CRUD_PATHS = [
         '/src/Controller/Admin/Cruds',
+        '/src/Controller/Admin/Cruds/Project',
     ];
 
     /**
@@ -213,7 +216,7 @@ final class RolePermissions
             }
 
             $finder = new Finder();
-            $finder->files()->in($absolutePath)->name('*CrudController.php');
+            $finder->files()->in($absolutePath)->depth(0)->name('*CrudController.php');
 
             foreach ($finder as $file) {
                 $crudName = Permission::normalize(

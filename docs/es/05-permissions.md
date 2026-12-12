@@ -25,7 +25,7 @@ Un `User` siempre tiene exactamente un `Role` (`nullable: false` a nivel de BD e
 
 ## `App\Service\RolePermissions`
 
-`src/Service/RolePermissions.php`. Fuente única de verdad para la lista de permisos y las comprobaciones por usuario / por rol. Se construye dinámicamente escaneando `src/Controller/Admin/Cruds/*CrudController.php` con Symfony Finder.
+`src/Service/RolePermissions.php`. Fuente única de verdad para la lista de permisos y las comprobaciones por usuario / por rol. Se construye dinámicamente escaneando `*CrudController.php` en `CRUD_PATHS` (`Cruds/` y `Cruds/Project/`, sin recursión) con Symfony Finder.
 
 ### Convenciones de identificadores de permisos
 
@@ -50,7 +50,7 @@ Toda la declaración de permisos del starter vive en `src/Security/Permission.ph
 
 `RolePermissions` solo escanea CrudControllers y aplica este registro; no define nombres de permisos.
 
-Para añadir un nuevo CRUD: coloca `FooCrudController.php` en `src/Controller/Admin/Cruds/` y vuelve a ejecutar `app:update-permissions` (ver [console](16-console.md)) para actualizar `ROLE_SUPERADMIN`.
+Para añadir un CRUD de plataforma: `src/Controller/Admin/Cruds/FooCrudController.php`. En un clon, los CRUD de producto van en `Cruds/Project/` (`namespace App\Controller\Admin\Cruds\Project`). Luego `app:update-permissions` (ver [console](16-console.md)) para actualizar `ROLE_SUPERADMIN`.
 
 ### Árbol de permisos
 

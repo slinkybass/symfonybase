@@ -64,7 +64,7 @@ Las cuatro son propiedades públicas para que las subclases puedan pasarlas a tr
 
 ## CRUD controllers
 
-`src/Controller/Admin/Cruds/`:
+`src/Controller/Admin/Cruds/` (plataforma). Los CRUD de producto en un clon van en `Cruds/Project/` (`App\Controller\Admin\Cruds\Project`); `RolePermissions` escanea ambas rutas.
 
 | Controlador              | Entidad                               | Notas                                                                                              |
 | ------------------------ | ------------------------------------- | -------------------------------------------------------------------------------------------------- |

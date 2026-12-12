@@ -9,7 +9,7 @@ src/
 ├── Command/                     # Consola: app:create-users, app:update-permissions, app:demo
 ├── Controller/
 │   ├── Admin/                   # Capa EasyAdmin
-│   │   ├── Cruds/               # Un *CrudController por entidad expuesta en EA
+│   │   ├── Cruds/               # CRUDs plataforma; producto en Cruds/Project/
 │   │   ├── AbstractCrudController.php
 │   │   └── DashboardController.php
 │   ├── AdminController.php      # Rutas de administración no-CRUD (p. ej. /media)

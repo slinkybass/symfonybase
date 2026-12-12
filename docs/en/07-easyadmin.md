@@ -64,7 +64,7 @@ All four are public properties so subclasses can pass them through `parent::__co
 
 ## CRUD controllers
 
-`src/Controller/Admin/Cruds/`:
+`src/Controller/Admin/Cruds/` (platform). Product CRUDs on a clone go in `Cruds/Project/` (`App\Controller\Admin\Cruds\Project`); `RolePermissions` scans both paths.
 
 | Controller               | Entity                     | Notes                                                                                                |
 | ------------------------ | -------------------------- | ---------------------------------------------------------------------------------------------------- |

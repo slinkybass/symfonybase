@@ -9,7 +9,7 @@ src/
 ├── Command/                     # Console: app:create-users, app:update-permissions, app:demo
 ├── Controller/
 │   ├── Admin/                   # EasyAdmin layer
-│   │   ├── Cruds/               # One *CrudController per entity exposed in EA
+│   │   ├── Cruds/               # Platform CRUDs; product under Cruds/Project/
 │   │   ├── AbstractCrudController.php
 │   │   └── DashboardController.php
 │   ├── AdminController.php      # Non-CRUD admin routes (e.g. /media)
