@@ -102,11 +102,11 @@ class FormGenerator
             $mapping = $metadata->getFieldMapping($property);
 
             if (!isset($options['required'])) {
-                $options['required'] = !($mapping['nullable'] ?? false);
+                $options['required'] = !($mapping->nullable ?? false);
             }
 
-            if (!isset($options['class']) && isset($mapping['enumType'])) {
-                $options['class'] = $mapping['enumType'];
+            if (!isset($options['class']) && isset($mapping->enumType)) {
+                $options['class'] = $mapping->enumType;
             }
         }
 
