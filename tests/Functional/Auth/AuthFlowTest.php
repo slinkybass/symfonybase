@@ -5,6 +5,7 @@ namespace App\Tests\Functional\Auth;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use App\Tests\Support\DatabaseTestTrait;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use SymfonyCasts\Bundle\VerifyEmail\VerifyEmailHelperInterface;
@@ -146,19 +147,32 @@ final class AuthFlowTest extends WebTestCase
         self::assertResponseRedirects('/login');
     }
 
-    public function testResetPasswordRequestAlwaysRedirectsToSent(): void
+    #[DataProvider('resetPasswordAntiEnumerationEmails')]
+    public function testResetPasswordRequestAlwaysRedirectsToSent(string $email): void
     {
         $role = $this->factory()->role();
-        $this->factory()->user($role, 'reset@example.test');
+        $this->factory()->user($role, 'active@example.test');
+        $this->factory()->user($role, 'inactive@example.test', active: false);
+        $this->factory()->user($role, 'unverified@example.test', verified: false);
         $this->factory()->config(enablePublic: true, enableResetPassword: true);
 
         $this->client->request('GET', '/reset-password-request');
         self::assertResponseIsSuccessful();
 
         $this->submitFormValues($this->client, [
-            'reset_password_request_form[email]' => 'missing@example.test',
+            'reset_password_request_form[email]' => $email,
         ]);
 
         self::assertResponseRedirects('/reset-password-request/sent');
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function resetPasswordAntiEnumerationEmails(): iterable
+    {
+        yield 'missing' => ['missing@example.test'];
+        yield 'inactive' => ['inactive@example.test'];
+        yield 'unverified' => ['unverified@example.test'];
     }
 }
