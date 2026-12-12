@@ -166,10 +166,7 @@ class FormGenerator
         if (!isset($options['target'])) {
             $targetFieldNames = (array) $fieldDto->getCustomOption(EasySlugField::OPTION_TARGET_FIELD_NAME);
             if ([] === $targetFieldNames) {
-                throw new \RuntimeException(\sprintf(
-                    'The "%s" field must define the name(s) of the field(s) whose contents are used for the slug using the "setTarget()" method.',
-                    $fieldDto->getProperty()
-                ));
+                throw new \RuntimeException(\sprintf('The "%s" field must define the name(s) of the field(s) whose contents are used for the slug using the "setTarget()" method.', $fieldDto->getProperty()));
             }
 
             $options['target'] = implode('|', $targetFieldNames);
