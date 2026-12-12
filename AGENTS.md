@@ -73,6 +73,9 @@ PHPUnit is set up under `tests/` (`WebTestCase` / `KernelTestCase`, helpers in
 `tests/Support/`). Run `php bin/phpunit` (or via DDEV). A feature isn't done
 until a test exercises it the way a caller would.
 
+CI: `.github/workflows/ci.yml` runs PHPUnit, PHP CS Fixer (`--dry-run`), and
+`lint:container` / `lint:twig` / `lint:yaml`.
+
 ## Code style
 
 `friendsofphp/php-cs-fixer` with `@Symfony` and `yoda_style: false`

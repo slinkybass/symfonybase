@@ -50,7 +50,7 @@ alwaysApply: true
 
 ```
 src/
-├── Command/                    # Consola: demo, usuarios, permisos (UpdatePermissionsCommand, CreateUsersCommand, DemoCommand)
+├── Command/                    # Consola: email templates, usuarios, permisos, demo (CreateEmailTemplatesCommand, CreateUsersCommand, UpdatePermissionsCommand, DemoCommand)
 ├── Controller/
 │   ├── Admin/
 │   │   ├── Cruds/              # Un *CrudController por entidad expuesta en EA
@@ -59,11 +59,12 @@ src/
 │   ├── AdminController.php     # Punto de entrada admin (no CRUD de entidad)
 │   ├── AuthController.php      # Login, registro, verify-email, reset-password (SymfonyCasts traits + repos/filtros)
 │   ├── PrivacyController.php   # Páginas legales/cookies condicionadas por Config
+│   ├── ProfileController.php   # Perfil público del usuario autenticado (no admin)
 │   └── PublicController.php    # Ruta home pública
 ├── Email/                      # EmailComposer, EmailCode, PlaceholderRenderer (contenido en BD)
 ├── Entity/                     # Modelo persistido: User, Role, Config, EmailTemplate, ResetPasswordRequest; Enum/UserGender
 ├── EventListener/              # Doctrine entity listener: invalidación cache config (ConfigCacheListener)
-├── EventSubscriber/            # Locale (40), Media/Artgris dirs (30), Access por listas de rutas + constantes privacy/cookies (7), InactiveUser (5), UserLogin (security.interactive_login)
+├── EventSubscriber/            # Locale (40), MediaAccess (35), Media/Artgris dirs (30), Access por listas de rutas + constantes privacy/cookies (7), InactiveUser (5), UserLogin (security.interactive_login)
 ├── Field/                      # Wrappers EasyAdmin + FieldGenerator; traits de plugin en Field/Trait/ (FieldTrait)
 ├── Form/                       # FormGenerator (formularios fuera de EA), tipos de auth/registro/password, RegistrationForm…
 ├── Model/
@@ -81,7 +82,7 @@ src/
 ├── Service/
 │   ├── ConfigService.php       # Ensambla AppConfig (defaults + fila Config + rutas AssetMapper para logo/favicon) y cachea
 │   ├── MailService.php         # Transporte de correo
-│   └── RolePermissions.php     # Árbol y comprobación de permisos; escanea `src/Controller/Admin/Cruds/*CrudController.php` con Finder
+│   └── RolePermissions.php     # Árbol y comprobación de permisos; escanea `src/Controller/Admin/Cruds/*CrudController.php` con Finder (listas memoizadas por request)
 ├── Twig/
 │   ├── Components/             # Clases PHP de Twig Components (User, Role, Media, UserAvatar)
 │   └── *Extension.php          # AppConfig global, enums, JSON, HEX/RGB, permisos, variables de email en Twig…
@@ -134,9 +135,10 @@ Normas y patrones del código, por ámbito (una sola lectura; evita repetir lo m
 
 ### HTTP subscribers & access
 
-- Listeners de **`HttpKernel`:** `#[AsEventListener]` con prioridad; **`$event->isMainRequest()`** si mutan request/response (`LocaleSubscriber` 40, `MediaSubscriber` 30, `AccessSubscriber` 7, `InactiveUserSubscriber` 5).
+- Listeners de **`HttpKernel`:** `#[AsEventListener]` con prioridad; **`$event->isMainRequest()`** si mutan request/response (`LocaleSubscriber` 40, `MediaAccessSubscriber` 35, `MediaSubscriber` 30, `AccessSubscriber` 7, `InactiveUserSubscriber` 5).
 - Parámetros de contenedor con **`#[Autowire('%…%')]`**, no definiciones extra en `services.yaml`.
 - **`AccessSubscriber`:** listas de nombres de ruta (`PUBLIC_ROUTES`, `LOGIN_ROUTES`, …) más constantes **`PRIVACY_ROUTE`** / **`COOKIES_ROUTE`**; flags en `AppConfig`. Al añadir rutas bajo la misma política, actualizar esas constantes.
+- **`MediaAccessSubscriber`:** permisos Artgris/UxMedia tras el suelo `ROLE_ADMIN` en `access_control` (`^/file-manager`, `^/ux-media`). Browse a página completa exige `media`; picker (`module=1`) no. Rename/delete → `media_edit`; crear carpeta (POST) → `media_folders`. Upload/crop solo UI (`media_upload` en Twig) — no se refuerzan aquí (opciones de campo pueden ampliar).
 - **`MediaSubscriber`:** directorios Artgris según `file_manager` + query `conf`.
 - **`User::__serialize()`:** hash de contraseña sustituido por `crc32c` en sesión; sin `eraseCredentials()` (eliminado en Symfony 8).
 
