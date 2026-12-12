@@ -67,7 +67,7 @@ final class AuthController extends AbstractController
             'target_path' => $this->generateUrl('home'),
             'username_label' => $this->translator->trans('entities.user.fields.email'),
             'remember_me_enabled' => true,
-            'remember_me_checked' => true,
+            'remember_me_checked' => false,
             'forgot_password_enabled' => $config->enableResetPassword,
             'forgot_password_path' => $this->generateUrl('reset_password_request'),
         ];
