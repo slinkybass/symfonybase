@@ -102,7 +102,7 @@ Las versiones exactas están fijadas en [`composer.json`](composer.json), [`comp
 git clone <este-repositorio> mi-app
 cd mi-app
 composer install
-cp .env .env.local                                    # edita DATABASE_URL, MAILER_DSN, LOCALES, …
+cp .env.local.dist .env.local                         # rellena APP_SECRET, DATABASE_URL, MAILER_DSN, DEFAULT_URI, …
 ```
 
 ### Configuración para desarrollo

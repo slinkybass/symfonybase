@@ -102,7 +102,7 @@ Exact versions are pinned in [`composer.json`](composer.json), [`composer.lock`]
 git clone <this-repo> my-app
 cd my-app
 composer install
-cp .env .env.local                                    # then edit DATABASE_URL, MAILER_DSN, LOCALES, …
+cp .env.local.dist .env.local                         # then fill APP_SECRET, DATABASE_URL, MAILER_DSN, DEFAULT_URI, …
 ```
 
 ### Development setup
