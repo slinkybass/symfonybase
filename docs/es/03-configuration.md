@@ -66,4 +66,4 @@ Accede siempre a la configuración a través de `ConfigService::get()`; nunca ac
 2. Añade la propiedad escalar correspondiente y su valor por defecto en `App\Model\AppConfig`.
 3. Copia el valor de la BD en `ConfigService::get()` (usa `?? $config->field` para mantener el fallback por defecto).
 4. Muéstralo en `SettingsCrudController` o `ConfigCrudController` según corresponda.
-5. Localiza las etiquetas del nuevo campo en `translations/messages.es.yaml` (`entities.settings.fields.*` o `entities.config.fields.*`).
+5. Localiza las etiquetas del nuevo campo en `translations/messages.*.yaml` (`entities.settings.fields.*` o `entities.config.fields.*`) para cada locale publicado.

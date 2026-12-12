@@ -1,0 +1,12 @@
+action:
+  crop: "Crop"
+  rotateLeft: "Rotate left"
+  rotateRight: "Rotate right"
+  flipHorizontal: "Flip horizontally"
+  flipVertical: "Flip vertically"
+size:
+  x: "X"
+  y: "Y"
+  width: "Width"
+  height: "Height"
+  ratio: "Ratio"

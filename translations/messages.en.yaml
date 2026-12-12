@@ -1,0 +1,235 @@
+app:
+  flash:
+    success: Changes have been saved successfully.
+    error: An error has occurred.
+    created: The item has been created successfully.
+    updated: The item has been updated successfully.
+    deleted: The item has been deleted successfully.
+    confirm_delete: Are you sure you want to delete this item? This action cannot be undone.
+  auth:
+    userDeactivated: Your account is deactivated.
+    userUnverified: Your email address is not confirmed. Check your inbox and click the link we sent you.
+    resetPasswordRequestSent: We have sent you an email with a link to reset your password. If you do not receive it, check your spam folder.
+    resetPasswordDone: Your password has been changed successfully. You can now sign in.
+    verifySent: We have sent you an email with a link to verify your address. If you do not receive it, check your spam folder.
+    verifyDone: Your email has been confirmed successfully. You can now sign in.
+    registerMissingDefaultRole: Registration is not available at this time. Contact the administrator.
+    emailSendFailed: The email could not be sent. Try again later or contact the administrator.
+ui:
+  action:
+    save: Save
+    cancel: Cancel
+    close: Close
+    delete: Delete
+    edit: Edit
+    new: New
+    back: Back
+    continue: Continue
+    confirm: Confirm
+    search: Search
+    download: Download
+    upload: Upload
+    choose_file: Choose file
+    add: Add
+    remove: Remove
+    send: Send
+    open: Open
+    copy: Copy
+  state:
+    empty: Empty
+    none: None
+    loading: Loading…
+    no_results: No results found
+    required: Required
+    optional: Optional
+    yes: Yes
+    no: No
+  nav:
+    home: Home
+    more: More
+    less: Less
+    all: All
+    actions: Actions
+  session:
+    anonymous: Anonymous user
+    sign_out: Sign out
+    exit_impersonation: Exit impersonation
+  appearance:
+    label: Appearance
+    light: Light
+    dark: Dark
+  login:
+    sign_in: Sign in
+    username: Username
+    password: Password
+    forgot_password: Forgot your password?
+    remember_me: Remember me
+admin:
+  home:
+    title: Home
+    hello: Welcome,
+  profile:
+    title: My profile
+public:
+  home:
+    title: Home
+  privacy:
+    title: Privacy policy
+  cookies:
+    title: Cookie policy
+    bannerText: We use first-party and third-party cookies. You can accept, reject, or configure them.
+    learnMore: Learn more
+    acceptAll: Accept all
+    reject: Reject
+    configure: Configure
+    settingsTitle: Configure cookies
+    categories:
+      essential:
+        label: Essential
+        help: Required for the site to work (security, session, consent, and UI theme). Always on.
+      preferences:
+        label: Preferences
+        help: Store extra personalization options that are not required to use the site.
+      analytics:
+        label: Analytics
+        help: Measure aggregated site usage so we can improve the service.
+      marketing:
+        label: Marketing
+        help: Personalize content or ads based on your activity.
+  profile:
+    title: My profile
+    password: Change password
+    passwordIntro: Enter your current password and choose a new one.
+    currentPassword: Current password
+    delete: Close account
+    deleteIntro: Your account will be deactivated and you will be signed out. You will not be able to sign in with this user again.
+    deleteBtn: Close my account
+  login:
+    register: Don't have an account yet?
+    registerLink: Sign up
+  reset:
+    title: Reset password
+    resetText: Enter your email and we will send you a message with a link to reset it.
+    resetBtn: Send reset email
+    tokenText: Enter your new password. After resetting it, you can sign in with it again.
+    tokenBtn: Reset password
+  register:
+    title: Register
+    registerText: We will send you an email with a link to confirm your email address.
+    registerBtn: Register
+    acceptTerms: I accept the terms of use and privacy policy
+    acceptTermsUrl: I accept the <a href="%url%" target="_blank">terms of use and privacy policy</a>
+email:
+  verify_email:
+    subject: Email address confirmation
+    body: '<p>Confirm your email address by clicking the following link.</p><p><a href="{{ url }}" target="_blank">Confirm my email address</a></p><p>This link will expire in approximately {{ expiresIn }}.</p>'
+  reset_password:
+    subject: Password reset request
+    body: '<p>You received this email because you requested a password reset.</p><p><a href="{{ url }}" target="_blank">Reset password</a></p><p>This link will expire in approximately {{ expiresIn }}.</p>'
+  user_welcome:
+    subject: New account created
+    body: '<p>Hello {{ name }},</p><p>An account has been created for you with the email <strong>{{ email }}</strong>.</p><p>You can sign in here:</p><p><a href="{{ url }}" target="_blank">Sign in</a></p>'
+  variables:
+    url: Link
+    expiresIn: Expiry time
+    name: Name
+    email: Email
+entities:
+  demoEntity:
+    singular: Demo
+    plural: Demo
+  config:
+    singular: Configuration
+    plural: Configuration
+    sections:
+      data: Application data
+      privacy: GDPR data
+    fields:
+      enablePublic: Enable public area
+      enableResetPassword: Enable password reset
+      enableRegister: Enable user registration
+      roleDefaultRegister: Default role for registration
+      enableProfileAvatar: Allow avatar on the public profile
+      enableCookies: Enable cookies
+  settings:
+    singular: Settings
+    plural: Settings
+    sections:
+      data: Application data
+      privacy: GDPR data
+    fields:
+      appName: Name
+      appColor: Primary color
+      appLogo: Logo
+      appFavicon: Favicon
+      appDescription: Description
+      appTimezone: Timezone
+      senderEmail: Email address that will send messages
+      privacyText: Privacy policy text
+      cookiesText: Cookie policy text
+  admin:
+    singular: Administrator
+    plural: Administrators
+    actions:
+      impersonate: Impersonate
+  user:
+    singular: User
+    plural: Users
+    sections:
+      data: User data
+      security: Security
+    actions:
+      impersonate: Impersonate
+    fields:
+      email: Email
+      password: Password
+      repeatPassword: Repeat password
+      name: First name
+      lastname: Last name
+      birthdate: Date of birth
+      gender: Gender
+      genders:
+        male: Male
+        female: Female
+        nonbinary: Non-binary
+      phone: Phone
+      avatar: Avatar
+      active: Active
+      inactive: Inactive
+      verified: Verified
+      createdAt: Created at
+      sendWelcomeEmail: Send welcome email
+  role:
+    singular: Role
+    plural: Roles
+    sections:
+      data: Role data
+      permissions: Permissions
+    fields:
+      name: ID name
+      displayName: Name
+      isAdmin: Is administrator?
+      permissions: Permissions
+      permission: Permission
+    permissions:
+      media: Media
+      media_tree: Folder tree
+      media_upload: Upload files
+      media_edit: Edit files
+      media_folders: Create folders
+  emailTemplate:
+    singular: Email template
+    plural: Email templates
+    singularLayout: Layout template
+    pluralLayout: Layout templates
+    sections:
+      data: Template data
+    fields:
+      code: ID
+      locale: Locale
+      subject: Subject
+      name: Name
+      body: Content
+  media:
+    singular: Media
+    plural: Media

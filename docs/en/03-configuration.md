@@ -66,4 +66,4 @@ Always read configuration through `ConfigService::get()`; never reach for the `C
 2. Add the matching scalar property and default to `App\Model\AppConfig`.
 3. Copy the DB value in `ConfigService::get()` (use `?? $config->field` to keep the default fallback).
 4. Surface it in `SettingsCrudController` or `ConfigCrudController` as appropriate.
-5. Localize the new field labels under `translations/messages.es.yaml` (`entities.settings.fields.*` or `entities.config.fields.*`).
+5. Localize the new field labels under `translations/messages.*.yaml` (`entities.settings.fields.*` or `entities.config.fields.*`) for each shipped locale.

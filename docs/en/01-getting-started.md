@@ -53,7 +53,7 @@ The dashboard lives at `/admin/{_locale}` (`DashboardController`); the public ho
 
 When building an app on a clone (and merging base updates):
 
-- Put product work under **`project` islands**: `assets/js/project/`, `assets/css/project/`, `templates/project/`, `translations/project/messages.es.yaml` (same `messages` domain; e.g. domain `entities.*`), and CRUDs in `src/Controller/Admin/Cruds/Project/` (`App\Controller\Admin\Cruds\Project`).
+- Put product work under **`project` islands**: `assets/js/project/`, `assets/css/project/`, `templates/project/`, `translations/project/messages.*.yaml` (same `messages` domain; e.g. domain `entities.*`), and CRUDs in `src/Controller/Admin/Cruds/Project/` (`App\Controller\Admin\Cruds\Project`).
 - Treat the rest of the platform as read-only except deliberate glue: `DashboardController` (menu), public home, `.env*`.
 - Add domain entities/repos as new files; avoid reformatting platform files on the product branch.
 

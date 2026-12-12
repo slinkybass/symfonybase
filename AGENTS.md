@@ -37,6 +37,10 @@ Symfony component just because it isn't installed yet.
 
 ## Conventions
 
+Project language is **English** (code, comments, PHPDoc, agent rules, `docs/en/`).
+`docs/es/` is the Spanish docs mirror. Runtime UI default locale is **`es`**;
+English translation catalogues also ship.
+
 Follow https://symfony.com/doc/current/best_practices.html (match the Symfony
 version in `composer.json`):
 

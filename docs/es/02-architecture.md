@@ -43,7 +43,7 @@ Cada subcarpeta tiene su propia página de documentación (ver [README](README.m
 - `services.yaml` declara el parámetro `locales`. `LocaleSubscriber` y `MediaSubscriber` leen parámetros del contenedor con `#[Autowire]` (`%locales%`, `%artgris_file_manager%`).
 - `security.yaml` declara un único firewall `main`, el `app_user_provider` basado en `User.email` y `switch_user: { role: ROLE_ADMIN }`.
 - `doctrine.yaml` establece la estrategia de nomenclatura `underscore_number_aware` y mapea `App\Entity` desde atributos.
-- `translation.yaml` define `default_locale: es` y `fallbacks: [es]`.
+- `translation.yaml` define `default_locale: es` y `fallbacks: [es]` (también se incluyen catálogos en inglés; ver [i18n](15-i18n.md)).
 - `artgris_file_manager.yaml` declara cuatro configuraciones de gestor de archivos: `public_all`, `public_images`, `public_config_images`, `public_user_images`.
 - `reset_password.yaml` conecta el `ResetPasswordRequestRepository`.
 - `twig_component.yaml` registra `App\Twig\Components\` bajo `components/`.
@@ -52,4 +52,4 @@ Cada subcarpeta tiene su propia página de documentación (ver [README](README.m
 
 - [Assets de frontend](13-assets.md) — Estructura de Asset Mapper: entrypoints, `shell/` / `base/` / `fields/` / `project/`, controladores Stimulus.
 - [Plantillas](12-templates.md) — Layout de Twig, sobreescrituras de los bundles EasyAdmin / Artgris / UxMedia, plantillas de correo y Live Components.
-- [i18n](15-i18n.md) — Traducciones en `translations/messages.es.yaml`, `EasyAdminBundle.es.yaml`, `ArkounayUxMediaBundle.es.yaml`, `validators/`.
+- [i18n](15-i18n.md) — Traducciones en `translations/messages.*.yaml`, `EasyAdminBundle.*.yaml`, `ArkounayUxMediaBundle.*.yaml`, `validators/`.

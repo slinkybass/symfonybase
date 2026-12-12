@@ -39,5 +39,5 @@ Other locales: see the [documentation hub](../README.md).
 ## Conventions
 
 - PHP-CS-Fixer ruleset is `@Symfony` with `yoda_style = false` (see `.php-cs-fixer.dist.php`).
-- Translations default to Spanish (`es`) — see [i18n](15-i18n.md).
+- Code and docs are English; UI runtime default locale is Spanish (`es`), with English catalogues shipped — see [i18n](15-i18n.md).
 - All docs are kept short on purpose: each file targets one concept and links to the source files instead of duplicating implementation details.

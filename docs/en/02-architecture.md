@@ -43,7 +43,7 @@ Each subfolder has its own dedicated documentation page (see [README](README.md)
 - `services.yaml` declares the `locales` parameter. `LocaleSubscriber` and `MediaSubscriber` read container parameters with `#[Autowire]` (`%locales%`, `%artgris_file_manager%`).
 - `security.yaml` declares one `main` firewall, `app_user_provider` based on `User.email`, and `switch_user: { role: ROLE_ADMIN }`.
 - `doctrine.yaml` sets the `underscore_number_aware` naming strategy and maps `App\Entity` from attributes.
-- `translation.yaml` sets `default_locale: es` and `fallbacks: [es]`.
+- `translation.yaml` sets `default_locale: es` and `fallbacks: [es]` (English catalogues also ship; see [i18n](15-i18n.md)).
 - `artgris_file_manager.yaml` declares four file-manager configs: `public_all`, `public_images`, `public_config_images`, `public_user_images`.
 - `reset_password.yaml` wires `ResetPasswordRequestRepository`.
 - `twig_component.yaml` registers `App\Twig\Components\` under `components/`.
@@ -52,4 +52,4 @@ Each subfolder has its own dedicated documentation page (see [README](README.md)
 
 - [Frontend assets](13-assets.md) — Asset Mapper layout: entrypoints, `shell/` / `base/` / `fields/` / `project/`, Stimulus controllers.
 - [Templates](12-templates.md) — Twig layout, EasyAdmin / Artgris / UxMedia bundle overrides, mail templates and Live Components.
-- [i18n](15-i18n.md) — translations under `translations/messages.es.yaml`, `EasyAdminBundle.es.yaml`, `ArkounayUxMediaBundle.es.yaml`, `validators/`.
+- [i18n](15-i18n.md) — translations under `translations/messages.*.yaml`, `EasyAdminBundle.*.yaml`, `ArkounayUxMediaBundle.*.yaml`, `validators/`.

@@ -1,0 +1,14 @@
+page_title:
+  detail: "%entity_label_singular%"
+  edit: "Edit %entity_label_singular%"
+  index: "%entity_label_plural%"
+  new: "Create %entity_label_singular%"
+action:
+  new: "New"
+  edit: "Edit"
+  index: "Back"
+  save: "Save"
+  create: "Save"
+label.null: "Empty"
+label.form.empty_value: "Empty"
+field.file.download: "Download"

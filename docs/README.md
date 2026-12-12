@@ -1,6 +1,7 @@
 # Symfony Base — documentation
 
 Technical documentation is organized **by locale** under `docs/<locale>/`.
+**English (`docs/en/`) is the canonical technical docs language**; Spanish is a parallel mirror.
 
 | Locale      | Contents                            |
 | ----------- | ----------------------------------- |

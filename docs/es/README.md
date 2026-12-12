@@ -39,5 +39,5 @@ Otros idiomas: ver el [hub de documentación](../README.md).
 ## Convenciones
 
 - El ruleset de PHP-CS-Fixer es `@Symfony` con `yoda_style = false` (ver `.php-cs-fixer.dist.php`).
-- Las traducciones tienen el español (`es`) como idioma por defecto — ver [i18n](15-i18n.md).
+- Código y documentación en inglés; el locale de UI por defecto es español (`es`), con catálogos en inglés incluidos — ver [i18n](15-i18n.md).
 - Toda la documentación es intencionadamente concisa: cada archivo aborda un concepto y enlaza a los archivos fuente en lugar de duplicar detalles de implementación.

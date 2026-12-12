@@ -76,7 +76,7 @@ Todo está construido sobre componentes oficiales de Symfony y EasyAdmin, de mod
 
 ### i18n
 
-- Idioma predeterminado `es`, con `en` listo de fábrica.
+- Locale de runtime predeterminado `es`; los catálogos en inglés (`en`) vienen en el repositorio.
 - Lista de idiomas permitidos gestionada por la variable de entorno `LOCALES`.
 - Idioma persistente en sesión e interruptor de idioma en EasyAdmin.
 
@@ -184,7 +184,7 @@ La documentación técnica está [organizada por idioma](docs/README.md).
 ## Convenciones
 
 - **Estilo** — Conjunto de reglas `@Symfony` de PHP-CS-Fixer con `yoda_style = false`. Consulta [`.php-cs-fixer.dist.php`](.php-cs-fixer.dist.php).
-- **Idioma** — Predeterminado `es`. Consulta [`config/packages/translation.yaml`](config/packages/translation.yaml).
+- **Idioma** — código y documentación en inglés; locale de UI por defecto `es` (catálogos en inglés incluidos). Consulta [`config/packages/translation.yaml`](config/packages/translation.yaml) e [i18n](docs/es/15-i18n.md).
 - **Tests** — PHPUnit 13; configuración en [`phpunit.dist.xml`](phpunit.dist.xml).
 
 ## Licencia

@@ -1,5 +1,5 @@
 ---
-description: Reglas globales del proyecto — aplican en todo momento
+description: Global project rules — always apply
 alwaysApply: true
 ---
 
@@ -10,33 +10,39 @@ alwaysApply: true
 - Before any refactor that implies extracting classes, creating new files, extracting new methods, or any structural change beyond style/conventions: stop, explain the reason and wait for approval.
 - Apply style and convention fixes (property promotion, readonly, return types, PHPDoc, guards) without prior consultation.
 
+## Language
+
+- **Code, comments, PHPDoc, agent rules, and `docs/en/`** are English.
+- **`docs/es/`** is the Spanish mirror of the technical docs.
+- **Runtime UI** defaults to Spanish (`es`); English (`en`) catalogues ship in the repo. Chat with the human may be in any language.
+
 ## Clone ownership (`project` islands)
 
 This starter is meant to be **cloned**; apps typically pull base updates via a merge branch. Keep product work out of platform paths so merges stay small.
 
 | Layer | Where | Who writes |
 | --- | --- | --- |
-| Platform | `assets/js/{shell,base,fields}`, `assets/css/base`, Auth/Security/Field/…, base CRUDs, `templates/bundles`, `messages.es.yaml`, … | Base repo / merge from base |
+| Platform | `assets/js/{shell,base,fields}`, `assets/css/base`, Auth/Security/Field/…, base CRUDs, `templates/bundles`, `messages.*.yaml`, … | Base repo / merge from base |
 | Product (`project`) | `assets/js/project/`, `assets/css/project/`, `templates/project/`, `translations/project/messages.*.yaml`, `Controller/Admin/Cruds/Project/` | Clone only |
 | Glue | `DashboardController`, public home, `.env*` | Clone may override; conflicts expected |
 
 - Prefer **adding** domain entities/CRUDs/repos over editing User/Role/Config platform code.
 - Do not reformat or “clean” platform files in a product branch.
-- Product i18n: add or override `entities.*`, `ui.*`, `app.flash.*` / `app.auth.*`, `admin`/`public` in `translations/project/messages.es.yaml` (same `messages` domain; project loads last). EasyAdmin / EA-only (incl. Arkounay media) use `EasyAdminBundle`; public and project-owned code use `ui.*` / `public.*` / `app.*` — never EA keys there. `transEntityField()` etc. unchanged.
+- Product i18n: add or override `entities.*`, `ui.*`, `app.flash.*` / `app.auth.*`, `admin`/`public` in `translations/project/messages.*.yaml` (same `messages` domain; project loads last). EasyAdmin / EA-only (incl. Arkounay media) use `EasyAdminBundle`; public and project-owned code use `ui.*` / `public.*` / `app.*` — never EA keys there. `transEntityField()` etc. unchanged.
 
 ---
 
 ## Stack
 
-**PHP:** `composer.json` exige **^8.5**
+**PHP:** `composer.json` requires **^8.5**
 
 **EasyAdmin:** `easycorp/easyadmin-bundle` **^5.6**
 
-**Backend:** versiones exactas en `composer.lock`
+**Backend:** exact versions in `composer.lock`
 
 **Dev:** `friendsofphp/php-cs-fixer` · `phpunit/phpunit`
 
-**Frontend (versiones exactas en `importmap.php`):**
+**Frontend (exact versions in `importmap.php`):**
 - JavaScript managed via importmap.php
 - Custom JS in assets/js/ (entrypoints: app, admin, public)
 - Prefer modular, isolated JS per feature
@@ -44,68 +50,68 @@ This starter is meant to be **cloned**; apps typically pull base updates via a m
 - Keep frontend logic minimal and maintainable
 
 **JavaScript layout (Asset Mapper):**
-- **`assets/js/app.js`**, **`admin.js`**, **`public.js`:** entrypoints delgados (CSS/libs globales + arranque en `DOMContentLoaded`); registrados en `importmap.php`.
-- **`assets/js/shell/`:** lógica del entrypoint / EasyAdmin / formularios (objetos `App`, `Admin`, `Public`).
-- **`assets/js/base/`:** features de la plataforma (color-scheme, artgris-manager, settings-form); no es sitio para JS de producto.
-- **`assets/js/fields/`:** plugins `form-type-*` (+ `lib/`, `i18n/`); el PHP los registra con `FieldTrait::enableMappedPlugin()`. Helpers generales en `fields/helpers/` (autocomplete, hierarchy-fields). Packs de locale de la UI en `fields/i18n/`.
-- **`assets/js/project/`:** JS del producto al clonar (`app.js` / `admin.js` / `public.js`; stubs importados por los entrypoints).
-- **`assets/controllers/`:** solo controladores **Stimulus** (`controllers.json` + `stimulus_bootstrap.js`).
-- Entre módulos propios: preferir **`import` ES**; reservar **`window.*`** para lo que exijan plantillas o terceros (`Swal`, `moment`, etc.). EasyAdmin carga `app` y `admin` vía `DashboardController::configureAssets()`.
+- **`assets/js/app.js`**, **`admin.js`**, **`public.js`:** thin entrypoints (global CSS/libs + `DOMContentLoaded` boot); registered in `importmap.php`.
+- **`assets/js/shell/`:** entrypoint / EasyAdmin / form logic (`App`, `Admin`, `Public` objects).
+- **`assets/js/base/`:** platform features (color-scheme, artgris-manager, settings-form); not for product JS.
+- **`assets/js/fields/`:** `form-type-*` plugins (+ `lib/`, `i18n/`); PHP registers them via `FieldTrait::enableMappedPlugin()`. General helpers in `fields/helpers/` (autocomplete, hierarchy-fields). UI locale packs in `fields/i18n/`.
+- **`assets/js/project/`:** product JS when cloning (`app.js` / `admin.js` / `public.js`; stubs imported by the entrypoints).
+- **`assets/controllers/`:** **Stimulus** controllers only (`controllers.json` + `stimulus_bootstrap.js`).
+- Between first-party modules: prefer ES **`import`**; reserve **`window.*`** for what templates or third parties require (`Swal`, `moment`, etc.). EasyAdmin loads `app` and `admin` via `DashboardController::configureAssets()`.
 
 **CSS layout (Asset Mapper):**
-- **`assets/css/app.css`**, **`admin.css`**, **`public.css`:** barrels delgados (`@import`); los importan los entrypoints JS homónimos.
-- **`assets/css/base/`:** plataforma (tema, color-scheme, utils, fixes, `vendors/*`, `admin.css`); no es sitio para CSS de producto.
-- **`assets/css/project/`:** CSS del producto al clonar (`app.css` / `admin.css` / `public.css`; vacíos en el starter).
+- **`assets/css/app.css`**, **`admin.css`**, **`public.css`:** thin barrels (`@import`); imported by the matching JS entrypoints.
+- **`assets/css/base/`:** platform (theme, color-scheme, utils, fixes, `vendors/*`, `admin.css`); not for product CSS.
+- **`assets/css/project/`:** product CSS when cloning (`app.css` / `admin.css` / `public.css`; empty in the starter).
 
-**Datos:** Doctrine ORM con URL `DATABASE_URL` (`config/packages/doctrine.yaml`); estrategia `underscore_number_aware`. **i18n:** `default_locale: es`, fallbacks `es` (`config/packages/translation.yaml`). Plataforma: `translations/` (`paths`). Producto: `translations/project/` (`default_path`, mismo dominio `messages`; keys duplicadas ganan al producto).
+**Data:** Doctrine ORM with `DATABASE_URL` (`config/packages/doctrine.yaml`); naming strategy `underscore_number_aware`. **i18n:** `default_locale: es`, fallbacks `es` (`config/packages/translation.yaml`); English catalogues also ship. Platform: `translations/` (`paths`). Product: `translations/project/` (`default_path`, same `messages` domain; duplicate keys win for product).
 
-**Caché de aplicación:** `ConfigService` + clave `app_config`; invalidación en `App\EventListener\ConfigCacheListener` ante `postPersist`/`postUpdate` de `App\Entity\Config`. Detalle en **Rules → Configuration**.
+**Application cache:** `ConfigService` + key `app_config`; invalidation in `App\EventListener\ConfigCacheListener` on `postPersist`/`postUpdate` of `App\Entity\Config`. Detail under **Rules → Configuration**.
 
 ---
 
 ## Architecture
 
-Árbol real de `src/` y propósito observado:
+Observed `src/` tree and purpose:
 
 ```
 src/
-├── Command/                    # Consola: email templates, usuarios, permisos, demo (CreateEmailTemplatesCommand, CreateUsersCommand, UpdatePermissionsCommand, DemoCommand)
+├── Command/                    # Console: email templates, users, permissions, demo (CreateEmailTemplatesCommand, CreateUsersCommand, UpdatePermissionsCommand, DemoCommand)
 ├── Controller/
 │   ├── Admin/
-│   │   ├── Cruds/              # CRUDs de plataforma; producto en Cruds/Project/
-│   │   ├── AbstractCrudController.php   # EasyAdmin base: $em + translator + ConfigService + RolePermissions por constructor; adminUrl()/request() vía container; Config, Settings, Admin…
+│   │   ├── Cruds/              # Platform CRUDs; product under Cruds/Project/
+│   │   ├── AbstractCrudController.php   # EasyAdmin base: $em + translator + ConfigService + RolePermissions via constructor; adminUrl()/request() via container; Config, Settings, Admin…
 │   │   └── DashboardController.php
-│   ├── AdminController.php     # Punto de entrada admin (no CRUD de entidad)
-│   ├── AuthController.php      # Login, registro, verify-email, reset-password (SymfonyCasts traits + repos/filtros)
-│   ├── PrivacyController.php   # Páginas legales/cookies condicionadas por Config
-│   ├── ProfileController.php   # Perfil público del usuario autenticado (no admin)
-│   └── PublicController.php    # Ruta home pública
-├── Email/                      # EmailComposer, EmailCode, PlaceholderRenderer (contenido en BD)
-├── Entity/                     # Modelo persistido: User, Role, Config, EmailTemplate, ResetPasswordRequest; Enum/UserGender
-├── EventListener/              # Doctrine entity listener: invalidación cache config (ConfigCacheListener)
-├── EventSubscriber/            # Locale (40), MediaAccess (35), Media/Artgris dirs (30), Access por listas de rutas + constantes privacy/cookies (7), InactiveUser (5), UserLogin (security.interactive_login)
-├── Field/                      # Wrappers EasyAdmin + FieldGenerator; traits de plugin en Field/Trait/ (FieldTrait)
-├── Form/                       # FormGenerator (formularios fuera de EA), tipos de auth/registro/password, RegistrationForm…
+│   ├── AdminController.php     # Admin entry point (not an entity CRUD)
+│   ├── AuthController.php      # Login, register, verify-email, reset-password (SymfonyCasts traits + repos/filters)
+│   ├── PrivacyController.php   # Legal/cookies pages gated by Config
+│   ├── ProfileController.php   # Public profile for the authenticated user (not admin)
+│   └── PublicController.php    # Public home route
+├── Email/                      # EmailComposer, EmailCode, PlaceholderRenderer (content in DB)
+├── Entity/                     # Persisted model: User, Role, Config, EmailTemplate, ResetPasswordRequest; Enum/UserGender
+├── EventListener/              # Doctrine entity listener: config cache invalidation (ConfigCacheListener)
+├── EventSubscriber/            # Locale (40), MediaAccess (35), Media/Artgris dirs (30), Access via route lists + privacy/cookies constants (7), InactiveUser (5), UserLogin (security.interactive_login)
+├── Field/                      # EasyAdmin wrappers + FieldGenerator; plugin traits in Field/Trait/ (FieldTrait)
+├── Form/                       # FormGenerator (forms outside EA), auth/register/password types, RegistrationForm…
 ├── Model/
-│   └── AppConfig.php           # DTO mutable de configuración resuelta (no es entidad Doctrine); ids, no proxies, en lo cacheado
+│   └── AppConfig.php           # Mutable DTO of resolved config (not a Doctrine entity); ids, not proxies, in what is cached
 ├── Repository/
-│   ├── Filter/                 # Filtros composables por entidad (User/, Role/, EmailTemplate/), OrderFilter, enums ComparisonOperator / OrderDirection
-│   ├── AbstractRepository.php  # API común: filter, filterOne, filterFirst, filterCount, filterExists, filterPaginated, applyFilters
+│   ├── Filter/                 # Composable filters per entity (User/, Role/, EmailTemplate/), OrderFilter, enums ComparisonOperator / OrderDirection
+│   ├── AbstractRepository.php  # Shared API: filter, filterOne, filterFirst, filterCount, filterExists, filterPaginated, applyFilters
 │   └── *Repository.php         # UserRepository (+ PasswordUpgraderInterface), RoleRepository, ConfigRepository, EmailTemplateRepository, ResetPasswordRequestRepository
 ├── Security/
-│   ├── AdminUserTrait.php      # user(): User en controladores bajo ^/admin
-│   ├── Permission.php          # Ids y registros EXTRA_PERMISSIONS, EXTRA_CRUD_ACTIONS, DISABLED_CRUD_ACTIONS
-│   ├── VirtualPermission.php   # Centinela DENY para ocultar en EasyAdmin sin permiso persistido
+│   ├── AdminUserTrait.php      # user(): User in controllers under ^/admin
+│   ├── Permission.php          # Ids and EXTRA_PERMISSIONS, EXTRA_CRUD_ACTIONS, DISABLED_CRUD_ACTIONS registries
+│   ├── VirtualPermission.php   # DENY sentinel to hide in EasyAdmin without a persisted permission
 │   └── Voter/
-│       └── PermissionVoter.php # isGranted() / setPermission() contra RolePermissions
+│       └── PermissionVoter.php # isGranted() / setPermission() against RolePermissions
 ├── Service/
-│   ├── ConfigService.php       # Ensambla AppConfig (defaults + fila Config + rutas AssetMapper para logo/favicon) y cachea
-│   ├── MailService.php         # Transporte de correo
-│   └── RolePermissions.php     # Árbol y comprobación de permisos; escanea `CRUD_PATHS` (Cruds + Cruds/Project, depth 0) con Finder (listas memoizadas por request)
+│   ├── ConfigService.php       # Builds AppConfig (defaults + Config row + AssetMapper paths for logo/favicon) and caches it
+│   ├── MailService.php         # Mail transport
+│   └── RolePermissions.php     # Permission tree and checks; scans `CRUD_PATHS` (Cruds + Cruds/Project, depth 0) with Finder (lists memoized per request)
 ├── Twig/
-│   ├── Components/             # Clases PHP de Twig Components (User, Role, Media, UserAvatar)
-│   └── *Extension.php          # AppConfig global, enums, JSON, HEX/RGB, permisos, variables de email en Twig…
-├── Util/                       # Utilidades p.ej. PasswordGenerator
+│   ├── Components/             # Twig Component PHP classes (User, Role, Media, UserAvatar)
+│   └── *Extension.php          # AppConfig global, enums, JSON, HEX/RGB, permissions, email variables in Twig…
+├── Util/                       # Utilities e.g. PasswordGenerator
 └── Kernel.php
 ```
 
@@ -113,79 +119,79 @@ src/
 
 ## Entities & Relations
 
-| Entidad | Tabla / notas | Relaciones |
+| Entity | Table / notes | Relations |
 | --- | --- | --- |
-| `User` | `user` | **ManyToOne** `Role` (`role`, obligatorio en BD; `getRoles()` defiende `null` en memoria). InversedBy `Role.users`. Ciclo de vida: `PrePersist` → `createdAt`. **Enum** Doctrine `UserGender` en campo `gender`. |
-| `Role` | `role` | **OneToMany** `User` (`users`, mappedBy `role`). Campo JSON `permissions`. `displayName` + generación de `name` tipo `ROLE_*` en `setDisplayName` si aún sin `id`. |
-| `Config` | `config` | En **BD / Doctrine** sigue existiendo **ManyToOne** opcional a `Role` en el campo persistido **`roleDefaultRegister`** (formularios EasyAdmin y entidad `Config`). El DTO cacheado `AppConfig` usa **`roleDefaultRegisterId`** (véase Rules → Configuration). Singleton lógico vía `ConfigRepository::filterFirst()` + `ConfigService`. |
-| `ResetPasswordRequest` | `resetPasswordRequest` | **ManyToOne** `User` obligatorio. Implementa `ResetPasswordRequestInterface` + trait SymfonyCasts. |
-| `EmailTemplate` | `email_template` | Contenido de emails tipados (`code`+`locale` únicos). **ManyToOne** opcional a otro `EmailTemplate` como layout (`isLayout`). Defaults: `app:create-email-templates`. |
+| `User` | `user` | **ManyToOne** `Role` (`role`, required in DB; `getRoles()` guards `null` in memory). InversedBy `Role.users`. Lifecycle: `PrePersist` → `createdAt`. Doctrine **Enum** `UserGender` on `gender`. |
+| `Role` | `role` | **OneToMany** `User` (`users`, mappedBy `role`). JSON field `permissions`. `displayName` + `ROLE_*`-style `name` generation in `setDisplayName` when still without `id`. |
+| `Config` | `config` | In **DB / Doctrine** an optional **ManyToOne** to `Role` remains on persisted **`roleDefaultRegister`** (EasyAdmin forms and `Config` entity). Cached DTO `AppConfig` uses **`roleDefaultRegisterId`** (see Rules → Configuration). Logical singleton via `ConfigRepository::filterFirst()` + `ConfigService`. |
+| `ResetPasswordRequest` | `resetPasswordRequest` | Required **ManyToOne** `User`. Implements `ResetPasswordRequestInterface` + SymfonyCasts trait. |
+| `EmailTemplate` | `email_template` | Typed email content (`code`+`locale` unique). Optional **ManyToOne** to another `EmailTemplate` as layout (`isLayout`). Defaults: `app:create-email-templates`. |
 
-**`AppConfig` (no es entidad):** vista materializada en runtime/caché; para el rol por defecto de registro expone **`roleDefaultRegisterId` (`?int`)**, derivado del id de `Config::getRoleDefaultRegister()`, para no serializar entidades Doctrine dentro de `CacheInterface`.
+**`AppConfig` (not an entity):** runtime/cache materialized view; for the default registration role exposes **`roleDefaultRegisterId` (`?int`)**, derived from `Config::getRoleDefaultRegister()` id, so Doctrine entities/proxies are not serialized inside `CacheInterface`.
 
-`ResetPasswordRequest` es la única entidad “de integración” con SymfonyCasts además del núcleo User/Role/Config/EmailTemplate.
+`ResetPasswordRequest` is the only SymfonyCasts “integration” entity besides the User/Role/Config/EmailTemplate core.
 
 ---
 
 ## Rules
 
-Normas y patrones del código, por ámbito (una sola lectura; evita repetir lo mismo en otras secciones).
+Code norms and patterns by area (read once; avoid repeating the same points elsewhere).
 
 ### Queries & repositories
 
-- Los repositorios de negocio extienden `AbstractRepository` y exponen listados / uno / paginación vía **`FilterInterface`** (p. ej. `UserRepository::filterOne` + `App\Repository\Filter\User\EmailFilter` en auth).
-- **`AbstractFilter`:** `ensureJoin` (path DQL completo), `ensureRootJoin` (asociación desde raíz), comparaciones con enum **`ComparisonOperator`**, parsing de fechas, `assertOperator`. **`OrderFilter`** usa enum **`OrderDirection`** para el `ORDER BY`.
-- No abrir queries ad hoc en controladores cuando ya hay filtro + repositorio para el mismo caso.
+- Business repositories extend `AbstractRepository` and expose list / one / pagination via **`FilterInterface`** (e.g. `UserRepository::filterOne` + `App\Repository\Filter\User\EmailFilter` in auth).
+- **`AbstractFilter`:** `ensureJoin` (full DQL path), `ensureRootJoin` (association from root), comparisons with **`ComparisonOperator`** enum, date parsing, `assertOperator`. **`OrderFilter`** uses **`OrderDirection`** for `ORDER BY`.
+- Do not open ad-hoc queries in controllers when a filter + repository already covers the case.
 
 ### Configuration
 
-- Toggles y textos de aplicación: lectura vía **`ConfigService::get()` → `AppConfig`**. La sesión no sustituye eso (salvo usos puntuos como `_locale` en `LocaleSubscriber`).
-- **`Config`** (entidad): persiste **`roleDefaultRegister`** como relación Doctrine **ManyToOne → `Role`** (igual que en base de datos).
-- **`AppConfig`** (DTO en caché): **`roleDefaultRegisterId`**; `ConfigService` rellena el id desde la entidad. No guardar entidades/proxies Doctrine dentro del objeto cacheado.
-- **Registro:** `AuthController::register` comprueba id y existencia del `Role` en BD antes de persistir; si falta configuración, flash `app.auth.registerMissingDefaultRole` y redirección a `register`.
-- Invalidación: `ConfigCacheListener` en `postPersist` / `postUpdate` de `Config`.
+- App toggles and texts: read via **`ConfigService::get()` → `AppConfig`**. Session does not replace that (except punctual uses such as `_locale` in `LocaleSubscriber`).
+- **`Config`** (entity): persists **`roleDefaultRegister`** as Doctrine **ManyToOne → `Role`** (same as the database).
+- **`AppConfig`** (cached DTO): **`roleDefaultRegisterId`**; `ConfigService` fills the id from the entity. Do not store Doctrine entities/proxies inside the cached object.
+- **Registration:** `AuthController::register` checks id and `Role` existence in DB before persist; if misconfigured, flash `app.auth.registerMissingDefaultRole` and redirect to `register`.
+- Invalidation: `ConfigCacheListener` on `postPersist` / `postUpdate` of `Config`.
 
 ### Permissions & EasyAdmin
 
-- CRUDs de plataforma bajo `Controller/Admin/Cruds/*`; de producto bajo `Cruds/Project/` (`App\Controller\Admin\Cruds\Project`). Base **`AbstractCrudController`:** primer argumento del constructor **`EntityManagerInterface $em`** (propiedad pública; los CRUD hijos con constructor propio llaman `parent::__construct($em, …)`). **`RolePermissions`** + **`VirtualPermission::DENY`**, themes UxCollection/UxMedia, `setDefaultSort(['id' => 'DESC'])`.
-- **`adminUrl()`** y **`request()`** siguen obteniendo servicios con **`$this->container->get(…)`** (patrón residual del bundle); **`entity()`** usa `request_stack` del contenedor y **`$this->em`** para resolver la entidad por id de request cuando hace falta.
-- **`RolePermissions`:** claves `crud_<entidad>` y `crud_<entidad>_<acción>` desde `*CrudController.php` en `CRUD_PATHS` (sin recursión) y `Action::NEW|DETAIL|EDIT|DELETE`, más las listas de `Permission`: `DISABLED_CRUD_ACTIONS`, `EXTRA_CRUD_ACTIONS`, `EXTRA_PERMISSIONS`.
-- No acortar visibilidad de acciones CRUD sin pasar por ese modelo (rompe el árbol `crud_*`).
+- Platform CRUDs under `Controller/Admin/Cruds/*`; product under `Cruds/Project/` (`App\Controller\Admin\Cruds\Project`). Base **`AbstractCrudController`:** first constructor arg **`EntityManagerInterface $em`** (public property; child CRUDs with their own constructor call `parent::__construct($em, …)`). **`RolePermissions`** + **`VirtualPermission::DENY`**, UxCollection/UxMedia themes, `setDefaultSort(['id' => 'DESC'])`.
+- **`adminUrl()`** and **`request()`** still resolve services with **`$this->container->get(…)`** (residual bundle pattern); **`entity()`** uses container `request_stack` and **`$this->em`** to resolve the entity by request id when needed.
+- **`RolePermissions`:** keys `crud_<entity>` and `crud_<entity>_<action>` from `*CrudController.php` in `CRUD_PATHS` (no recursion) and `Action::NEW|DETAIL|EDIT|DELETE`, plus `Permission` lists: `DISABLED_CRUD_ACTIONS`, `EXTRA_CRUD_ACTIONS`, `EXTRA_PERMISSIONS`.
+- Do not shorten CRUD action visibility without going through that model (breaks the `crud_*` tree).
 
 ### HTTP subscribers & access
 
-- Listeners de **`HttpKernel`:** `#[AsEventListener]` con prioridad; **`$event->isMainRequest()`** si mutan request/response (`LocaleSubscriber` 40, `MediaAccessSubscriber` 35, `MediaSubscriber` 30, `AccessSubscriber` 7, `InactiveUserSubscriber` 5).
-- Parámetros de contenedor con **`#[Autowire('%…%')]`**, no definiciones extra en `services.yaml`.
-- **`AccessSubscriber`:** listas de nombres de ruta (`PUBLIC_ROUTES`, `LOGIN_ROUTES`, …) más constantes **`PRIVACY_ROUTE`** / **`COOKIES_ROUTE`**; flags en `AppConfig`. Al añadir rutas bajo la misma política, actualizar esas constantes.
-- **`MediaAccessSubscriber`:** permisos Artgris/UxMedia tras el suelo `ROLE_ADMIN` en `access_control` (`^/file-manager`, `^/ux-media`). Browse a página completa exige `media`; picker (`module=1`) no. Rename/delete → `media_edit`; crear carpeta (POST) → `media_folders`. Upload/crop solo UI (`media_upload` en Twig) — no se refuerzan aquí (opciones de campo pueden ampliar).
-- **`MediaSubscriber`:** directorios Artgris según `file_manager` + query `conf`.
-- **`User::__serialize()`:** hash de contraseña sustituido por `crc32c` en sesión; sin `eraseCredentials()` (eliminado en Symfony 8).
+- **`HttpKernel`** listeners: `#[AsEventListener]` with priority; **`$event->isMainRequest()`** if they mutate request/response (`LocaleSubscriber` 40, `MediaAccessSubscriber` 35, `MediaSubscriber` 30, `AccessSubscriber` 7, `InactiveUserSubscriber` 5).
+- Container parameters via **`#[Autowire('%…%')]`**, not extra definitions in `services.yaml`.
+- **`AccessSubscriber`:** route name lists (`PUBLIC_ROUTES`, `LOGIN_ROUTES`, …) plus **`PRIVACY_ROUTE`** / **`COOKIES_ROUTE`** constants; flags on `AppConfig`. When adding routes under the same policy, update those constants.
+- **`MediaAccessSubscriber`:** Artgris/UxMedia permissions after the `ROLE_ADMIN` floor in `access_control` (`^/file-manager`, `^/ux-media`). Full-page browse requires `media`; picker (`module=1`) does not. Rename/delete → `media_edit`; create folder (POST) → `media_folders`. Upload/crop are UI-only (`media_upload` in Twig) — not enforced here (field options may extend).
+- **`MediaSubscriber`:** Artgris directories from `file_manager` + `conf` query.
+- **`User::__serialize()`:** password hash replaced by `crc32c` in session; no `eraseCredentials()` (removed in Symfony 8).
 
 ### Forms & fields
 
-- Formularios reutilizables fuera de EasyAdmin: **`App\Form\FormGenerator`** (inyecta `EntityManagerInterface`, `getFormBuilder` desde definiciones tipo EA). Ubicación: namespace **`App\Form`**, no bajo `Service/`.
-- Campos EA custom: `src/Field/` + `FieldGenerator`; plantillas en `templates/field/` y bundles según corresponda.
+- Reusable forms outside EasyAdmin: **`App\Form\FormGenerator`** (injects `EntityManagerInterface`, `getFormBuilder` from EA-style definitions). Location: namespace **`App\Form`**, not under `Service/`.
+- Custom EA fields: `src/Field/` + `FieldGenerator`; templates under `templates/field/` and bundles as needed.
 
 ### General code style
 
-- **PHP CS Fixer:** `.php-cs-fixer.dist.php` → ruleset **`@Symfony`**, `yoda_style` false. PHPDoc mezclado (`@param` / `@return` en algunas clases); resúmenes de clase/método en **inglés** donde se documenta nuevo código (`AbstractRepository`, `ConfigService`, …).
-- **`declare(strict_types=1)`:** no es uniforme en todo el repo; nuevos ficheros: alinear con el fichero más cercano o acuerdo de equipo.
-- **Controladores:** `#[Route]`; `final` donde ya se usa (`AuthController`, `PublicController`); nombres de acción alineados con nombres de ruta cuando aplique.
-- **DI:** property promotion y `readonly` en servicios/subscribers alineados con el estilo reciente.
-- **Twig:** overrides en `templates/bundles/{EasyAdminBundle,ArtgrisFileManagerBundle,ArkounayUxMediaBundle}/`; componentes PHP en `src/Twig/Components/` + vistas en `templates/components/`.
-- **Traducciones:** español por defecto (`messages.es.yaml`, `EasyAdminBundle.es.yaml`, …) coherente con `default_locale: es`.
+- **PHP CS Fixer:** `.php-cs-fixer.dist.php` → **`@Symfony`** ruleset, `yoda_style` false. Mixed PHPDoc (`@param` / `@return` on some classes); class/method summaries in **English** for new documented code (`AbstractRepository`, `ConfigService`, …).
+- **`declare(strict_types=1)`:** not uniform across the repo; new files: match the nearest file or team agreement.
+- **Controllers:** `#[Route]`; `final` where already used (`AuthController`, `PublicController`); action names aligned with route names when applicable.
+- **DI:** property promotion and `readonly` on services/subscribers aligned with recent style.
+- **Twig:** overrides in `templates/bundles/{EasyAdminBundle,ArtgrisFileManagerBundle,ArkounayUxMediaBundle}/`; PHP components in `src/Twig/Components/` + views in `templates/components/`.
+- **Translations:** runtime default Spanish (`messages.es.yaml`, …) with English twins (`messages.en.yaml`, …); coherent with `default_locale: es`.
 
-## Documentación
+## Documentation
 
-docs/ contiene decisiones de diseño y porqués. Puede tener descripciones de implementación desactualizadas — es normal y aceptable.
+docs/ holds design decisions and why. Implementation descriptions may be stale — that is normal and acceptable.
 
-Cuando revises código contra docs/:
-- Solo señala discrepancias si una DECISIÓN DE DISEÑO está rota en el código.
-- Ignora diferencias de implementación: rutas, nombres de clase, métodos, flujos concretos.
+When reviewing code against docs/:
+- Only flag discrepancies if a DESIGN DECISION is broken in the code.
+- Ignore implementation drift: routes, class names, methods, concrete flows.
 
-Cuando hagas un cambio en el código:
-- Solo actualiza docs/ si cambia una decisión de diseño o restricción arquitectónica.
-- Si el cambio es técnico (refactor, fix, mejora) → no toques docs/.
-- Si añades algo con una razón no obvia → añade una línea explicando el porqué, sin describir el cómo.
+When you change code:
+- Only update docs/ if a design decision or architectural constraint changes.
+- If the change is technical (refactor, fix, improvement) → do not touch docs/.
+- If you add something with a non-obvious reason → add one line explaining why, without describing how.
 
-Nunca reescribas, reformules ni reorganices docs/ salvo que yo te lo pida explícitamente para un archivo concreto.
+Never rewrite, rephrase, or reorganize docs/ unless explicitly asked for a specific file.
