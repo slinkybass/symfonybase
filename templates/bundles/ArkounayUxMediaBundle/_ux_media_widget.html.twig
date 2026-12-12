@@ -1,11 +1,19 @@
+{# Permissions first; field options widen (perm OR field). Global Media page stays permission-only. #}
+{% set canUploadMedia = has_permission('media_upload') or form.vars.allow_upload|default(true) %}
+{% set canCropMedia = form.vars.allow_crop %}
+{% set showFileManager = form.vars.display_file_manager %}
 {% set collection = form.parent.vars.collection|default(false) %}
 {%- set attr = attr|default([])|merge({
     'class': attr.class|default('ux-media'),
     'data-controller': attr['data-controller']|default('arkounay--ux-media--media'),
-    'data-filemanager-url': attr['data-filemanager-url']|default(path('file_manager_upload', { conf: conf, extra: extra })),
     'data-arkounay--ux-media--media-path-value': attr['data-arkounay--ux-media--media-path-value']|default(form.vars.value),
-    'data-action': attr['data-action']|default('dragenter->arkounay--ux-media--media#dragenter dragleave->arkounay--ux-media--media#dragleave dragover->arkounay--ux-media--media#dragover drop->arkounay--ux-media--media#drop'),
 }) -%}
+{% if canUploadMedia %}
+    {% set attr = attr|merge({
+        'data-filemanager-url': attr['data-filemanager-url']|default(path('file_manager_upload', { conf: conf, extra: extra })),
+        'data-action': attr['data-action']|default('dragenter->arkounay--ux-media--media#dragenter dragleave->arkounay--ux-media--media#dragleave dragover->arkounay--ux-media--media#dragover drop->arkounay--ux-media--media#drop'),
+    }) %}
+{% endif %}
 {% if form.vars.errors|length > 0 %}
     {% set attr = attr|merge({ 'class': attr.class ~ ' error' }) %}
 {% endif %}
@@ -46,7 +54,7 @@
             {% endblock %}
 
             {% block media_buttons %}
-                {% if form.vars.allow_crop %}
+                {% if canCropMedia %}
                     <button type="button" class="btn btn-icon" data-base-path="{{ base_path }}"
                             data-bs-toggle="modal" data-bs-target="#crop-modal-{{ id }}"
                             title="{{ 'action.crop'|trans({}, 'ArkounayUxMediaBundle') }}"
@@ -65,17 +73,19 @@
                     </button>
                 {% endif %}
 
-                <button type="button" class="btn btn-icon btn-upload"
-                        data-controller="arkounay--ux-media--upload"
-                        title="{{ 'action.choose_file'|trans({}, 'EasyAdminBundle') }}"
-                        data-action="arkounay--ux-media--upload#click">
-                    <twig:ux:icon class="icon" name="tabler:upload" />
-                    <input class="fileupload d-none" data-arkounay--ux-media--upload-target="inputFile"
-                            data-action="arkounay--ux-media--media#upload" type="file" name="files[]"
-                            multiple="">
-                </button>
+                {% if canUploadMedia %}
+                    <button type="button" class="btn btn-icon btn-upload"
+                            data-controller="arkounay--ux-media--upload"
+                            title="{{ 'action.choose_file'|trans({}, 'EasyAdminBundle') }}"
+                            data-action="arkounay--ux-media--upload#click">
+                        <twig:ux:icon class="icon" name="tabler:upload" />
+                        <input class="fileupload d-none" data-arkounay--ux-media--upload-target="inputFile"
+                                data-action="arkounay--ux-media--media#upload" type="file" name="files[]"
+                                multiple="">
+                    </button>
+                {% endif %}
 
-                {% if form.vars.display_file_manager %}
+                {% if showFileManager %}
                     <button type="button" class="btn btn-icon btn-manager" data-bs-toggle="modal"
                             data-bs-target="#filemanager-modal-{{ id }}"
                             title="{{ 'entities.media.plural'|trans }}"
@@ -91,7 +101,7 @@
             {% endblock %}
         </div>
 
-        {% if form.vars.display_file_manager %}
+        {% if showFileManager %}
             {% block filemanager_modal %}
                 <div class="modal fade media-modal" id="filemanager-modal-{{ form.vars.id }}" tabindex="-1"
                     role="dialog" data-arkounay--ux-media--media-target="fileManagerModal">

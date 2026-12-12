@@ -3,7 +3,7 @@
 
 {% set isModal = fileManager.module == "1" %}
 {% set showTree = app.user and has_permission('media_tree') %}
-{% set canUpload = app.user and has_permission('media_upload') %}
+{% set canUpload = not isModal and app.user and has_permission('media_upload') %}
 {% set canEdit = not isModal and app.user and has_permission('media_edit') %}
 {% set canCreateFolders = not isModal and app.user and has_permission('media_folders') %}
 {% set isRoot = not fileManager.parent or app.request.query.get('route') == '\\' %}
@@ -80,14 +80,14 @@
                                         <twig:ux:icon class="icon" name="tabler:folder" />
                                         {{ 'button.add.folder'|trans }}
                                     </button>
+                                {% endif %}
+                                {% if canEdit %}
                                     {% if not isRoot %}
                                         <button type="button" class="btn btn-danger js-delete-modal" data-trigger="click" data-container="body" data-bs-toggle="modal" data-bs-target="#js-confirm-delete" data-bs-placement="left" data-bs-html="true" data-href="{{ path('file_manager_delete', fileManager.queryParameters) }}">
                                             <twig:ux:icon class="icon" name="tabler:trash" />
                                             {{ 'button.delete.current'|trans }}
                                         </button>
                                     {% endif %}
-                                {% endif %}
-                                {% if canEdit %}
                                     <a id="js-delete-multiple-modal" class="btn btn-danger d-none" type="button" data-trigger="click" data-container="body" data-bs-toggle="modal" data-bs-target="#js-confirm-delete" data-bs-placement="left" data-bs-html="true">
                                         <twig:ux:icon class="icon" name="tabler:trash" />
                                         <span class="bar-action">{{ 'button.delete.selected'|trans }}</span>

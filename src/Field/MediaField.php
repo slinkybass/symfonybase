@@ -10,6 +10,9 @@ use Symfony\Contracts\Translation\TranslatableInterface;
 
 /**
  * Arkounay `UxMediaType` on an EasyAdmin `TextField` shell: Artgris `conf` keys, crop/zoom options, and `field/media.html.twig`.
+ *
+ * Field options can widen past role media permissions in the widget UI ({@see allowUpload()},
+ * {@see displayFileManager()}, {@see allowCrop()}). Global Media library UI stays permission-only.
  */
 class MediaField implements FieldInterface
 {
@@ -22,6 +25,7 @@ class MediaField implements FieldInterface
     public const OPTION_DISPLAY_FILE_MANAGER = 'display_file_manager';
     public const OPTION_DISPLAY_CLEAR_BUTTON = 'display_clear_button';
     public const OPTION_DISPLAY_TREE = 'tree';
+    public const OPTION_ALLOW_UPLOAD = 'allow_upload';
     public const OPTION_ALLOW_CROP = 'allow_crop';
 
     public const OPTION_CROP_OPTIONS = 'crop_options';
@@ -37,6 +41,7 @@ class MediaField implements FieldInterface
     public const DEFAULT_CONF = 'public_all';
     public const DEFAULT_DISPLAY_FILE_MANAGER = true;
     public const DEFAULT_DISPLAY_TREE = false;
+    public const DEFAULT_ALLOW_UPLOAD = true;
     public const DEFAULT_ALLOW_CROP = false;
     public const DEFAULT_RATIO = false;
     public const DEFAULT_ALLOW_ZOOM = true;
@@ -60,6 +65,7 @@ class MediaField implements FieldInterface
         $this->setConf(self::DEFAULT_CONF);
         $this->displayFileManager(self::DEFAULT_DISPLAY_FILE_MANAGER);
         $this->displayTree(self::DEFAULT_DISPLAY_TREE);
+        $this->allowUpload(self::DEFAULT_ALLOW_UPLOAD);
         $this->allowCrop(self::DEFAULT_ALLOW_CROP);
         $this->allowZoom(self::DEFAULT_ALLOW_ZOOM);
         $this->setSizeIndex(self::DEFAULT_SIZE_INDEX);
@@ -94,6 +100,17 @@ class MediaField implements FieldInterface
     public function displayTree(bool $display = true): self
     {
         $this->setFormTypeOption(self::OPTION_DISPLAY_TREE, $display);
+
+        return $this;
+    }
+
+    /**
+     * Allow uploading from this field even without {@code media_upload}.
+     * UI rule: permission OR this flag. Default on.
+     */
+    public function allowUpload(bool $allow = true): self
+    {
+        $this->setFormTypeOption(self::OPTION_ALLOW_UPLOAD, $allow);
 
         return $this;
     }

@@ -28,6 +28,7 @@ final class RolePermissionsTest extends TestCase
         self::assertContains(Permission::crudAction('user', 'edit'), $permissions);
         self::assertContains(Permission::crudAction('admin', Permission::ACTION_IMPERSONATE), $permissions);
         self::assertContains(Permission::MEDIA, $permissions);
+        self::assertContains(Permission::MEDIA_UPLOAD, $permissions);
         self::assertContains(Permission::crud('config'), $permissions);
         self::assertNotContains(Permission::crudAction('config', 'edit'), $permissions);
         self::assertNotContains(Permission::crudAction('settings', 'new'), $permissions);
