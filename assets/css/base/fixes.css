@@ -1,0 +1,120 @@
+/* -----------------------------------------------------------------------------
+   Fixes
+   ----------------------------------------------------------------------------- */
+
+/* Logo height */
+aside .navbar-brand img {
+    max-height: 32px;
+}
+
+/* Navbar active bar */
+.navbar-vertical .navbar-collapse .navbar-nav .nav-item {
+    border-radius: var(--tblr-border-radius);
+    overflow: hidden;
+}
+.navbar-vertical .navbar-collapse .navbar-nav .nav-item.active {
+    position: relative;
+}
+.navbar-vertical .navbar-collapse .navbar-nav .nav-item.active::after {
+    content: "" !important;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: 3px;
+    border: 0;
+    border-inline-start: 3px var(--tblr-border-style) var(--tblr-navbar-active-border-color);
+}
+.nav-link,
+.dropdown-toggle {
+    user-select: none;
+}
+
+/* Icon height */
+.icon {
+    vertical-align: -0.25rem;
+}
+
+/* Dropdown arrow position */
+.dropstart .dropdown-toggle::before {
+    content: none;
+}
+.dropstart .dropdown-toggle::after {
+    content: "";
+    transform: rotate(45deg);
+}
+.dropdown-menu .dropdown .dropdown-toggle::after {
+    margin-left: auto;
+}
+
+/* Active state in menu navbar */
+.navbar-vertical[class*="navbar-expand"] .navbar-collapse .dropdown-menu .dropdown-item.active,
+.navbar-vertical[class*="navbar-expand"] .navbar-collapse .dropdown-menu .dropdown-item:active {
+    font-weight: var(--tblr-font-weight-normal);
+}
+
+/* Disbled / Readonly */
+.form-control.disabled,
+.form-control:disabled,
+.form-control.readonly,
+.form-control[readonly],
+.form-select.disabled,
+.form-select:disabled,
+.form-select.readonly,
+.form-select[readonly],
+.ts-wrapper.disabled .ts-control,
+.ts-wrapper:disabled .ts-control,
+.ts-wrapper.readonly .ts-control,
+.ts-wrapper[readonly] .ts-control,
+.form-select.disabled + .ts-wrapper .ts-control,
+.form-select:disabled + .ts-wrapper .ts-control,
+.form-select.readonly + .ts-wrapper .ts-control,
+.form-select[readonly] + .ts-wrapper .ts-control {
+    background-color: var(--tblr-bg-forms-disabled) !important;
+    color: var(--tblr-disabled-color);
+    user-select: none;
+    pointer-events: none;
+}
+.form-check:has(.form-check-input.disabled),
+.form-check:has(.form-check-input[disabled]),
+.form-check:has(.form-check-input.readonly),
+.form-check:has(.form-check-input[readonly]) {
+    pointer-events: none;
+}
+.form-check:has(.form-check-input.disabled) .form-check-label,
+.form-check:has(.form-check-input[disabled]) .form-check-label,
+.form-check:has(.form-check-input.readonly) .form-check-label,
+.form-check:has(.form-check-input[readonly]) .form-check-label {
+    color: var(--tblr-disabled-color);
+}
+
+/* Flat input groups focus border */
+.input-group-flat:focus-within > .form-control,
+.input-group-flat:focus-within > .input-group-text {
+    border-color: var(--tblr-focus-ring-color) !important;
+}
+
+/* Smaller font size on table headers */
+.markdown > table thead th,
+.prose > table thead th,
+.table thead th {
+    font-size: 0.65rem;
+}
+
+/* Align responsive tables */
+@media (max-width: 767px) {
+    .table-mobile-md td {
+        width: auto !important;
+        text-align: start !important;
+    }
+}
+
+/* Transitions on table hover */
+.table-hover > tbody > tr > * {
+    transition: box-shadow 0.15s ease-in-out;
+}
+
+/* List group active border color */
+.list-group-item.active {
+    border-inline-start-color: var(--tblr-primary);
+}

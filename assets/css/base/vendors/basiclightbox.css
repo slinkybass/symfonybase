@@ -1,0 +1,16 @@
+/* -----------------------------------------------------------------------------
+   BasicLightbox
+   ----------------------------------------------------------------------------- */
+
+[data-action="zoom"] {
+    cursor: zoom-in;
+}
+
+.basicLightbox {
+    z-index: 9999;
+}
+.basicLightbox img {
+    background-color: var(--tblr-bg-surface);
+    padding: 25px;
+    border-radius: var(--tblr-border-radius);
+}

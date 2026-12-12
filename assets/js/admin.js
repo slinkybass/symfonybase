@@ -11,4 +11,5 @@ document.addEventListener("DOMContentLoaded", () => {
     Admin.createActionHandlers();
 });
 
+import "./project/admin.js";
 import "../css/admin.css";

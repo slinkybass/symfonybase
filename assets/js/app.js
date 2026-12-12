@@ -88,4 +88,5 @@ document.addEventListener("ea.collection.item-added", () => {
     App.createAutoCompleteFields();
 });
 
+import "./project/app.js";
 import "../css/app.css";

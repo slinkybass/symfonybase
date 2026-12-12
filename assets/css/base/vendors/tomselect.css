@@ -1,0 +1,21 @@
+/* -----------------------------------------------------------------------------
+   TomSelect
+   ----------------------------------------------------------------------------- */
+
+.ts-wrapper.form-select .ts-control {
+    min-height: var(--tblr-control-min-height);
+}
+.ts-wrapper:focus .ts-control,
+.ts-wrapper:focus-within .ts-control {
+    outline: var(--tblr-focus-ring, var(--tblr-focus-ring-width) solid var(--tblr-focus-ring-color));
+    border-radius: var(--tblr-border-radius);
+}
+.plugin-dropdown_input.focus .ts-dropdown .dropdown-input {
+    border-color: var(--tblr-border-color);
+    box-shadow: none;
+}
+.ts-dropdown,
+.ts-dropdown.form-control,
+.ts-dropdown.form-select {
+    border: var(--tblr-border-width) solid var(--tblr-border-color);
+}

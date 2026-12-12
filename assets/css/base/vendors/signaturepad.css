@@ -1,0 +1,21 @@
+/* -----------------------------------------------------------------------------
+   SignaturePad
+   ----------------------------------------------------------------------------- */
+
+.signature-pad-wrapper + input {
+    margin-top: 0.5rem;
+}
+.signature-pad-wrapper .signature-pad {
+    width: 100%;
+    min-height: 200px;
+    background-color: var(--tblr-bg-forms);
+    border: var(--tblr-border-width) solid var(--tblr-border-color);
+    border-radius: var(--tblr-border-radius);
+    box-shadow: var(--tblr-shadow-input);
+}
+.signature-pad-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}

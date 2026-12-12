@@ -28,9 +28,20 @@ assets/
 ├── images/                         # Logo y favicon por defecto
 ├── vendor/                         # Descargas de terceros gestionadas por AssetMapper
 ├── css/
-│   ├── app.css                     # Cargado desde el entrypoint app (admin + público)
-│   ├── admin.css                   # Cargado solo desde el entrypoint admin
-│   └── public.css                  # Cargado solo desde el entrypoint public
+│   ├── app.css                     # Barrel del entrypoint app (base + project)
+│   ├── admin.css                   # Barrel del entrypoint admin (base + project)
+│   ├── public.css                  # Barrel del entrypoint public (project)
+│   ├── base/                       # CSS de plataforma (tema, utils, fixes, vendors, admin)
+│   │   ├── theme.css
+│   │   ├── color-scheme.css
+│   │   ├── utils.css
+│   │   ├── fixes.css
+│   │   ├── admin.css
+│   │   └── vendors/                # Overrides Tabler / plugins (tomselect, tinymce, …)
+│   └── project/                    # CSS del producto al clonar (vacío en el starter)
+│       ├── app.css
+│       ├── admin.css
+│       └── public.css
 └── js/
     ├── app.js                      # Entrypoint registrado como `app`
     ├── admin.js                    # Entrypoint registrado como `admin`
@@ -50,10 +61,13 @@ assets/
     │   │   └── hierarchy-fields.js
     │   ├── i18n/                   # Packs de UI propios (huecos del vendor, p. ej. tinymce.es / spectrum.es)
     │   └── lib/                    # Infra compartida de los form-type-*
-    └── project/                    # JS del producto al clonar la base (vacío en el starter)
+    └── project/                    # JS del producto al clonar (importado por los entrypoints)
+        ├── app.js
+        ├── admin.js
+        └── public.js
 ```
 
-**Ownership:** `shell/`, `base/` y `fields/` pertenecen a la base. Al construir tu app sobre el clon, mete tu JS en `project/` (y/o `assets/controllers/` para Stimulus).
+**Ownership:** plataforma = `js/shell|base|fields` + `css/base`; producto = `js/project` + `css/project` (y/o `assets/controllers/` para Stimulus).
 
 ## Puntos de entrada
 
@@ -79,7 +93,7 @@ La estructura refleja lo que hacen `assets/js/app.js`, `assets/js/admin.js` y `a
 - Los módulos en `assets/js/shell/` contienen la lógica DOM del entrypoint (exports con nombre como `App.createAutoCompleteFields`, `Admin.createSearchHighlight`).
 - Las features de plataforma en `assets/js/base/` se registran como entradas propias en el importmap cuando deben cargarse desde Twig/CRUD (`artgris-manager`, `settings-form`) o como parte del shell global (`color-scheme`).
 - Los plugins `form-type-*` en `assets/js/fields/` siguen el patrón `data-<plugin>-field` y se registran desde `App\Field\*`. Los helpers generales viven en `fields/helpers/` (p. ej. autocomplete, hierarchy-fields) y se importan desde el entrypoint `app`, no vía importmap por campo.
-- El JS de producto del clon va en `assets/js/project/` (vacío en el starter).
+- El JS de producto del clon va en `assets/js/project/{app,admin,public}.js` (stubs vacíos en el starter, importados por los entrypoints homónimos).
 
 ## Controladores Stimulus
 
@@ -87,9 +101,11 @@ La estructura refleja lo que hacen `assets/js/app.js`, `assets/js/admin.js` y `a
 
 ## CSS
 
-- `app.css` incluye los ajustes globales del tema (fuente Jost, helpers de Tabler / Bootstrap, clases de utilidad personalizadas). Se carga a través del entrypoint `app`.
-- `admin.css` contiene ajustes exclusivos del panel de administración.
-- `public.css` es el lugar para los estilos del sitio público (actualmente mínimo).
+Misma idea de capas que el JS:
+
+- Los barrels `assets/css/app.css`, `admin.css` y `public.css` solo hacen `@import` de plataforma + producto; los cargan los entrypoints JS homónimos.
+- `assets/css/base/` es CSS de plataforma (tema Jost/Tabler, color-scheme, utils, fixes de UI, overrides de vendors, estilos EasyAdmin).
+- `assets/css/project/` es CSS de producto al clonar (`app` / `admin` / `public`; vacíos en el starter).
 
 EasyAdmin carga `app` y `admin` mediante `DashboardController::configureAssets()`; el sitio público carga `app` y `public` desde `templates/public/layout/`.
 

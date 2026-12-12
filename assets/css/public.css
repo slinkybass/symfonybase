@@ -1,0 +1,3 @@
+/* Entrypoint barrel: product public styles (loaded from assets/js/public.js). */
+
+@import "./project/public.css";

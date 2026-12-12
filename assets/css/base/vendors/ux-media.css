@@ -1,0 +1,17 @@
+/* -----------------------------------------------------------------------------
+   ux-media
+   ----------------------------------------------------------------------------- */
+
+.ux-media .img-preview > img,
+.ux-media .img-preview > svg,
+[data-file-field] .img-preview svg {
+    object-fit: scale-down;
+    object-position: center;
+    height: 40px;
+    width: 40px;
+    border: var(--tblr-border-width) solid var(--tblr-border-color);
+    border-radius: var(--tblr-border-radius);
+    box-shadow: var(--tblr-shadow-input);
+    padding: 5px;
+    margin: 0 !important;
+}

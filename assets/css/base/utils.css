@@ -1,0 +1,28 @@
+/* -----------------------------------------------------------------------------
+   Utils
+   ----------------------------------------------------------------------------- */
+
+/* Hide content scrollbar */
+.hide-scroll {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.hide-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* Disable number input spinners */
+input[type="number"].no-spinners::-webkit-outer-spin-button,
+input[type="number"].no-spinners::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type="number"].no-spinners {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+/* Disable textarea resize */
+textarea.no-resize {
+    resize: none;
+}

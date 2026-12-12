@@ -34,9 +34,14 @@ alwaysApply: true
 - **`assets/js/shell/`:** lógica del entrypoint / EasyAdmin / formularios (objetos `App`, `Admin`, `Public`).
 - **`assets/js/base/`:** features de la plataforma (color-scheme, artgris-manager, settings-form); no es sitio para JS de producto.
 - **`assets/js/fields/`:** plugins `form-type-*` (+ `lib/`, `i18n/`); el PHP los registra con `FieldTrait::enableMappedPlugin()`. Helpers generales en `fields/helpers/` (autocomplete, hierarchy-fields). Packs de locale de la UI en `fields/i18n/`.
-- **`assets/js/project/`:** JS del producto al clonar la base (vacío en el starter).
+- **`assets/js/project/`:** JS del producto al clonar (`app.js` / `admin.js` / `public.js`; stubs importados por los entrypoints).
 - **`assets/controllers/`:** solo controladores **Stimulus** (`controllers.json` + `stimulus_bootstrap.js`).
 - Entre módulos propios: preferir **`import` ES**; reservar **`window.*`** para lo que exijan plantillas o terceros (`Swal`, `moment`, etc.). EasyAdmin carga `app` y `admin` vía `DashboardController::configureAssets()`.
+
+**CSS layout (Asset Mapper):**
+- **`assets/css/app.css`**, **`admin.css`**, **`public.css`:** barrels delgados (`@import`); los importan los entrypoints JS homónimos.
+- **`assets/css/base/`:** plataforma (tema, color-scheme, utils, fixes, `vendors/*`, `admin.css`); no es sitio para CSS de producto.
+- **`assets/css/project/`:** CSS del producto al clonar (`app.css` / `admin.css` / `public.css`; vacíos en el starter).
 
 **Datos:** Doctrine ORM con URL `DATABASE_URL` (`config/packages/doctrine.yaml`); estrategia `underscore_number_aware`. **i18n:** `default_locale: es`, fallbacks `es` (`config/packages/translation.yaml`). Traducciones en `translations/*.es.yaml` (+ `validators.es.yaml`).
 

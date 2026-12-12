@@ -1,0 +1,272 @@
+/* -----------------------------------------------------------------------------
+   TinyMCE
+   ----------------------------------------------------------------------------- */
+
+.tox {
+    font-family: var(--tblr-body-font-family) !important;
+
+    --tox-primary: var(--tblr-primary);
+    --tox-primary-fg: var(--tblr-primary-fg);
+    --tox-primary-lt: var(--tblr-primary-lt);
+    --tox-primary-85: color-mix(in srgb, var(--tblr-primary) 85%, #000);
+    --tox-primary-80: color-mix(in srgb, var(--tblr-primary) 80%, #000);
+    --tox-primary-75: color-mix(in srgb, var(--tblr-primary) 75%, #000);
+    --tox-primary-70: color-mix(in srgb, var(--tblr-primary) 70%, #000);
+    --tox-primary-60: color-mix(in srgb, var(--tblr-primary) 60%, #000);
+    --tox-secondary-hover: color-mix(in srgb, var(--tblr-bg-surface) 85%, var(--tblr-body-color));
+    --tox-secondary-active: color-mix(in srgb, var(--tblr-bg-surface) 75%, var(--tblr-body-color));
+
+    --tox-private-color-tint: var(--tox-primary);
+    --tox-private-color-active: var(--tox-primary);
+    --tox-private-keyboard-focus-outline-color: var(--tox-primary);
+    --tox-private-checkbox-selected-color: var(--tox-primary);
+    --tox-private-checkbox-indeterminate-color: var(--tox-primary);
+    --tox-private-segmented-control-active-border-color: var(--tox-primary);
+    --tox-private-segmented-control-active-text-color: var(--tox-primary);
+    --tox-private-segmented-control-active-bg-color: var(--tox-primary-lt);
+    --tox-private-slider-checked-background-color: var(--tox-primary);
+    --tox-private-slider-checked-border-color: var(--tox-primary);
+    --tox-private-button-focus-background-color: var(--tox-primary);
+    --tox-private-button-focus-border-color: var(--tox-primary);
+    --tox-private-button-focus-text-color: var(--tox-primary-fg);
+    --tox-private-button-primary-background-color: var(--tox-primary);
+    --tox-private-button-primary-border-color: var(--tox-primary);
+    --tox-private-button-primary-text-color: var(--tox-primary-fg);
+    --tox-private-button-primary-disabled-background-color: var(--tox-primary);
+    --tox-private-button-primary-disabled-border-color: var(--tox-primary);
+    --tox-private-button-primary-hover-background-color: var(--tox-primary-85);
+    --tox-private-button-primary-hover-border-color: var(--tox-primary-85);
+    --tox-private-button-primary-hover-text-color: var(--tox-primary-fg);
+    --tox-private-button-primary-focus-background-color: var(--tox-primary-85);
+    --tox-private-button-primary-focus-border-color: var(--tox-primary-85);
+    --tox-private-button-primary-focus-text-color: var(--tox-primary-fg);
+    --tox-private-button-primary-active-background-color: var(--tox-primary-75);
+    --tox-private-button-primary-active-border-color: var(--tox-primary-75);
+    --tox-private-button-primary-active-text-color: var(--tox-primary-fg);
+    --tox-private-button-primary-enabled-background-color: var(--tox-primary-80);
+    --tox-private-button-primary-enabled-border-color: var(--tox-primary-80);
+    --tox-private-button-primary-enabled-text-color: var(--tox-primary-fg);
+    --tox-private-button-primary-enabled-hover-background-color: var(--tox-primary-70);
+    --tox-private-button-primary-enabled-hover-border-color: var(--tox-primary-70);
+    --tox-private-button-primary-enabled-hover-text-color: var(--tox-primary-fg);
+    --tox-private-button-primary-enabled-focus-background-color: var(--tox-primary-70);
+    --tox-private-button-primary-enabled-focus-border-color: var(--tox-primary-70);
+    --tox-private-button-primary-enabled-focus-text-color: var(--tox-primary-fg);
+    --tox-private-button-primary-enabled-active-background-color: var(--tox-primary-60);
+    --tox-private-button-primary-enabled-active-border-color: var(--tox-primary-60);
+    --tox-private-button-primary-enabled-active-text-color: var(--tox-primary-fg);
+    --tox-private-button-secondary-background-color: var(--tblr-bg-surface);
+    --tox-private-button-secondary-disabled-background-color: var(--tblr-bg-surface);
+    --tox-private-button-secondary-border-color: var(--tblr-border-color);
+    --tox-private-button-secondary-disabled-border-color: var(--tblr-border-color);
+    --tox-private-button-secondary-hover-border-color: var(--tblr-border-color);
+    --tox-private-button-secondary-focus-border-color: var(--tblr-border-color);
+    --tox-private-button-secondary-active-border-color: var(--tblr-border-color);
+    --tox-private-button-secondary-text-color: var(--tblr-body-color);
+    --tox-private-button-secondary-hover-text-color: var(--tblr-body-color);
+    --tox-private-button-secondary-focus-text-color: var(--tblr-body-color);
+    --tox-private-button-secondary-active-text-color: var(--tblr-body-color);
+    --tox-private-button-secondary-hover-background-color: var(--tox-secondary-hover);
+    --tox-private-button-secondary-focus-background-color: var(--tox-secondary-hover);
+    --tox-private-button-secondary-active-background-color: var(--tox-secondary-active);
+    --tox-private-button-secondary-enabled-background-color: var(--tox-primary-lt);
+    --tox-private-button-secondary-enabled-border-color: var(--tox-primary-lt);
+    --tox-private-button-secondary-enabled-hover-background-color: var(--tox-primary-lt);
+    --tox-private-button-secondary-enabled-hover-border-color: var(--tox-primary-lt);
+    --tox-private-button-secondary-enabled-focus-background-color: var(--tox-primary-lt);
+    --tox-private-button-secondary-enabled-focus-border-color: var(--tox-primary-lt);
+    --tox-private-button-secondary-enabled-active-background-color: var(--tox-primary);
+    --tox-private-button-secondary-enabled-active-border-color: var(--tox-primary);
+    --tox-private-button-naked-enabled-background-color: var(--tox-primary-lt);
+    --tox-private-button-naked-enabled-border-color: var(--tox-primary-lt);
+    --tox-private-button-naked-enabled-hover-background-color: var(--tox-primary-lt);
+    --tox-private-button-naked-enabled-hover-border-color: var(--tox-primary-lt);
+    --tox-private-button-naked-enabled-focus-background-color: var(--tox-primary-lt);
+    --tox-private-button-naked-enabled-focus-border-color: var(--tox-primary-lt);
+    --tox-private-button-naked-enabled-active-background-color: var(--tox-primary);
+    --tox-private-button-naked-enabled-active-border-color: var(--tox-primary);
+}
+.tox-tinymce {
+    border: var(--tblr-border-width) solid var(--tblr-border-color-translucent) !important;
+    border-radius: var(--tblr-border-radius-lg) !important;
+}
+.tox-promotion {
+    display: none !important;
+}
+.tox .tox-toolbar__primary,
+.tox.tox-tinymce-aux .tox-toolbar__overflow,
+.tox .tox-statusbar,
+.tox .tox-menu,
+.tox .tox-insert-table-picker,
+.tox .tox-dialog,
+.tox .tox-dialog__header,
+.tox .tox-dialog__footer,
+.tox .tox-pop__dialog {
+    background-color: var(--tblr-bg-surface) !important;
+}
+.tox .tox-toolbar,
+.tox .tox-toolbar__overflow,
+.tox .tox-toolbar__primary,
+.tox.tox-tinymce-aux .tox-toolbar__overflow {
+    background-image: none !important;
+}
+.tox .tox-collection--list .tox-collection__item--active:not(.tox-collection__item--state-disabled),
+.tox .tox-collection--toolbar .tox-collection__item--active:not(.tox-collection__item--state-disabled),
+.tox .tox-swatches__picker-btn:hover,
+.tox .tox-collection--grid .tox-collection__item--active:not(.tox-collection__item--state-disabled) {
+    background-color: var(--tblr-primary-lt) !important;
+    color: var(--tblr-primary) !important;
+}
+.tox .tox-collection--list .tox-collection__item--enabled:not(.tox-collection__item--state-disabled),
+.tox .tox-collection--toolbar .tox-collection__item--enabled:not(.tox-collection__item--state-disabled),
+.tox .tox-insert-table-picker .tox-insert-table-picker__selected {
+    background-color: var(--tblr-primary) !important;
+    color: var(--tblr-primary-fg) !important;
+}
+.tox .tox-collection--list .tox-collection__item .tox-collection__item-label > * {
+    background-color: transparent !important;
+    color: var(--tblr-body-color) !important;
+}
+.tox .tox-form__group {
+    margin-bottom: 1rem !important;
+}
+.tox .tox-listboxfield .tox-listbox--select,
+.tox .tox-textarea,
+.tox .tox-textarea-wrap .tox-textarea:focus,
+.tox .tox-textfield,
+.tox .tox-toolbar-textfield {
+    border: var(--tblr-border-width) solid var(--tblr-border-color) !important;
+    border-radius: var(--tblr-border-radius) !important;
+    box-shadow: var(--tblr-shadow-input) !important;
+    background-color: var(--tblr-bg-forms) !important;
+}
+.tox .tox-listboxfield .tox-listbox--select:focus,
+.tox .tox-textarea-wrap .tox-textarea:focus,
+.tox .tox-textfield:focus,
+.tox .tox-toolbar-textfield:focus {
+    --tblr-focus-ring-offset: -1px;
+    outline: var(--tblr-focus-ring, var(--tblr-focus-ring-width) solid var(--tblr-focus-ring-color)) !important;
+    outline-offset: var(--tblr-focus-ring-offset) !important;
+}
+.tox .tox-label,
+.tox .tox-toolbar-label {
+    color: var(--tblr-body-color) !important;
+    margin-bottom: 0.5rem !important;
+    font-weight: var(--tblr-font-weight-medium) !important;
+}
+.tox .tox-button::before,
+.tox .tox-checkbox__icons {
+    box-shadow: none !important;
+}
+.tox .tox-dialog__body-nav-item--active {
+    border-bottom-color: transparent !important;
+    color: var(--tblr-primary) !important;
+}
+.tox .tox-dialog__body-nav-item:focus {
+    background-color: transparent !important;
+}
+.tox .tox-textarea-wrap {
+    border: 0 !important;
+    overflow: initial !important;
+}
+.tox .tox-checkbox__icons .tox-checkbox-icon__checked svg {
+    fill: var(--tblr-primary) !important;
+}
+.tox .tox-color-input span:focus:not([aria-disabled="true"]),
+.tox .tox-color-input span:hover:not([aria-disabled="true"]) {
+    border-color: var(--tblr-primary) !important;
+}
+.tox .tox-hue-slider-spectrum:focus,
+.tox .tox-sv-palette-spectrum:focus {
+    outline: none !important;
+}
+.tox .tox-pop__dialog {
+    border: var(--tblr-border-width) solid var(--tblr-border-color) !important;
+}
+.tox .tox-pop.tox-pop--top::before {
+    border-bottom-color: var(--tblr-border-color) !important;
+}
+.tox .tox-pop.tox-pop--top::after {
+    border-bottom-color: var(--tblr-bg-surface) !important;
+}
+.tox .tox-pop.tox-pop--bottom::before {
+    border-top-color: var(--tblr-border-color) !important;
+}
+.tox .tox-pop.tox-pop--bottom::after {
+    border-top-color: var(--tblr-bg-surface) !important;
+}
+.tox .tox-pop.tox-pop--left::before {
+    border-right-color: var(--tblr-border-color) !important;
+}
+.tox .tox-pop.tox-pop--left::after {
+    border-right-color: var(--tblr-bg-surface) !important;
+}
+.tox .tox-pop.tox-pop--right::before {
+    border-left-color: var(--tblr-border-color) !important;
+}
+.tox .tox-pop.tox-pop--right::after {
+    border-left-color: var(--tblr-bg-surface) !important;
+}
+.tox .tox-tbtn--enabled,
+.tox .tox-tbtn--enabled:hover,
+.tox .tox-tbtn--enabled:focus,
+.tox .tox-tbtn--active,
+.tox .tox-tbtn:active,
+.tox .tox-mbtn--active,
+.tox .tox-mbtn:not(:disabled).tox-mbtn--active:focus,
+.tox .tox-tree .tox-trbtn--enabled,
+.tox .tox-tree .tox-trbtn--enabled:hover,
+.tox .tox-tree .tox-trbtn:active,
+.tox .tox-number-input button:active {
+    background-color: var(--tblr-primary) !important;
+    color: var(--tblr-primary-fg) !important;
+}
+.tox .tox-tbtn--enabled svg,
+.tox .tox-tbtn--active svg,
+.tox .tox-mbtn--active svg {
+    fill: var(--tblr-primary-fg) !important;
+}
+.tox .tox-dialog__body-content a,
+.tox .tox-dialog__body-content a:hover,
+.tox .tox-dialog__body-content a:focus,
+.tox .tox-naked-btn {
+    color: var(--tblr-primary) !important;
+}
+.tox .tox-button::before,
+.tox .tox-tbtn:focus::after,
+.tox .tox-tbtn--enabled:focus::after,
+.tox .tox-mbtn:focus:not(:disabled)::after,
+.tox .tox-split-button__main:focus::after,
+.tox .tox-split-button__chevron:focus::after,
+.tox .tox-number-input:focus::after,
+.tox .tox-number-input button:focus::after,
+.tox .tox-edit-area::before,
+.tox .tox-tag::before {
+    border-color: var(--tblr-primary) !important;
+}
+.tox .tox-slider__handle,
+.tox .tox-toolbar-slider__input::-webkit-slider-thumb,
+.tox .tox-toolbar-slider__input::-moz-range-thumb {
+    background-color: var(--tblr-primary) !important;
+    border-color: var(--tblr-primary) !important;
+}
+.tox .tox-tooltip__body {
+    background-color: var(--tblr-body-color) !important;
+    color: var(--tblr-body-bg) !important;
+    font-weight: var(--tblr-font-weight-normal) !important;
+}
+.tox .tox-tooltip--down .tox-tooltip__arrow {
+    border-top-color: var(--tblr-body-color) !important;
+}
+.tox .tox-tooltip--up .tox-tooltip__arrow {
+    border-bottom-color: var(--tblr-body-color) !important;
+}
+.tox .tox-tooltip--left .tox-tooltip__arrow {
+    border-right-color: var(--tblr-body-color) !important;
+}
+.tox .tox-tooltip--right .tox-tooltip__arrow {
+    border-left-color: var(--tblr-body-color) !important;
+}
+.tox .tox-dialog-wrap__backdrop {
+    background-color: color-mix(in oklab, light-dark(var(--tblr-gray-800), var(--tblr-black)) 32%, transparent) !important;
+}
