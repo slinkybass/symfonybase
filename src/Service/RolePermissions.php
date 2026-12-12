@@ -19,10 +19,11 @@ use Symfony\Component\HttpKernel\KernelInterface;
  * Permission naming convention and registry: {@see Permission}.
  *
  * This class scans CrudControllers, builds the permission tree, and checks role maps.
+ * Flat and grouped lists are memoized for the service lifetime (typically one HTTP request).
  * Do not add permission names here; extend {@see Permission::EXTRA_PERMISSIONS},
  * {@see Permission::EXTRA_CRUD_ACTIONS}, or {@see Permission::DISABLED_CRUD_ACTIONS}.
  */
-final readonly class RolePermissions
+final class RolePermissions
 {
     /**
      * Paths relative to the project root where CrudControllers are scanned.
@@ -41,8 +42,14 @@ final readonly class RolePermissions
         Action::DELETE,
     ];
 
+    /** @var list<string>|null */
+    private ?array $permissions = null;
+
+    /** @var array<string, array>|null */
+    private ?array $groupedPermissions = null;
+
     public function __construct(
-        private KernelInterface $kernel,
+        private readonly KernelInterface $kernel,
     ) {
     }
 
@@ -138,7 +145,7 @@ final readonly class RolePermissions
      */
     public function getPermissions(): array
     {
-        return array_merge($this->getCrudPermissions(), Permission::EXTRA_PERMISSIONS);
+        return $this->permissions ??= array_merge($this->scanCrudPermissions(), Permission::EXTRA_PERMISSIONS);
     }
 
     /**
@@ -159,7 +166,7 @@ final readonly class RolePermissions
      */
     public function getGroupedPermissions(): array
     {
-        return $this->groupPermissions($this->getPermissions());
+        return $this->groupedPermissions ??= $this->groupPermissions($this->getPermissions());
     }
 
     /**
@@ -191,9 +198,9 @@ final readonly class RolePermissions
      * Extra CRUD action permissions declared in Permission::EXTRA_CRUD_ACTIONS are appended
      * exactly once, regardless of how many scan paths are configured.
      *
-     * @return array<string>
+     * @return list<string>
      */
-    private function getCrudPermissions(): array
+    private function scanCrudPermissions(): array
     {
         $permissions = [];
         $disabled = Permission::disabledCrudKeys();

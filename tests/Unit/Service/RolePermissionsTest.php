@@ -34,6 +34,15 @@ final class RolePermissionsTest extends TestCase
         self::assertNotContains(Permission::crudAction('settings', 'new'), $permissions);
     }
 
+    public function testPermissionListsAreMemoizedPerInstance(): void
+    {
+        $permissions = $this->rolePermissions->getPermissions();
+        $grouped = $this->rolePermissions->getGroupedPermissions();
+
+        self::assertSame($permissions, $this->rolePermissions->getPermissions());
+        self::assertSame($grouped, $this->rolePermissions->getGroupedPermissions());
+    }
+
     public function testRoleHasPermissionRespectsMapAndNormalization(): void
     {
         $role = $this->roleWith(['crud_user' => true, 'crud_user_edit' => false]);
