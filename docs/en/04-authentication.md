@@ -8,10 +8,10 @@ Authentication is built on stock Symfony Security plus SymfonyCasts **reset-pass
 
 - Password hashers: `auto` for `PasswordAuthenticatedUserInterface` (cost reduced in `when@test`).
 - Provider: `app_user_provider` based on `App\Entity\User.email`.
-- Single firewall `main` with `lazy: true`, `form_login` (`login_path` / `check_path` both `login`), `logout` on `/logout`, `remember_me`, and `switch_user: { role: ROLE_ADMIN }` for impersonation.
-- `access_control`:
-    - `^/admin` requires `ROLE_ADMIN` and `%env(REQUIRED_SCHEME)%`.
-    - `^/` requires `%env(REQUIRED_SCHEME)%`.
+- Single firewall `main` with `lazy: true`, `form_login` (`login_path` / `check_path` both `login`, `enable_csrf: true`), `login_throttling` (5 attempts / 1 minute), `logout` on `/logout` (`enable_csrf: true`), `remember_me`, and `switch_user: { role: ROLE_ADMIN }` for impersonation.
+- `access_control` (all with `%env(REQUIRED_SCHEME)%`):
+    - `^/admin`, `^/file-manager`, `^/ux-media` require `ROLE_ADMIN`.
+    - `^/` requires the channel only.
 
 `User` implements `UserInterface` + `PasswordAuthenticatedUserInterface`. Roles returned by `User::getRoles()` come from the linked `Role` (always includes `ROLE_ADMIN` when `Role.isAdmin = true`). Sessions never store the real password hash: `User::__serialize()` substitutes it with a CRC32C of the hash and drops `plainPassword` (Symfony 8 dropped `eraseCredentials()`).
 
@@ -65,9 +65,9 @@ The registration link in the login page is conditional on `appConfig.enableRegis
 
 The flow in `AuthController`:
 
-1. `resetPasswordRequest` — collects email through `ResetPasswordRequestForm`, looks the user up via `UserRepository::filterOne([new EmailFilter(...)])`. If the user exists and is inactive/unverified, a translated flash is added; otherwise `sendResetPasswordRequestEmail()` is invoked.
-2. `sendResetPasswordRequestEmail` — generates a reset token (when the user exists), sends with `EmailComposer` (`reset_password`), stores the token object in the session, and always redirects to `reset_password_request_sent` to prevent email enumeration.
-3. `resetPasswordRequestSent` — relies on `getTokenObjectFromSession()` and shows `app.messages.resetPasswordRequestSent`.
+1. `resetPasswordRequest` — collects email through `ResetPasswordRequestForm`, looks the user up via `UserRepository::filterOne([new EmailFilter(...)])`, then always calls `sendResetPasswordRequestEmail()`. Missing, inactive, and unverified accounts are treated as “no user” so the response never leaks existence or status.
+2. `sendResetPasswordRequestEmail` — only for an eligible user: generates a reset token, sends with `EmailComposer` (`reset_password`), and stores the token object in the session. Helper/send failures are swallowed. Always redirects to `reset_password_request_sent` (anti-enumeration).
+3. `resetPasswordRequestSent` — shows `app.messages.resetPasswordRequestSent` whether or not a token was stored, then redirects to `login`.
 4. `resetPassword/{token}` — validates the token, builds `ChangePasswordForm`, hashes the new password, removes the request, and redirects to `login` with a success flash.
 
 ## Profile

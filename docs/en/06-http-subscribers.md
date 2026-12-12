@@ -5,6 +5,7 @@ Symfony kernel events drive cross-cutting behavior. HTTP listeners use `#[AsEven
 | Subscriber               | Event                        | Priority |
 | ------------------------ | ---------------------------- | -------- |
 | `LocaleSubscriber`       | `kernel.request`             | 40       |
+| `MediaAccessSubscriber`  | `kernel.request`             | 35       |
 | `MediaSubscriber`        | `kernel.request`             | 30       |
 | `AccessSubscriber`       | `kernel.request`             | 7        |
 | `InactiveUserSubscriber` | `kernel.request`             | 5        |
@@ -22,6 +23,15 @@ The Doctrine entity listener `App\EventListener\ConfigCacheListener` is covered 
 - Requires an active session (no-op otherwise).
 
 See [i18n](15-i18n.md) for the full locale story.
+
+## MediaAccessSubscriber
+
+`src/EventSubscriber/MediaAccessSubscriber.php`. Enforces `Permission` checks on Artgris / UxMedia routes after the `ROLE_ADMIN` floor in `access_control` (`^/file-manager`, `^/ux-media`).
+
+- Full-page File Manager (no `module=1`): requires `media`.
+- Field picker modal (`module=1`): browse is allowed without `media`.
+- Rename/delete: `media_edit`. Folder create (POST on `file_manager`): `media_folders`.
+- Upload/crop are not gated here — field options may widen past `media_*`; Twig still hides UI via `has_permission('media_upload')`.
 
 ## MediaSubscriber
 

@@ -5,6 +5,7 @@ Los eventos del kernel de Symfony gestionan el comportamiento transversal. Los l
 | Suscriptor               | Evento                       | Prioridad |
 | ------------------------ | ---------------------------- | --------- |
 | `LocaleSubscriber`       | `kernel.request`             | 40        |
+| `MediaAccessSubscriber`  | `kernel.request`             | 35        |
 | `MediaSubscriber`        | `kernel.request`             | 30        |
 | `AccessSubscriber`       | `kernel.request`             | 7         |
 | `InactiveUserSubscriber` | `kernel.request`             | 5         |
@@ -22,6 +23,15 @@ El entity listener de Doctrine `App\EventListener\ConfigCacheListener` se trata 
 - Requiere una sesión activa (no hace nada en caso contrario).
 
 Ver [i18n](15-i18n.md) para la historia completa del locale.
+
+## MediaAccessSubscriber
+
+`src/EventSubscriber/MediaAccessSubscriber.php`. Aplica comprobaciones de `Permission` en rutas Artgris / UxMedia tras el suelo `ROLE_ADMIN` de `access_control` (`^/file-manager`, `^/ux-media`).
+
+- File Manager a página completa (sin `module=1`): requiere `media`.
+- Modal del picker de campo (`module=1`): el browse no exige `media`.
+- Rename/delete: `media_edit`. Crear carpeta (POST en `file_manager`): `media_folders`.
+- Upload/crop no se refuerzan aquí — las opciones de campo pueden ampliar más allá de `media_*`; Twig sigue ocultando la UI con `has_permission('media_upload')`.
 
 ## MediaSubscriber
 

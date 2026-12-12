@@ -8,10 +8,10 @@ La autenticación se construye sobre el componente de seguridad estándar de Sym
 
 - Hashers de contraseña: `auto` para `PasswordAuthenticatedUserInterface` (coste reducido en `when@test`).
 - Proveedor: `app_user_provider` basado en `App\Entity\User.email`.
-- Firewall único `main` con `lazy: true`, `form_login` (`login_path` / `check_path` ambos en `login`), `logout` en `/logout`, `remember_me` y `switch_user: { role: ROLE_ADMIN }` para suplantación de identidad.
-- `access_control`:
-    - `^/admin` requiere `ROLE_ADMIN` y `%env(REQUIRED_SCHEME)%`.
-    - `^/` requiere `%env(REQUIRED_SCHEME)%`.
+- Firewall único `main` con `lazy: true`, `form_login` (`login_path` / `check_path` ambos en `login`, `enable_csrf: true`), `login_throttling` (5 intentos / 1 minuto), `logout` en `/logout` (`enable_csrf: true`), `remember_me` y `switch_user: { role: ROLE_ADMIN }` para suplantación de identidad.
+- `access_control` (todos con `%env(REQUIRED_SCHEME)%`):
+    - `^/admin`, `^/file-manager`, `^/ux-media` requieren `ROLE_ADMIN`.
+    - `^/` solo exige el canal.
 
 `User` implementa `UserInterface` + `PasswordAuthenticatedUserInterface`. Los roles devueltos por `User::getRoles()` provienen del `Role` vinculado (siempre incluye `ROLE_ADMIN` cuando `Role.isAdmin = true`). Las sesiones nunca almacenan el hash real de la contraseña: `User::__serialize()` lo sustituye por un CRC32C del hash y omite `plainPassword` (Symfony 8 eliminó `eraseCredentials()`).
 
@@ -65,9 +65,9 @@ El login interactivo rechaza las cuentas no verificadas (ver [UserLoginSubscribe
 
 El flujo en `AuthController`:
 
-1. `resetPasswordRequest` — recoge el email mediante `ResetPasswordRequestForm` y busca el usuario con `UserRepository::filterOne([new EmailFilter(...)])`. Si el usuario existe pero está inactivo o no verificado, se añade un flash traducido; en caso contrario se invoca `sendResetPasswordRequestEmail()`.
-2. `sendResetPasswordRequestEmail` — genera un token de recuperación (cuando el usuario existe), lo envía con `EmailComposer` (`reset_password`), almacena el objeto token en la sesión y redirige siempre a `reset_password_request_sent` para evitar la enumeración de emails.
-3. `resetPasswordRequestSent` — depende de `getTokenObjectFromSession()` y muestra `app.messages.resetPasswordRequestSent`.
+1. `resetPasswordRequest` — recoge el email mediante `ResetPasswordRequestForm`, busca el usuario con `UserRepository::filterOne([new EmailFilter(...)])` y siempre llama a `sendResetPasswordRequestEmail()`. Cuentas inexistentes, inactivas o no verificadas se tratan como “sin usuario” para no filtrar existencia ni estado.
+2. `sendResetPasswordRequestEmail` — solo si el usuario es elegible: genera el token, lo envía con `EmailComposer` (`reset_password`) y lo guarda en sesión. Los fallos del helper/envío se silencian. Siempre redirige a `reset_password_request_sent` (anti-enumeración).
+3. `resetPasswordRequestSent` — muestra `app.messages.resetPasswordRequestSent` haya o no token en sesión, y redirige a `login`.
 4. `resetPassword/{token}` — valida el token, construye `ChangePasswordForm`, hashea la nueva contraseña, elimina la solicitud y redirige a `login` con un flash de éxito.
 
 ## Perfil
