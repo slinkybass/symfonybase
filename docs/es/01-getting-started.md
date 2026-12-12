@@ -49,6 +49,16 @@ php bin/console app:create-users
 
 El panel de administración está en `/admin/{_locale}` (`DashboardController`); la portada pública en `/` (`PublicController`). El login está en `/login` (`AuthController`).
 
+## Clonar la base (producto vs plataforma)
+
+Al construir una app sobre un clon (y traer actualizaciones de la base por merge):
+
+- Escribe el producto bajo islas **`project`**: `assets/js/project/`, `assets/css/project/`, `templates/project/`, `translations/project/messages.es.yaml` (mismo dominio `messages`; p. ej. `entities.*` de dominio).
+- Trata el resto de la plataforma como de solo lectura salvo goma deliberada: `DashboardController`, home pública, `.env*`.
+- Añade entidades/CRUDs/repos de dominio como archivos nuevos; evita reformatear ficheros de plataforma en la rama de producto.
+
+Detalle de ownership: rules del repo (`.cursor/rules/project.mdc`) y [assets](13-assets.md).
+
 ## Entidad de demo opcional
 
 `docs/Demo/` incluye una entidad de ejemplo, un CRUD controller y un tipo de formulario. Actívalos con:

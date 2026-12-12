@@ -4,9 +4,14 @@ This is **Symfony Base**: a reusable admin-oriented starter (Symfony 8 + EasyAdm
 Doctrine ORM + Twig + Security). Check `composer.json` / `composer.lock` and
 `symfony.lock` for exact versions and which Flex recipes ran.
 
-Product-specific rules (architecture, permissions, Config, JS layout, when to
-update `docs/`) live in `.cursor/rules/project.mdc`. Human docs: `docs/en/` and
-`docs/es/`. Prefer those over guessing.
+Product-specific rules (architecture, permissions, Config, JS layout, clone
+`project` islands, when to update `docs/`) live in `.cursor/rules/project.mdc`.
+Human docs: `docs/en/` and `docs/es/`. Prefer those over guessing.
+
+On a **clone**, put product work under `**/project/**` (assets JS/CSS, templates,
+`translations/project/messages.*.yaml` for `entities.*` / product copy). Leave
+platform paths alone except deliberate glue (`DashboardController`, public home,
+`.env*`).
 
 ## Stack already present — do not re-ask
 

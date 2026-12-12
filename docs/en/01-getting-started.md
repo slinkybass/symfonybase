@@ -49,6 +49,16 @@ php bin/console app:create-users
 
 The dashboard lives at `/admin/{_locale}` (`DashboardController`); the public home is `/` (`PublicController`). Login is at `/login` (`AuthController`).
 
+## Cloning the base (product vs platform)
+
+When building an app on a clone (and merging base updates):
+
+- Put product work under **`project` islands**: `assets/js/project/`, `assets/css/project/`, `templates/project/`, `translations/project/messages.es.yaml` (same `messages` domain; e.g. domain `entities.*`).
+- Treat the rest of the platform as read-only except deliberate glue: `DashboardController`, public home, `.env*`.
+- Add domain entities/CRUDs/repos as new files; avoid reformatting platform files on the product branch.
+
+Ownership detail: repo rules (`.cursor/rules/project.mdc`) and [assets](13-assets.md).
+
 ## Optional demo entity
 
 `docs/Demo/` ships a sample entity, CRUD controller and form type. Toggle them with:

@@ -67,7 +67,7 @@ assets/
         └── public.js
 ```
 
-**Ownership:** plataforma = `js/shell|base|fields` + `css/base`; producto = `js/project` + `css/project` (y/o `assets/controllers/` para Stimulus).
+**Ownership:** plataforma = `js/shell|base|fields` + `css/base`; producto = `js/project` + `css/project` (y/o Stimulus en `assets/controllers/`). Misma idea fuera de assets: `templates/project/`, `translations/project/messages.*.yaml` (ver [getting-started](01-getting-started.md#clonar-la-base-producto-vs-plataforma) e [i18n](15-i18n.md)).
 
 ## Puntos de entrada
 

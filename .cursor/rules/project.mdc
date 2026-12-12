@@ -10,6 +10,20 @@ alwaysApply: true
 - Before any refactor that implies extracting classes, creating new files, extracting new methods, or any structural change beyond style/conventions: stop, explain the reason and wait for approval.
 - Apply style and convention fixes (property promotion, readonly, return types, PHPDoc, guards) without prior consultation.
 
+## Clone ownership (`project` islands)
+
+This starter is meant to be **cloned**; apps typically pull base updates via a merge branch. Keep product work out of platform paths so merges stay small.
+
+| Layer | Where | Who writes |
+| --- | --- | --- |
+| Platform | `assets/js/{shell,base,fields}`, `assets/css/base`, Auth/Security/Field/…, base CRUDs, `templates/bundles`, `messages.es.yaml`, … | Base repo / merge from base |
+| Product (`project`) | `assets/js/project/`, `assets/css/project/`, `templates/project/`, `translations/project/messages.*.yaml` (later also `Cruds/Project/`) | Clone only |
+| Glue | `DashboardController`, public home, `.env*` | Clone may override; conflicts expected |
+
+- Prefer **adding** domain entities/CRUDs/repos over editing User/Role/Config platform code.
+- Do not reformat or “clean” platform files in a product branch.
+- Product i18n for EA: add or override `entities.*` (and optional `admin`/`public` keys) in `translations/project/messages.es.yaml` — same `messages` domain; project catalogue loads after platform so duplicate keys are overridden. `transEntityField()` etc. keep working unchanged.
+
 ---
 
 ## Stack
@@ -43,7 +57,7 @@ alwaysApply: true
 - **`assets/css/base/`:** plataforma (tema, color-scheme, utils, fixes, `vendors/*`, `admin.css`); no es sitio para CSS de producto.
 - **`assets/css/project/`:** CSS del producto al clonar (`app.css` / `admin.css` / `public.css`; vacíos en el starter).
 
-**Datos:** Doctrine ORM con URL `DATABASE_URL` (`config/packages/doctrine.yaml`); estrategia `underscore_number_aware`. **i18n:** `default_locale: es`, fallbacks `es` (`config/packages/translation.yaml`). Traducciones en `translations/*.es.yaml` (+ `validators.es.yaml`).
+**Datos:** Doctrine ORM con URL `DATABASE_URL` (`config/packages/doctrine.yaml`); estrategia `underscore_number_aware`. **i18n:** `default_locale: es`, fallbacks `es` (`config/packages/translation.yaml`). Plataforma: `translations/` (`paths`). Producto: `translations/project/` (`default_path`, mismo dominio `messages`; keys duplicadas ganan al producto).
 
 **Caché de aplicación:** `ConfigService` + clave `app_config`; invalidación en `App\EventListener\ConfigCacheListener` ante `postPersist`/`postUpdate` de `App\Entity\Config`. Detalle en **Rules → Configuration**.
 

@@ -32,15 +32,18 @@ templates/
 ├── privacy/                     # /privacy and /cookies pages
 │   ├── cookies.html.twig
 │   └── privacy.html.twig
-├── public/                      # Public site
+├── public/                      # Public site (typical clone glue: home / layout)
 │   ├── home.html.twig
 │   ├── includes/
 │   └── layout/
+├── project/                     # Product views when cloning (empty in the starter)
 └── bundles/                     # Bundle overrides
     ├── EasyAdminBundle/         # Layout, menu, flash messages, login, CRUD pages, fields, components
     ├── ArtgrisFileManagerBundle/
     └── ArkounayUxMediaBundle/
 ```
+
+**Ownership:** platform = `bundles/`, `auth/`, `field/`, …; product = `templates/project/`; usual glue = `public/` (and menu via `DashboardController`).
 
 ## Highlights
 

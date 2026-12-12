@@ -32,15 +32,18 @@ templates/
 ├── privacy/                     # Páginas /privacy y /cookies
 │   ├── cookies.html.twig
 │   └── privacy.html.twig
-├── public/                      # Sitio público
+├── public/                      # Sitio público (goma típica al clonar: home / layout)
 │   ├── home.html.twig
 │   ├── includes/
 │   └── layout/
+├── project/                     # Vistas del producto al clonar (vacío en el starter)
 └── bundles/                     # Sobrescrituras de bundles
     ├── EasyAdminBundle/         # Layout, menú, mensajes flash, login, páginas CRUD, campos, componentes
     ├── ArtgrisFileManagerBundle/
     └── ArkounayUxMediaBundle/
 ```
+
+**Ownership:** plataforma = `bundles/`, `auth/`, `field/`, …; producto = `templates/project/`; goma habitual = `public/` (y menú vía `DashboardController`).
 
 ## Aspectos destacados
 
