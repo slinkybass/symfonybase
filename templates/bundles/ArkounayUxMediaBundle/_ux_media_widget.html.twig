@@ -24,12 +24,14 @@
         {% if form.parent.vars.display_sort_buttons|default(false) %}
             <div class="d-flex flex-column align-content-center align-items-center">
                 <a href="#" data-action="arkounay--ux-collection--collection#moveUp"
-                    data-arkounay--ux-collection--collection-target="up" class="collection-up btn btn-icon btn-collection">
+                    data-arkounay--ux-collection--collection-target="up" class="collection-up btn btn-icon btn-collection"
+                    aria-label="{{ 'ui.action.move_up'|trans }}">
                     <twig:ux:icon class="icon" name="tabler:arrow-up" />
                 </a>
                 <a href="#" data-action="arkounay--ux-collection--collection#moveDown"
                     data-arkounay--ux-collection--collection-target="down"
-                    class="collection-down btn btn-icon btn-collection">
+                    class="collection-down btn btn-icon btn-collection"
+                    aria-label="{{ 'ui.action.move_down'|trans }}">
                     <twig:ux:icon class="icon" name="tabler:arrow-down" />
                 </a>
             </div>
@@ -58,6 +60,7 @@
                     <button type="button" class="btn btn-icon" data-base-path="{{ base_path }}"
                             data-bs-toggle="modal" data-bs-target="#crop-modal-{{ id }}"
                             title="{{ 'entities.media.actions.crop'|trans }}"
+                            aria-label="{{ 'entities.media.actions.crop'|trans }}"
                             data-bs-backdrop="static" data-arkounay--ux-media--media-target="cropButton">
                         <twig:ux:icon class="icon" name="tabler:crop" />
                     </button>
@@ -68,6 +71,7 @@
                     <button type="button" class="btn btn-icon btn-upload"
                             data-action="arkounay--ux-media--media#clear"
                             title="{{ 'ui.action.delete'|trans }}"
+                            aria-label="{{ 'ui.action.delete'|trans }}"
                             data-arkounay--ux-media--media-target="clearButton">
                         <twig:ux:icon class="icon" name="tabler:trash" />
                     </button>
@@ -77,6 +81,7 @@
                     <button type="button" class="btn btn-icon btn-upload"
                             data-controller="arkounay--ux-media--upload"
                             title="{{ 'ui.action.choose_file'|trans }}"
+                            aria-label="{{ 'ui.action.choose_file'|trans }}"
                             data-action="arkounay--ux-media--upload#click">
                         <twig:ux:icon class="icon" name="tabler:upload" />
                         <input class="fileupload d-none" data-arkounay--ux-media--upload-target="inputFile"
@@ -89,6 +94,7 @@
                     <button type="button" class="btn btn-icon btn-manager" data-bs-toggle="modal"
                             data-bs-target="#filemanager-modal-{{ id }}"
                             title="{{ 'entities.media.plural'|trans }}"
+                            aria-label="{{ 'entities.media.plural'|trans }}"
                             data-action="arkounay--ux-media--media#openFileManager">
                         <twig:ux:icon class="icon" name="tabler:folder" />
                     </button>
@@ -131,7 +137,8 @@
             {% block collection_buttons %}
                 <button type="button" data-action="arkounay--ux-collection--collection#remove"
                         data-arkounay--ux-collection--collection-target="delete" style="height: 40px"
-                        class="collection-remove btn btn-collection btn-collection-remove text-danger">
+                        class="collection-remove btn btn-collection btn-collection-remove text-danger"
+                        aria-label="{{ 'ui.action.remove'|trans }}">
                     <twig:ux:icon class="icon" name="tabler:x" />
                 </button>
             {% endblock %}
@@ -143,7 +150,8 @@
         class="small text-danger m-2 mx-sm-3 text-center text-sm-start d-none">
         <span data-arkounay--ux-media--media-target="fileErrorMessage"></span>
         <button type="button" data-action="arkounay--ux-media--media#clearErrorMessage"
-                class="collection-error-message-button btn btn-sm ms-2 text-danger">
+                class="collection-error-message-button btn btn-sm ms-2 text-danger"
+                aria-label="{{ 'ui.action.close'|trans }}">
             <twig:ux:icon name="tabler:x" />
         </button>
     </div>

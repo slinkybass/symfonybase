@@ -9,7 +9,7 @@
     {% block select_all %}
         {% if canEdit %}
             <div class="col-md-12">
-                <input type="checkbox" id="select-all" class="form-check-input" title="{{ 'ui.action.select_all'|trans }}">
+                <input type="checkbox" id="select-all" class="form-check-input" title="{{ 'ui.action.select_all'|trans }}" aria-label="{{ 'ui.action.select_all'|trans }}">
                 <label for="select-all">{{ 'ui.action.select_all'|trans }}</label>
             </div>
         {% endif %}
@@ -26,7 +26,7 @@
                     {% block file_checkbox %}
                         {% if canEdit %}
                             <div class="position-absolute top-0 end-0 p-1">
-                                <input type="checkbox" class="checkbox form-check-input" name="delete[]" value="{{ file.fileName }}" title="{{ file.fileName }}">
+                                <input type="checkbox" class="checkbox form-check-input" name="delete[]" value="{{ file.fileName }}" title="{{ file.fileName }}" aria-label="{{ file.fileName }}">
                             </div>
                         {% endif %}
                     {% endblock %}
@@ -41,7 +41,7 @@
                                     <span class="avatar rounded bg-transparent {% if fileEntity.preview.folder is defined %}shadow-none{% endif %}">
                                         <twig:ux:icon class="icon" name="tabler:{{ icon }}" />
                                         {% if not fileEntity.preview.folder is defined %}
-                                            <a href="{{ fileEntity.preview.path }}" target="_blank" class="stretched-link" style="cursor: zoom-in;"></a>
+                                            <a href="{{ fileEntity.preview.path }}" target="_blank" class="stretched-link" style="cursor: zoom-in;" aria-label="{{ 'ui.action.open'|trans }}"></a>
                                         {% endif %}
                                     </span>
                                 {% endif %}
@@ -69,7 +69,7 @@
                             {% block list_action %}
                                 {% if file.type == "file" or canEdit %}
                                     <div class="dropdown dropdown-actions">
-                                        <a class="link-secondary text-decoration-none" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <a class="link-secondary text-decoration-none" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="{{ 'ui.nav.actions'|trans }}">
                                             <twig:ux:icon class="icon" name="tabler:dots" />
                                         </a>
                                         <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">

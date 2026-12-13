@@ -84,7 +84,8 @@
                 {% block header_custom_menu_wrapper %}
                     <div class="nav-item dropdown">
                         {% block header_custom_menu %}
-                            <a type="button" class="nav-link d-flex lh-1 p-0 px-2" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
+                            <a type="button" class="nav-link d-flex lh-1 p-0 px-2" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside"
+                               aria-label="{{ ea().user is null ? 'user.anonymous'|trans(domain: 'EasyAdminBundle') : ea().userMenu.name }}">
                                 <twig:UserAvatar :user="ea().user" size="sm" />
                                 {% if ea().userMenu.isNameDisplayed %}
                                     <div class="d-none d-xl-block ps-2">
@@ -231,7 +232,7 @@
                                                             {% if app.request.query.get('query') %}
                                                                 <div class="col-auto">
                                                                     {% set search_reset_url = ea_url().unset('query').setController(crudController).setAction('index').set('page', 1) %}
-                                                                    <a class="btn btn-icon" href="{{ search_reset_url }}">
+                                                                    <a class="btn btn-icon" href="{{ search_reset_url }}" aria-label="{{ 'filter.button.clear'|trans({}, 'EasyAdminBundle') }}">
                                                                         <twig:ea:Icon name="x" />
                                                                     </a>
                                                                 </div>
@@ -268,7 +269,7 @@
                                                                 {% block content_title %}{% endblock %}
                                                                 {% block content_help %}
                                                                     {% if has_help_message %}
-                                                                        <a role="button" tabindex="0" class="content-header-help" data-bs-toggle="popover" data-bs-custom-class="ea-content-help-popover" data-bs-animation="true" data-bs-html="true" data-bs-placement="bottom" data-bs-trigger="focus" data-bs-content="{{ ea().crud.helpMessage|trans|e('html') }}">
+                                                                        <a role="button" tabindex="0" class="content-header-help" data-bs-toggle="popover" data-bs-custom-class="ea-content-help-popover" data-bs-animation="true" data-bs-html="true" data-bs-placement="bottom" data-bs-trigger="focus" data-bs-content="{{ ea().crud.helpMessage|trans|e('html') }}" aria-label="{{ 'ui.action.help'|trans }}">
                                                                             <twig:ea:Icon class="icon ms-1" name="help" />
                                                                         </a>
                                                                     {% endif %}

@@ -3,7 +3,7 @@
 {# @var entity \EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto #}
 
 {% if field.value %}
-    <a href="{{ asset(field.formattedValue) }}" target="_blank" class="btn btn-sm btn-ghost btn-primary" title="{{ 'ui.action.download'|trans }}">
+    <a href="{{ asset(field.formattedValue) }}" target="_blank" class="btn btn-sm btn-ghost btn-primary" title="{{ 'ui.action.download'|trans }}" aria-label="{{ 'ui.action.download'|trans }}">
         <twig:ux:icon class="icon {{ ea().crud.currentAction == 'index' ? 'me-0' : '' }}" name="tabler:download" />
         {% if ea().crud.currentAction == 'detail' %}
             {{ 'ui.action.download'|trans }}

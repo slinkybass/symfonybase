@@ -14,7 +14,7 @@
     {% if isToMany %}
         {% if isIndex %}
             <div class="d-flex flex-fill flex-wrap">
-                <div class="avatar-list avatar-list-stacked" data-bs-toggle="modal" data-bs-target="#info-{{ field.uniqueId }}" role="button">
+                <div class="avatar-list avatar-list-stacked" data-bs-toggle="modal" data-bs-target="#info-{{ field.uniqueId }}" role="button" aria-label="{{ field.label|trans }}">
                     {% set limit = 5 %}
                     {%- for user in field.value|slice(0, limit) -%}
                         <twig:UserAvatar :user="user" :size="stackedAvatarSize" />
@@ -24,7 +24,7 @@
                     {%- endif -%}
                 </div>
             </div>
-            <div class="modal modal-blur fade text-start" id="info-{{ field.uniqueId }}" tabindex="-1" aria-labelledby="info-{{ field.uniqueId }}Label" aria-hidden="true">
+            <div class="modal modal-blur fade text-start" id="info-{{ field.uniqueId }}" tabindex="-1" aria-label="{{ field.label|trans }}" aria-hidden="true">
                 <div class="modal-dialog modal-xl modal-dialog-scrollable">
                     <div class="modal-content">
                         <div class="modal-body">

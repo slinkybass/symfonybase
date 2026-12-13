@@ -38,6 +38,17 @@ ui:
     refresh: Refresh
     select_all: Select all
     rename: Rename
+    clear: Clear
+    undo: Undo
+    move_up: Move up
+    move_down: Move down
+    generate_password: Generate password
+    show_password: Show password
+    hide_password: Hide password
+    lock: Lock
+    unlock: Unlock
+    help: Help
+    signature: Signature
   state:
     empty: Empty
     none: None
@@ -54,6 +65,7 @@ ui:
     all: All
     actions: Actions
     toggle: Toggle navigation
+    language: Language
   session:
     anonymous: Anonymous user
     sign_out: Sign out
@@ -248,6 +260,8 @@ entities:
       rotate_right: Rotate right
       flip_horizontal: Flip horizontally
       flip_vertical: Flip vertically
+      view_list: List view
+      view_thumbnail: Thumbnail view
     fields:
       name: Name
       date: Date

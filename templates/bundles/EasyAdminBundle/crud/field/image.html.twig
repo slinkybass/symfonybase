@@ -8,6 +8,6 @@
 
 {% for image in images %}
     <span class="avatar {{ ea().crud.currentAction == 'detail' ? 'avatar-xl' : '' }} rounded" style="background-image: url('{{ asset(image) }}')" title="{{ image }}">
-        <a href="{{ asset(image) }}" class="stretched-link" data-action="zoom"></a>
+        <a href="{{ asset(image) }}" class="stretched-link" data-action="zoom" aria-label="{{ 'ui.action.open'|trans }}"></a>
     </span>
 {% endfor %}

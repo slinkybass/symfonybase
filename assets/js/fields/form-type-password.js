@@ -6,6 +6,7 @@
  *
  * Contract: data-password-field is the group id (theme replaces "true").
  * Buttons join it with data-password-toggle / data-password-generate.
+ * Toggle a11y: data-password-label-show / data-password-label-hide → aria-label.
  * A toggle's first .icon is "show", the second is "hide".
  * Length comes from minlength/maxlength.
  */
@@ -15,6 +16,8 @@ import { boolAttr, definePlugin } from "./lib/plugin.js";
 const FIELD = "data-password-field";
 const TOGGLE = "data-password-toggle";
 const GENERATE = "data-password-generate";
+const LABEL_SHOW = "data-password-label-show";
+const LABEL_HIDE = "data-password-label-hide";
 
 definePlugin("formTypePassword", {
     attr: FIELD,
@@ -119,6 +122,11 @@ function setVisible(inputs, toggles, show) {
         if (showIcon && hideIcon) {
             showIcon.classList.toggle("d-none", show);
             hideIcon.classList.toggle("d-none", !show);
+        }
+
+        const label = show ? toggle.getAttribute(LABEL_HIDE) : toggle.getAttribute(LABEL_SHOW);
+        if (label) {
+            toggle.setAttribute("aria-label", label);
         }
     }
 }

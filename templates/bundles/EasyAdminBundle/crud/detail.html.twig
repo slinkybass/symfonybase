@@ -81,7 +81,7 @@
                 <label class="form-label">
                     {{ field.label|trans|raw }}
                     {%- if has_help -%}
-                        <span class="form-help ms-1" title="{{ field.help|trans|e('html') }}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true">?</span>
+                        <span class="form-help ms-1" title="{{ field.help|trans|e('html') }}" aria-label="{{ field.help|trans|striptags }}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true">?</span>
                     {%- endif -%}
                 </label>
             {% endif %}
@@ -140,7 +140,7 @@
                             {{ tab.label|trans(domain: ea().i18n.translationDomain)|raw }}
 
                             {% if tab.help %}
-                                <span class="form-help ms-1" title="{{ tab.help|trans(domain: ea().i18n.translationDomain)|raw }}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true">?</span>
+                                <span class="form-help ms-1" title="{{ tab.help|trans(domain: ea().i18n.translationDomain)|raw }}" aria-label="{{ tab.help|trans(domain: ea().i18n.translationDomain)|striptags }}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true">?</span>
                             {% endif %}
 
                             {% set tab_error_count = tab.getCustomOption(tab_error_count_option_name) %}
@@ -259,7 +259,7 @@
                         {% endif %}
 
                         {% if has_help %}
-                            <span class="form-help ms-1" title="{{ field.help|trans|raw }}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true">?</span>
+                            <span class="form-help ms-1" title="{{ field.help|trans|raw }}" aria-label="{{ field.help|trans|striptags }}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true">?</span>
                         {% endif %}
                     </div>
                 </div>

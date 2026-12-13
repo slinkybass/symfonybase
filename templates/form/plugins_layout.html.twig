@@ -38,7 +38,10 @@
                 <div class="input-group">
                     {{ block('form_widget_simple') }}
                     {% if render_switch %}
-                        <button type="button" class="btn btn-icon" data-password-toggle="{{ group }}">
+                        <button type="button" class="btn btn-icon" data-password-toggle="{{ group }}"
+                                aria-label="{{ 'ui.action.show_password'|trans }}"
+                                data-password-label-show="{{ 'ui.action.show_password'|trans }}"
+                                data-password-label-hide="{{ 'ui.action.hide_password'|trans }}">
                             <twig:ux:icon class="icon" name="tabler:eye" />
                             <twig:ux:icon class="icon d-none" name="tabler:eye-off" />
                         </button>
@@ -47,7 +50,7 @@
             </div>
             {% if form.vars.name == 'first' and render_generator %}
                 <div class="col-auto">
-                    <button type="button" class="btn btn-icon" data-password-generate="{{ group }}">
+                    <button type="button" class="btn btn-icon" data-password-generate="{{ group }}" aria-label="{{ 'ui.action.generate_password'|trans }}">
                         <twig:ux:icon class="icon" name="tabler:key" />
                     </button>
                 </div>
@@ -64,7 +67,7 @@
 
     {% if plugin_on %}
         <div class="signature-pad-wrapper">
-            <canvas class="signature-pad"></canvas>
+            <canvas class="signature-pad" role="img" aria-label="{{ 'ui.action.signature'|trans }}"></canvas>
         </div>
     {% endif %}
 
@@ -76,12 +79,12 @@
     {% if show_undo or show_clear %}
         <div class="signature-pad-actions">
             {% if show_undo %}
-                <button class="btn btn-icon btn-secondary" type="button" data-signature-undo>
+                <button class="btn btn-icon btn-secondary" type="button" data-signature-undo aria-label="{{ 'ui.action.undo'|trans }}">
                     <twig:ux:icon class="icon" name="tabler:arrow-back-up" />
                 </button>
             {% endif %}
             {% if show_clear %}
-                <button class="btn btn-icon btn-danger" type="button" data-signature-clear>
+                <button class="btn btn-icon btn-danger" type="button" data-signature-clear aria-label="{{ 'ui.action.clear'|trans }}">
                     <twig:ux:icon class="icon" name="tabler:eraser" />
                 </button>
             {% endif %}
@@ -114,6 +117,9 @@
             <button type="button" class="btn btn-icon" data-slug-lock
                     data-slug-icon-locked="{{ ux_icon('tabler:lock', {class: 'icon'})|e('html') }}"
                     data-slug-icon-unlocked="{{ ux_icon('tabler:lock-open', {class: 'icon'})|e('html') }}"
+                    data-slug-label-locked="{{ 'ui.action.lock'|trans }}"
+                    data-slug-label-unlocked="{{ 'ui.action.unlock'|trans }}"
+                    aria-label="{{ 'ui.action.lock'|trans }}"
                     aria-pressed="true">
                 <twig:ux:icon class="icon" name="tabler:lock" />
             </button>

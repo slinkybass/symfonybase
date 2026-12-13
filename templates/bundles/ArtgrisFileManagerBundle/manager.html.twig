@@ -56,16 +56,16 @@
                         <div class="col">
                             <div class="btn-list">
                                 {% if showTree %}
-                                    <a title="{{ 'entities.media.actions.tree'|trans }}" href="{{ path('file_manager', fileManager.queryParameters|merge({'tree': fileManager.tree == true ? 0 : 1})) }}" class="btn btn-icon btn{{ not fileManager.tree ? '-ghost' }}-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom">
+                                    <a title="{{ 'entities.media.actions.tree'|trans }}" aria-label="{{ 'entities.media.actions.tree'|trans }}" href="{{ path('file_manager', fileManager.queryParameters|merge({'tree': fileManager.tree == true ? 0 : 1})) }}" class="btn btn-icon btn{{ not fileManager.tree ? '-ghost' }}-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom">
                                         <twig:ux:icon class="icon" name="tabler:menu-2" />
                                     </a>
                                 {% endif %}
                                 {% if not isRoot %}
-                                    <a title="{{ 'entities.media.actions.parent'|trans }}" href="{{ fileManager.parent }}" class="btn btn-icon btn-ghost-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom">
+                                    <a title="{{ 'entities.media.actions.parent'|trans }}" aria-label="{{ 'entities.media.actions.parent'|trans }}" href="{{ fileManager.parent }}" class="btn btn-icon btn-ghost-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom">
                                         <twig:ux:icon class="icon" name="tabler:chevron-left" />
                                     </a>
                                 {% endif %}
-                                <button type="button" title="{{ 'ui.action.refresh'|trans }}" onclick="window.location.reload()" class="btn btn-icon btn-ghost-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom">
+                                <button type="button" title="{{ 'ui.action.refresh'|trans }}" aria-label="{{ 'ui.action.refresh'|trans }}" onclick="window.location.reload()" class="btn btn-icon btn-ghost-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom">
                                     <twig:ux:icon class="icon" name="tabler:refresh" />
                                 </button>
                                 {% if canUpload %}
@@ -109,10 +109,10 @@
                                 </div>
                                 <div class="col-auto">
                                     <div class="btn-list">
-                                        <a href="{{ path('file_manager', fileManager.queryParameters|merge({'view': 'list'})) }}" class="btn btn-icon btn{{ fileManager.view != 'list' ? '-ghost' }}-secondary">
+                                        <a href="{{ path('file_manager', fileManager.queryParameters|merge({'view': 'list'})) }}" class="btn btn-icon btn{{ fileManager.view != 'list' ? '-ghost' }}-secondary" aria-label="{{ 'entities.media.actions.view_list'|trans }}">
                                             <twig:ux:icon class="icon" name="tabler:layout-list" />
                                         </a>
-                                        <a href="{{ path('file_manager', fileManager.queryParameters|merge({'view': 'thumbnail'})) }}" class="btn btn-icon btn{{ fileManager.view != 'thumbnail' ? '-ghost' }}-secondary">
+                                        <a href="{{ path('file_manager', fileManager.queryParameters|merge({'view': 'thumbnail'})) }}" class="btn btn-icon btn{{ fileManager.view != 'thumbnail' ? '-ghost' }}-secondary" aria-label="{{ 'entities.media.actions.view_thumbnail'|trans }}">
                                             <twig:ux:icon class="icon" name="tabler:layout-grid" />
                                         </a>
                                     </div>

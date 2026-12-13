@@ -14,7 +14,7 @@
     <div class="modal-dialog modal-xl" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{ 'entities.media.actions.crop'|trans }}</h5>
+                <h5 class="modal-title" id="crop-modal-label">{{ 'entities.media.actions.crop'|trans }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ 'ui.action.close'|trans }}">
                 </button>
             </div>
@@ -23,17 +23,17 @@
                     <div class="col-md-6">
                         <div class="btn-toolbar pb-3">
                             <div class="btn-group me-2">
-                                <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'entities.media.actions.crop'|trans }}" data-bs-toggle="button" aria-pressed="true" data-action="arkounay--ux-media--crop#toggleCrop">
+                                <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'entities.media.actions.crop'|trans }}" aria-label="{{ 'entities.media.actions.crop'|trans }}" data-bs-toggle="button" aria-pressed="true" data-action="arkounay--ux-media--crop#toggleCrop">
                                     <twig:ux:icon class="icon" name="tabler:crop" />
                                 </button>
                             </div>
 
                             {% if crop_options.allow_rotation %}
                                 <div class="btn-group me-2">
-                                    <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'entities.media.actions.rotate_left'|trans }}" data-action="arkounay--ux-media--crop#rotateLeft">
+                                    <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'entities.media.actions.rotate_left'|trans }}" aria-label="{{ 'entities.media.actions.rotate_left'|trans }}" data-action="arkounay--ux-media--crop#rotateLeft">
                                         <twig:ux:icon class="icon" name="tabler:rotate" />
                                     </button>
-                                    <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'entities.media.actions.rotate_right'|trans }}" data-action="arkounay--ux-media--crop#rotateRight">
+                                    <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'entities.media.actions.rotate_right'|trans }}" aria-label="{{ 'entities.media.actions.rotate_right'|trans }}" data-action="arkounay--ux-media--crop#rotateRight">
                                         <twig:ux:icon class="icon" name="tabler:rotate-clockwise" />
                                     </button>
                                 </div>
@@ -41,10 +41,10 @@
 
                             {% if crop_options.allow_flip %}
                                 <div class="btn-group me-2">
-                                    <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'entities.media.actions.flip_horizontal'|trans }}" data-action="arkounay--ux-media--crop#flipHorizontal">
+                                    <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'entities.media.actions.flip_horizontal'|trans }}" aria-label="{{ 'entities.media.actions.flip_horizontal'|trans }}" data-action="arkounay--ux-media--crop#flipHorizontal">
                                         <twig:ux:icon class="icon" name="tabler:arrows-horizontal" />
                                     </button>
-                                    <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'entities.media.actions.flip_vertical'|trans }}" data-action="arkounay--ux-media--crop#flipVertical">
+                                    <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'entities.media.actions.flip_vertical'|trans }}" aria-label="{{ 'entities.media.actions.flip_vertical'|trans }}" data-action="arkounay--ux-media--crop#flipVertical">
                                         <twig:ux:icon class="icon" name="tabler:arrows-vertical" />
                                     </button>
                                 </div>

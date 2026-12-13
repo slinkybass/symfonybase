@@ -12,6 +12,7 @@
     <a
         href="{{ this.src|e('html_attr') }}"
         class="stretched-link"
+        aria-label="{{ this.displayName|e('html_attr') }}"
         {% if isImage and this.zoom %}
             data-action="zoom"
             style="cursor: zoom-in;"

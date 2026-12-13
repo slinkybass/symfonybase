@@ -38,6 +38,17 @@ ui:
     refresh: Actualizar
     select_all: Seleccionar todo
     rename: Renombrar
+    clear: Borrar
+    undo: Deshacer
+    move_up: Subir
+    move_down: Bajar
+    generate_password: Generar contraseña
+    show_password: Mostrar contraseña
+    hide_password: Ocultar contraseña
+    lock: Bloquear
+    unlock: Desbloquear
+    help: Ayuda
+    signature: Firma
   state:
     empty: Vacío
     none: Ninguno
@@ -54,6 +65,7 @@ ui:
     all: Todos
     actions: Acciones
     toggle: Alternar navegación
+    language: Idioma
   session:
     anonymous: Usuario anónimo
     sign_out: Cerrar sesión
@@ -248,6 +260,8 @@ entities:
       rotate_right: Girar a la derecha
       flip_horizontal: Voltear horizontalmente
       flip_vertical: Voltear verticalmente
+      view_list: Vista de lista
+      view_thumbnail: Vista de miniaturas
     fields:
       name: Nombre
       date: Fecha

@@ -38,7 +38,7 @@
             {% endif %}
 
             {% if has_help %}
-                <span class="form-help ms-1" title="{{ ea_help|trans|raw }}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true">?</span>
+                <span class="form-help ms-1" title="{{ ea_help|trans|raw }}" aria-label="{{ ea_help|trans|striptags }}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true">?</span>
             {% endif %}
         </div>
     </div>
@@ -184,7 +184,7 @@
                             {% else %}
                                 {% set helpMsg = form.vars.help|trans(form.vars.help_translation_parameters, form.vars.translation_domain) %}
                             {% endif %}
-                            <span class="form-help" title="{{ helpMsg|raw }}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true">?</span>
+                            <span class="form-help" title="{{ helpMsg|raw }}" aria-label="{{ helpMsg|striptags }}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true">?</span>
                         </div>
                     </div>
                 {% endif %}
@@ -287,7 +287,7 @@
     {% set allows_deleting_items = form_parent(form).vars.allow_delete|default(false) %}
     {% set render_expanded = not form.vars.valid or form_parent(form).vars.ea_vars.field.customOptions.get('renderExpanded')|default(false) %}
     {% set delete_item_button %}
-        <button type="button" class="btn btn-sm btn-outline-danger btn-icon m-2 ms-0 field-collection-delete-button" title="{{ 'action.remove_item'|trans({}, 'EasyAdminBundle') }}">
+        <button type="button" class="btn btn-sm btn-outline-danger btn-icon m-2 ms-0 field-collection-delete-button" title="{{ 'action.remove_item'|trans({}, 'EasyAdminBundle') }}" aria-label="{{ 'action.remove_item'|trans({}, 'EasyAdminBundle') }}">
             <twig:ea:Icon name="trash" />
         </button>
     {% endset %}
@@ -373,7 +373,7 @@
             {{ form_widget(form.file, { attr: form.file.vars.attr|merge({ title: title }) }) }}
 
             {% if currentFiles and allow_delete %}
-                <button type="button" class="btn btn-icon file-delete-btn">
+                <button type="button" class="btn btn-icon file-delete-btn" aria-label="{{ 'ui.action.delete'|trans }}">
                     <twig:ea:Icon name="trash" class="m-0" />
                 </button>
             {% endif %}

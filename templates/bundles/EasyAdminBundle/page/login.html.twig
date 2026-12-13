@@ -51,7 +51,10 @@
                             </label>
                             <div class="input-group">
                                 <input type="password" id="password" name="{{ password_parameter|default('_password') }}" class="form-control" placeholder="{{ _password_label }}" required data-password-field="password">
-                                <button type="button" class="btn btn-icon" data-password-toggle="password">
+                                <button type="button" class="btn btn-icon" data-password-toggle="password"
+                                        aria-label="{{ 'ui.action.show_password'|trans }}"
+                                        data-password-label-show="{{ 'ui.action.show_password'|trans }}"
+                                        data-password-label-hide="{{ 'ui.action.hide_password'|trans }}">
                                     <twig:ux:icon class="icon" name="tabler:eye" />
                                     <twig:ux:icon class="icon d-none" name="tabler:eye-off" />
                                 </button>

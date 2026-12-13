@@ -11,7 +11,7 @@
         <a data-bs-toggle="modal" data-bs-target="#info-{{ field.uniqueId }}" role="button">
             <span class="badge badge-outline text-primary">{{ field.value|length }}</span>
         </a>
-        <div class="modal modal-blur fade" id="info-{{ field.uniqueId }}" tabindex="-1" aria-labelledby="info-{{ field.uniqueId }}Label" aria-hidden="true">
+        <div class="modal modal-blur fade" id="info-{{ field.uniqueId }}" tabindex="-1" aria-label="{{ field.label|trans }}" aria-hidden="true">
             <div class="modal-dialog modal-dialog-scrollable">
                 <div class="modal-content">
                     <div class="modal-body">

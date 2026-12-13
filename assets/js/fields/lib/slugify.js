@@ -27,6 +27,8 @@ export const ATTR = {
     LOCK: "data-slug-lock",
     ICON_LOCKED: "data-slug-icon-locked",
     ICON_UNLOCKED: "data-slug-icon-unlocked",
+    LABEL_LOCKED: "data-slug-label-locked",
+    LABEL_UNLOCKED: "data-slug-label-unlocked",
     REPLACEMENT: "data-slug-replacement",
     LOWER: "data-slug-lower",
     STRICT: "data-slug-strict",
@@ -201,6 +203,10 @@ export function createSlugger(field, opts = slugOptsFromElement(field)) {
         locked = false;
         lockButton.innerHTML = lockButton.getAttribute(ATTR.ICON_UNLOCKED) ?? "";
         lockButton.setAttribute("aria-pressed", "false");
+        const unlockLabel = lockButton.getAttribute(ATTR.LABEL_UNLOCKED);
+        if (unlockLabel) {
+            lockButton.setAttribute("aria-label", unlockLabel);
+        }
         field.removeAttribute("readonly");
     }
 
@@ -208,6 +214,10 @@ export function createSlugger(field, opts = slugOptsFromElement(field)) {
         locked = true;
         lockButton.innerHTML = lockButton.getAttribute(ATTR.ICON_LOCKED) ?? "";
         lockButton.setAttribute("aria-pressed", "true");
+        const lockLabel = lockButton.getAttribute(ATTR.LABEL_LOCKED);
+        if (lockLabel) {
+            lockButton.setAttribute("aria-label", lockLabel);
+        }
 
         if ("" !== currentSlug) {
             field.value = currentSlug;

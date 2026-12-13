@@ -76,7 +76,7 @@
                             {% endfor %}
                             {% set filtersUrl = filtersUrl.set('filters[hidden_filters]', ea().request.query.all['filters']['hidden_filters']) %}
                         {% endif %}
-                        <a href="{{ filtersUrl }}" class="btn btn-icon btn-secondary action-filters-reset">
+                        <a href="{{ filtersUrl }}" class="btn btn-icon btn-secondary action-filters-reset" aria-label="{{ 'filter.button.clear'|trans({}, 'EasyAdminBundle') }}">
                             <twig:ea:Icon name="x" />
                         </a>
                     {% endif %}
