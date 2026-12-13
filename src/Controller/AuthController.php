@@ -60,7 +60,7 @@ final class AuthController extends AbstractController
         return [
             'error' => $authenticationUtils->getLastAuthenticationError(),
             'last_username' => $authenticationUtils->getLastUsername(),
-            'translation_domain' => 'admin',
+            'translation_domain' => 'messages',
             'favicon_path' => $config->appFavicon,
             'page_title' => $this->translator->trans('ui.login.sign_in'),
             'csrf_token_intention' => 'authenticate',
