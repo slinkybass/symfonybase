@@ -179,7 +179,7 @@ Code norms and patterns by area (read once; avoid repeating the same points else
 - **Controllers:** `#[Route]`; `final` where already used (`AuthController`, `PublicController`); action names aligned with route names when applicable.
 - **DI:** property promotion and `readonly` on services/subscribers aligned with recent style.
 - **Twig:** overrides in `templates/bundles/{EasyAdminBundle,ArtgrisFileManagerBundle,ArkounayUxMediaBundle}/`; PHP components in `src/Twig/Components/` + views in `templates/components/`.
-- **Translations:** runtime default Spanish (`messages.es.yaml`, …) with English twins (`messages.en.yaml`, …); coherent with `default_locale: es`.
+- **Translations:** runtime default Spanish (`messages.es.yaml`, …) with English twins (`messages.en.yaml`, …); coherent with `default_locale: es`. Layout under `translations/`: app `messages.*.yaml` (incl. Artgris/Arkounay UI via `ui.*` / `entities.media.*`); `artgris/messages.*.yaml` (Artgris flashes/PHP only); `easyadmin/EasyAdminBundle.*.yaml`; `validators/`; product `project/messages.*.yaml`.
 
 ## Documentation
 

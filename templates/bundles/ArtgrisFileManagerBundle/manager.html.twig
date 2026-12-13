@@ -56,41 +56,41 @@
                         <div class="col">
                             <div class="btn-list">
                                 {% if showTree %}
-                                    <a title="{{ 'button.tree'|trans }}" href="{{ path('file_manager', fileManager.queryParameters|merge({'tree': fileManager.tree == true ? 0 : 1})) }}" class="btn btn-icon btn{{ not fileManager.tree ? '-ghost' }}-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom">
+                                    <a title="{{ 'entities.media.actions.tree'|trans }}" href="{{ path('file_manager', fileManager.queryParameters|merge({'tree': fileManager.tree == true ? 0 : 1})) }}" class="btn btn-icon btn{{ not fileManager.tree ? '-ghost' }}-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom">
                                         <twig:ux:icon class="icon" name="tabler:menu-2" />
                                     </a>
                                 {% endif %}
                                 {% if not isRoot %}
-                                    <a title="{{ 'button.parent'|trans }}" href="{{ fileManager.parent }}" class="btn btn-icon btn-ghost-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom">
+                                    <a title="{{ 'entities.media.actions.parent'|trans }}" href="{{ fileManager.parent }}" class="btn btn-icon btn-ghost-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom">
                                         <twig:ux:icon class="icon" name="tabler:chevron-left" />
                                     </a>
                                 {% endif %}
-                                <button type="button" title="{{ 'button.refresh'|trans }}" onclick="window.location.reload()" class="btn btn-icon btn-ghost-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom">
+                                <button type="button" title="{{ 'ui.action.refresh'|trans }}" onclick="window.location.reload()" class="btn btn-icon btn-ghost-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom">
                                     <twig:ux:icon class="icon" name="tabler:refresh" />
                                 </button>
                                 {% if canUpload %}
                                     <span class="btn btn-success fileinput-button">
                                         <twig:ux:icon class="icon" name="tabler:upload" />
-                                        {{ 'button.add.files'|trans }}
+                                        {{ 'ui.action.upload'|trans }}
                                         <input id="fileupload" type="file" data-url="{{ path('file_manager_upload', fileManager.queryParameters) }}" name="files[]" multiple="" accept="{{ fileManager.configuration.accept is defined ? fileManager.configuration.accept : (fileManager.type ? accept(fileManager.type)) }}">
                                     </span>
                                 {% endif %}
                                 {% if canCreateFolders %}
                                     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addFolder">
                                         <twig:ux:icon class="icon" name="tabler:folder" />
-                                        {{ 'button.add.folder'|trans }}
+                                        {{ 'entities.media.actions.add_folder'|trans }}
                                     </button>
                                 {% endif %}
                                 {% if canEdit %}
                                     {% if not isRoot %}
                                         <button type="button" class="btn btn-danger js-delete-modal" data-trigger="click" data-container="body" data-bs-toggle="modal" data-bs-target="#js-confirm-delete" data-bs-placement="left" data-bs-html="true" data-href="{{ path('file_manager_delete', fileManager.queryParameters) }}">
                                             <twig:ux:icon class="icon" name="tabler:trash" />
-                                            {{ 'button.delete.current'|trans }}
+                                            {{ 'entities.media.actions.delete_current'|trans }}
                                         </button>
                                     {% endif %}
                                     <a id="js-delete-multiple-modal" class="btn btn-danger d-none" type="button" data-trigger="click" data-container="body" data-bs-toggle="modal" data-bs-target="#js-confirm-delete" data-bs-placement="left" data-bs-html="true">
                                         <twig:ux:icon class="icon" name="tabler:trash" />
-                                        <span class="bar-action">{{ 'button.delete.selected'|trans }}</span>
+                                        <span class="bar-action">{{ 'entities.media.actions.delete_selected'|trans }}</span>
                                     </a>
                                 {% endif %}
                             </div>
@@ -104,7 +104,7 @@
                                         <span class="input-icon-addon">
                                             <twig:ux:icon class="icon" name="tabler:search" />
                                         </span>
-                                        <input type="search" class="form-control search" name="search" id="search" placeholder="{{ 'search.placeholder'|trans }}" aria-describedby="search">
+                                        <input type="search" class="form-control search" name="search" id="search" placeholder="{{ 'ui.action.search'|trans }}" aria-describedby="search">
                                     </div>
                                 </div>
                                 <div class="col-auto">
@@ -176,10 +176,10 @@
                 var successMessage = '{{ 'file.add.success'|trans }}';
                 var url = "{{ path('file_manager', fileManager.queryParameters|merge({'json': true}))|e('js') }}";
                 var urldelete = "{{ path('file_manager_delete', fileManager.queryParameters)|e('js') }}";
-                var deleteMessage = "{{ 'title.delete'|trans }}";
-                var renameMessage = "{{ 'title.rename.file'|trans }}";
-                var downloadMessage = "{{ 'title.download'|trans }}";
-                var previewMessage = "{{ 'title.preview.file'|trans }}";
+                var deleteMessage = "{{ 'ui.action.delete'|trans }}";
+                var renameMessage = "{{ 'ui.action.rename'|trans }}";
+                var downloadMessage = "{{ 'ui.action.download'|trans }}";
+                var previewMessage = "{{ 'ui.action.open'|trans }}";
 
                 function displayAlert(type, msg) {
                     Swal.fire({ html: msg, icon: type, showConfirmButton: false });

@@ -14,8 +14,8 @@
     <div class="modal-dialog modal-xl" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{ 'action.crop'|trans({}, 'ArkounayUxMediaBundle') }}</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ 'action.close'|trans({}, 'EasyAdminBundle') }}">
+                <h5 class="modal-title">{{ 'entities.media.actions.crop'|trans }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ 'ui.action.close'|trans }}">
                 </button>
             </div>
             <div class="modal-body">
@@ -23,17 +23,17 @@
                     <div class="col-md-6">
                         <div class="btn-toolbar pb-3">
                             <div class="btn-group me-2">
-                                <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'action.crop'|trans({}, 'ArkounayUxMediaBundle') }}" data-bs-toggle="button" aria-pressed="true" data-action="arkounay--ux-media--crop#toggleCrop">
+                                <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'entities.media.actions.crop'|trans }}" data-bs-toggle="button" aria-pressed="true" data-action="arkounay--ux-media--crop#toggleCrop">
                                     <twig:ux:icon class="icon" name="tabler:crop" />
                                 </button>
                             </div>
 
                             {% if crop_options.allow_rotation %}
                                 <div class="btn-group me-2">
-                                    <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'action.rotateLeft'|trans({}, 'ArkounayUxMediaBundle') }}" data-action="arkounay--ux-media--crop#rotateLeft">
+                                    <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'entities.media.actions.rotate_left'|trans }}" data-action="arkounay--ux-media--crop#rotateLeft">
                                         <twig:ux:icon class="icon" name="tabler:rotate" />
                                     </button>
-                                    <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'action.rotateRight'|trans({}, 'ArkounayUxMediaBundle') }}" data-action="arkounay--ux-media--crop#rotateRight">
+                                    <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'entities.media.actions.rotate_right'|trans }}" data-action="arkounay--ux-media--crop#rotateRight">
                                         <twig:ux:icon class="icon" name="tabler:rotate-clockwise" />
                                     </button>
                                 </div>
@@ -41,10 +41,10 @@
 
                             {% if crop_options.allow_flip %}
                                 <div class="btn-group me-2">
-                                    <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'action.flipHorizontal'|trans({}, 'ArkounayUxMediaBundle') }}" data-action="arkounay--ux-media--crop#flipHorizontal">
+                                    <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'entities.media.actions.flip_horizontal'|trans }}" data-action="arkounay--ux-media--crop#flipHorizontal">
                                         <twig:ux:icon class="icon" name="tabler:arrows-horizontal" />
                                     </button>
-                                    <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'action.flipVertical'|trans({}, 'ArkounayUxMediaBundle') }}" data-action="arkounay--ux-media--crop#flipVertical">
+                                    <button type="button" class="btn btn-icon btn-outline-secondary" title="{{ 'entities.media.actions.flip_vertical'|trans }}" data-action="arkounay--ux-media--crop#flipVertical">
                                         <twig:ux:icon class="icon" name="tabler:arrows-vertical" />
                                     </button>
                                 </div>
@@ -55,10 +55,10 @@
                         <div class="col-md-6">
                             <div class="float-end image-data py-2">
                                 {% for el in ['x', 'y', 'width', 'height'] %}
-                                    <span class="label"> {{ ('size.' ~ el)|trans({}, 'ArkounayUxMediaBundle') ~ ':' }} <span data-arkounay--ux-media--crop-target="{{ el }}">0</span></span>
+                                    <span class="label"> {{ ('entities.media.fields.' ~ el)|trans ~ ':' }} <span data-arkounay--ux-media--crop-target="{{ el }}">0</span></span>
                                 {% endfor %}
                                 {% if crop_options.ratio|default %}
-                                    <span class="label label-primary">{{ 'size.ratio'|trans({}, 'ArkounayUxMediaBundle') ~ ':' ~ crop_options.ratio|round(2) }}</span>
+                                    <span class="label label-primary">{{ 'entities.media.fields.ratio'|trans ~ ':' ~ crop_options.ratio|round(2) }}</span>
                                 {% endif %}
                             </div>
                         </div>
@@ -67,8 +67,8 @@
                 <div class="modal-crop-container" data-arkounay--ux-media--crop-target="container"></div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ 'action.cancel'|trans({}, 'EasyAdminBundle') }}</button>
-                <button type="button" class="btn btn-primary" data-action="arkounay--ux-media--crop#save" data-bs-dismiss="modal" data-arkounay--ux-media--crop-target="saveButton" data-crop-url="{{ path('ux_media_ajax_crop') }}">{{ 'action.save'|trans({}, 'EasyAdminBundle') }}</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ 'ui.action.cancel'|trans }}</button>
+                <button type="button" class="btn btn-primary" data-action="arkounay--ux-media--crop#save" data-bs-dismiss="modal" data-arkounay--ux-media--crop-target="saveButton" data-crop-url="{{ path('ux_media_ajax_crop') }}">{{ 'ui.action.save'|trans }}</button>
             </div>
         </div>
     </div>

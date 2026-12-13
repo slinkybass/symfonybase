@@ -35,6 +35,9 @@ ui:
     send: Send
     open: Open
     copy: Copy
+    refresh: Refresh
+    select_all: Select all
+    rename: Rename
   state:
     empty: Empty
     none: None
@@ -50,6 +53,7 @@ ui:
     less: Less
     all: All
     actions: Actions
+    toggle: Toggle navigation
   session:
     anonymous: Anonymous user
     sign_out: Sign out
@@ -233,3 +237,24 @@ entities:
   media:
     singular: Media
     plural: Media
+    actions:
+      tree: Folder tree
+      parent: Parent
+      delete_current: Delete current folder
+      delete_selected: Delete selected files
+      add_folder: New folder
+      crop: Crop
+      rotate_left: Rotate left
+      rotate_right: Rotate right
+      flip_horizontal: Flip horizontally
+      flip_vertical: Flip vertically
+    fields:
+      name: Name
+      date: Date
+      size: Size
+      dimension: Dimension
+      x: X
+      y: Y
+      width: Width
+      height: Height
+      ratio: Ratio

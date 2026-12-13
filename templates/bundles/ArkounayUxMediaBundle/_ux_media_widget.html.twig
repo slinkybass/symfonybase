@@ -57,7 +57,7 @@
                 {% if canCropMedia %}
                     <button type="button" class="btn btn-icon" data-base-path="{{ base_path }}"
                             data-bs-toggle="modal" data-bs-target="#crop-modal-{{ id }}"
-                            title="{{ 'action.crop'|trans({}, 'ArkounayUxMediaBundle') }}"
+                            title="{{ 'entities.media.actions.crop'|trans }}"
                             data-bs-backdrop="static" data-arkounay--ux-media--media-target="cropButton">
                         <twig:ux:icon class="icon" name="tabler:crop" />
                     </button>
@@ -67,7 +67,7 @@
                 {% if form.vars.display_clear_button %}
                     <button type="button" class="btn btn-icon btn-upload"
                             data-action="arkounay--ux-media--media#clear"
-                            title="{{ 'action.delete'|trans({}, 'EasyAdminBundle') }}"
+                            title="{{ 'ui.action.delete'|trans }}"
                             data-arkounay--ux-media--media-target="clearButton">
                         <twig:ux:icon class="icon" name="tabler:trash" />
                     </button>
@@ -76,7 +76,7 @@
                 {% if canUploadMedia %}
                     <button type="button" class="btn btn-icon btn-upload"
                             data-controller="arkounay--ux-media--upload"
-                            title="{{ 'action.choose_file'|trans({}, 'EasyAdminBundle') }}"
+                            title="{{ 'ui.action.choose_file'|trans }}"
                             data-action="arkounay--ux-media--upload#click">
                         <twig:ux:icon class="icon" name="tabler:upload" />
                         <input class="fileupload d-none" data-arkounay--ux-media--upload-target="inputFile"
@@ -109,7 +109,7 @@
                         <div class="modal-content">
                             <div class="modal-header">
                                 <h5 class="modal-title">{{ 'entities.media.plural'|trans }}</h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ 'action.close'|trans({}, 'EasyAdminBundle') }}"></button>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ 'ui.action.close'|trans }}"></button>
                             </div>
                             <div class="modal-body p-0">
                                 <iframe class="iframe"
@@ -119,7 +119,7 @@
                                         frameborder="0"></iframe>
                             </div>
                             <div class="modal-footer d-none">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ 'action.close'|trans({}, 'EasyAdminBundle') }}</button>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ 'ui.action.close'|trans }}</button>
                             </div>
                         </div>
                     </div>

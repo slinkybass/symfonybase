@@ -35,6 +35,9 @@ ui:
     send: Enviar
     open: Abrir
     copy: Copiar
+    refresh: Actualizar
+    select_all: Seleccionar todo
+    rename: Renombrar
   state:
     empty: Vacío
     none: Ninguno
@@ -50,6 +53,7 @@ ui:
     less: Menos
     all: Todos
     actions: Acciones
+    toggle: Alternar navegación
   session:
     anonymous: Usuario anónimo
     sign_out: Cerrar sesión
@@ -233,3 +237,24 @@ entities:
   media:
     singular: Media
     plural: Media
+    actions:
+      tree: Árbol de carpetas
+      parent: Padre
+      delete_current: Eliminar la carpeta actual
+      delete_selected: Eliminar archivos seleccionados
+      add_folder: Nueva carpeta
+      crop: Recortar
+      rotate_left: Girar a la izquierda
+      rotate_right: Girar a la derecha
+      flip_horizontal: Voltear horizontalmente
+      flip_vertical: Voltear verticalmente
+    fields:
+      name: Nombre
+      date: Fecha
+      size: Tamaño
+      dimension: Dimensión
+      x: X
+      y: Y
+      width: Ancho
+      height: Alto
+      ratio: Ratio

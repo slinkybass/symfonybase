@@ -52,4 +52,4 @@ Each subfolder has its own dedicated documentation page (see [README](README.md)
 
 - [Frontend assets](13-assets.md) — Asset Mapper layout: entrypoints, `shell/` / `base/` / `fields/` / `project/`, Stimulus controllers.
 - [Templates](12-templates.md) — Twig layout, EasyAdmin / Artgris / UxMedia bundle overrides, mail templates and Live Components.
-- [i18n](15-i18n.md) — translations under `translations/messages.*.yaml`, `EasyAdminBundle.*.yaml`, `ArkounayUxMediaBundle.*.yaml`, `validators/`.
+- [i18n](15-i18n.md) — translations under `translations/messages.*.yaml`, `artgris/`, `easyadmin/`, `validators/`, `project/`.

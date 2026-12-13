@@ -52,4 +52,4 @@ Cada subcarpeta tiene su propia página de documentación (ver [README](README.m
 
 - [Assets de frontend](13-assets.md) — Estructura de Asset Mapper: entrypoints, `shell/` / `base/` / `fields/` / `project/`, controladores Stimulus.
 - [Plantillas](12-templates.md) — Layout de Twig, sobreescrituras de los bundles EasyAdmin / Artgris / UxMedia, plantillas de correo y Live Components.
-- [i18n](15-i18n.md) — Traducciones en `translations/messages.*.yaml`, `EasyAdminBundle.*.yaml`, `ArkounayUxMediaBundle.*.yaml`, `validators/`.
+- [i18n](15-i18n.md) — Traducciones en `translations/messages.*.yaml`, `artgris/`, `easyadmin/`, `validators/`, `project/`.

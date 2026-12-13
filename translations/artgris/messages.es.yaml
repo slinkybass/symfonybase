@@ -1,0 +1,26 @@
+file:
+  add:
+    success: Se cargó correctamente
+  renamed:
+    success: El archivo ha cambiado de nombre correctamente
+    danger: El archivo ya existe o no está autorizado para cambiar el nombre de este archivo
+    unauthorized: Los archivos ya no existen o no está autorizado para acceder a esta página
+    nochanged: No se detectó ningún cambio
+  deleted:
+    success: Los archivos se han eliminado correctamente
+    danger: Los archivos ya no existen o no está autorizado para acceder a esta página
+    unauthorized: Los archivos ya no existen o no está autorizado para acceder a esta página
+folder:
+  add:
+    danger: "Se produjo un error al crear el directorio: %message%"
+    success: La carpeta se ha creado correctamente
+  deleted:
+    success: La carpeta se ha eliminado correctamente
+    unauthorized: La carpeta ya no existe o no está autorizado para acceder a esta página
+input:
+  default: Carpeta sin título
+size:
+  mb: MB
+  kb: kB
+upload:
+  exception_move_uploaded_file: Permiso denegado

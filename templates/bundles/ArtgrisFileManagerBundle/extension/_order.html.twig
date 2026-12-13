@@ -2,12 +2,12 @@
 
 {% if islist %}
     <a href="{{ href }}">
-        {{ ('table.' ~ type)|trans }}
+        {{ ('entities.media.fields.' ~ type)|trans }}
         <twig:ux:icon class="icon icon-sm" name="tabler:{{ icon }}" />
     </a>
 {% else %}
     <a href="{{ href }}" class="btn btn{{ not active ? '-ghost' }}-primary">
         <twig:ux:icon class="icon" name="tabler:{{ icon }}" />
-        {{ ('table.' ~ type)|trans }}
+        {{ ('entities.media.fields.' ~ type)|trans }}
     </a>
 {% endif %}
