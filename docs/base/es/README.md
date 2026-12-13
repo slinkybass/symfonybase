@@ -2,7 +2,7 @@
 
 Starter reutilizable construido sobre **Symfony 8.1** y **EasyAdmin 5** que incluye extensiones para configuración, permisos, campos personalizados, filtros de repositorio y layouts de administración y área pública.
 
-Otros idiomas: ver el [hub de documentación](../README.md).
+Otros idiomas: ver el [hub de documentación](../../README.md). Overview del starter: [`docs/base/`](../README.es.md). Docs de producto (clones): [`docs/project/`](../../project/README.md).
 
 ## Cómo esta base extiende Symfony / EasyAdmin
 

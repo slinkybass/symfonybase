@@ -6,12 +6,13 @@ Doctrine ORM + Twig + Security). Check `composer.json` / `composer.lock` and
 
 Product-specific rules (architecture, permissions, Config, JS layout, clone
 `project` islands, when to update `docs/`) live in `.cursor/rules/project.mdc`.
-Human docs: `docs/en/` and `docs/es/`. Prefer those over guessing.
+Human docs: platform under `docs/base/` (overview + `en/`/`es/`); product under
+`docs/project/`. Prefer those over guessing.
 
 On a **clone**, put product work under `**/project/**` (assets JS/CSS, templates,
-`translations/project/messages.*.yaml` for `entities.*` / product copy). Leave
-platform paths alone except deliberate glue (`DashboardController`, public home,
-`.env*`).
+`translations/project/messages.*.yaml` for `entities.*` / product copy,
+`docs/project/`). Leave platform paths alone except deliberate glue (root
+`README.md`, `DashboardController`, public home, `.env*`).
 
 ## Stack already present — do not re-ask
 
@@ -37,8 +38,8 @@ Symfony component just because it isn't installed yet.
 
 ## Conventions
 
-Project language is **English** (code, comments, PHPDoc, agent rules, `docs/en/`).
-`docs/es/` is the Spanish docs mirror. Runtime UI default locale is **`es`**;
+Project language is **English** (code, comments, PHPDoc, agent rules, `docs/base/en/`).
+`docs/base/es/` is the Spanish docs mirror. Runtime UI default locale is **`es`**;
 English translation catalogues also ship.
 
 Follow https://symfony.com/doc/current/best_practices.html (match the Symfony
@@ -107,4 +108,4 @@ Framework APIs change; prefer the project over memory:
 - `lint:container`, `lint:twig templates/`, `lint:yaml config translations`
 - Installed sources under `vendor/`
 - Docs: https://symfony.com/doc/current/ (version matching `composer.json`)
-- Base docs: `docs/en/` / `docs/es/`
+- Docs: platform `docs/base/` · product `docs/project/`

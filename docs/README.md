@@ -1,9 +1,9 @@
-# Symfony Base — documentation
+# Documentation
 
-Technical documentation is organized **by locale** under `docs/<locale>/`.
-**English (`docs/en/`) is the canonical technical docs language**; Spanish is a parallel mirror.
+| Area | Path | Who writes |
+| --- | --- | --- |
+| **Platform** (overview + technical locales) | [`docs/base/`](base/README.md) · [en](base/en/README.md) · [es](base/es/README.md) | Base |
+| **Product** | [`docs/project/`](project/README.md) | Clone only |
+| **Demo kit** | [`docs/Demo/`](Demo/) | Base (`app:demo`) |
 
-| Locale      | Contents                            |
-| ----------- | ----------------------------------- |
-| **English** | [`docs/en/README.md`](en/README.md) |
-| **Spanish** | [`docs/es/README.md`](es/README.md) |
+Root [`README.md`](../README.md) is a **product stub**: replace it on a clone; the base keeps it minimal so merges stay quiet.

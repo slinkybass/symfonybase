@@ -15,7 +15,7 @@
 > Una base pragmática y orientada a producción — **no es un framework ni una aplicación final**. Haz un fork, añade tus entidades de dominio y publica.
 
 <div align="center">
-	<img src="docs/images/dashboard.png" alt="dashboard" width="800"/>
+	<img src="images/dashboard.png" alt="dashboard" width="800"/>
 </div>
 
 ---
@@ -52,7 +52,7 @@ Todo está construido sobre componentes oficiales de Symfony y EasyAdmin, de mod
 - Componentes Twig para `User`, `UserAvatar`, `Role` y `Media`.
 
 <div align="center">
-	<img src="docs/images/crud-list.png" alt="crud-list" width="800"/>
+	<img src="images/crud-list.png" alt="crud-list" width="800"/>
 </div>
 
 ### Seguridad y control de acceso
@@ -63,10 +63,10 @@ Todo está construido sobre componentes oficiales de Symfony y EasyAdmin, de mod
 - Suplantación de usuarios integrada mediante `switch_user` de Symfony.
 
 <div align="center">
-	<img src="docs/images/login.png" alt="login" width="800"/>
+	<img src="images/login.png" alt="login" width="800"/>
 </div>
 <div align="center">
-	<img src="docs/images/permissions.png" alt="permissions" width="800"/>
+	<img src="images/permissions.png" alt="permissions" width="800"/>
 </div>
 
 ### Frontend
@@ -92,7 +92,7 @@ Todo está construido sobre componentes oficiales de Symfony y EasyAdmin, de mod
 | **Frontend**      | Asset Mapper · Stimulus · Turbo · Tabler · Bootstrap 5                     |
 | **Herramientas**  | PHPUnit 13 · PHP-CS-Fixer (`@Symfony`) · Symfony Maker                     |
 
-Las versiones exactas están fijadas en [`composer.json`](composer.json), [`composer.lock`](composer.lock) e [`importmap.php`](importmap.php).
+Las versiones exactas están fijadas en [`composer.json`](../../composer.json), [`composer.lock`](../../composer.lock) e [`importmap.php`](../../importmap.php).
 
 ## Primeros pasos
 
@@ -150,43 +150,43 @@ Medidas de seguridad recomendadas para el entorno:
 
 ## Entidad de demostración opcional
 
-Una entidad de ejemplo y su controlador CRUD están incluidos en `docs/Demo/` como archivos `.phps`. Actívalos o desactívalos con:
+Una entidad de ejemplo y su controlador CRUD están incluidos en `../Demo/` como archivos `.phps`. Actívalos o desactívalos con:
 
 ```bash
 php bin/console app:demo
 ```
 
-El comando intercambia los ficheros entre `docs/Demo/` y `src/`, actualiza el esquema y recalcula los permisos del superadmin.
+El comando intercambia los ficheros entre `../Demo/` y `src/`, actualiza el esquema y recalcula los permisos del superadmin.
 
 ## Documentación
 
-La documentación técnica está [organizada por idioma](docs/README.md).
+La documentación técnica está [organizada por idioma](../README.md).
 
 | Tema                                                                 | Página                                             |
 | -------------------------------------------------------------------- | -------------------------------------------------- |
-| Primeros pasos, entorno, inicialización por consola                  | [01-getting-started.md](docs/es/01-getting-started.md)   |
-| Descripción general de la arquitectura                               | [02-architecture.md](docs/es/02-architecture.md)         |
-| Sistema de configuración (Config + AppConfig + caché)                | [03-configuration.md](docs/es/03-configuration.md)       |
-| Autenticación, registro, restablecimiento de contraseña              | [04-authentication.md](docs/es/04-authentication.md)     |
-| Roles, árbol de permisos, permisos virtuales                         | [05-permissions.md](docs/es/05-permissions.md)           |
-| Suscriptores HTTP                                                    | [06-http-subscribers.md](docs/es/06-http-subscribers.md) |
-| Capa EasyAdmin (Dashboard + AbstractCrudController)                  | [07-easyadmin.md](docs/es/07-easyadmin.md)               |
-| Campos personalizados y `FieldGenerator`                             | [08-fields.md](docs/es/08-fields.md)                     |
-| Formularios (`FormGenerator`, formularios de autenticación públicos) | [09-forms.md](docs/es/09-forms.md)                       |
-| Repositorios y filtros componibles                                   | [10-repositories.md](docs/es/10-repositories.md)         |
-| Extensiones Twig y componentes en vivo                               | [11-twig.md](docs/es/11-twig.md)                         |
-| Plantillas y sobreescrituras de bundles                              | [12-templates.md](docs/es/12-templates.md)               |
-| Assets del frontend y Asset Mapper                                   | [13-assets.md](docs/es/13-assets.md)                     |
-| Correo electrónico (`MailService`, plantillas transaccionales)       | [14-email.md](docs/es/14-email.md)                       |
-| Internacionalización                                                 | [15-i18n.md](docs/es/15-i18n.md)                         |
-| Comandos de consola                                                  | [16-console.md](docs/es/16-console.md)                   |
+| Primeros pasos, entorno, inicialización por consola                  | [01-getting-started.md](es/01-getting-started.md)   |
+| Descripción general de la arquitectura                               | [02-architecture.md](es/02-architecture.md)         |
+| Sistema de configuración (Config + AppConfig + caché)                | [03-configuration.md](es/03-configuration.md)       |
+| Autenticación, registro, restablecimiento de contraseña              | [04-authentication.md](es/04-authentication.md)     |
+| Roles, árbol de permisos, permisos virtuales                         | [05-permissions.md](es/05-permissions.md)           |
+| Suscriptores HTTP                                                    | [06-http-subscribers.md](es/06-http-subscribers.md) |
+| Capa EasyAdmin (Dashboard + AbstractCrudController)                  | [07-easyadmin.md](es/07-easyadmin.md)               |
+| Campos personalizados y `FieldGenerator`                             | [08-fields.md](es/08-fields.md)                     |
+| Formularios (`FormGenerator`, formularios de autenticación públicos) | [09-forms.md](es/09-forms.md)                       |
+| Repositorios y filtros componibles                                   | [10-repositories.md](es/10-repositories.md)         |
+| Extensiones Twig y componentes en vivo                               | [11-twig.md](es/11-twig.md)                         |
+| Plantillas y sobreescrituras de bundles                              | [12-templates.md](es/12-templates.md)               |
+| Assets del frontend y Asset Mapper                                   | [13-assets.md](es/13-assets.md)                     |
+| Correo electrónico (`MailService`, plantillas transaccionales)       | [14-email.md](es/14-email.md)                       |
+| Internacionalización                                                 | [15-i18n.md](es/15-i18n.md)                         |
+| Comandos de consola                                                  | [16-console.md](es/16-console.md)                   |
 
 ## Convenciones
 
-- **Estilo** — Conjunto de reglas `@Symfony` de PHP-CS-Fixer con `yoda_style = false`. Consulta [`.php-cs-fixer.dist.php`](.php-cs-fixer.dist.php).
-- **Idioma** — código y documentación en inglés; locale de UI por defecto `es` (catálogos en inglés incluidos). Consulta [`config/packages/translation.yaml`](config/packages/translation.yaml) e [i18n](docs/es/15-i18n.md).
-- **Tests** — PHPUnit 13; configuración en [`phpunit.dist.xml`](phpunit.dist.xml).
+- **Estilo** — Conjunto de reglas `@Symfony` de PHP-CS-Fixer con `yoda_style = false`. Consulta [`.php-cs-fixer.dist.php`](../../.php-cs-fixer.dist.php).
+- **Idioma** — código y documentación en inglés; locale de UI por defecto `es` (catálogos en inglés incluidos). Consulta [`config/packages/translation.yaml`](../../config/packages/translation.yaml) e [i18n](es/15-i18n.md).
+- **Tests** — PHPUnit 13; configuración en [`phpunit.dist.xml`](../../phpunit.dist.xml).
 
 ## Licencia
 
-MIT (véase [`composer.json`](composer.json)). Adáptala a tus necesidades antes de publicar.
+MIT (véase [`composer.json`](../../composer.json)). Adáptala a tus necesidades antes de publicar.
