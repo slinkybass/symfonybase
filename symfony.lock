@@ -71,6 +71,9 @@
     "knplabs/knp-time-bundle": {
         "version": "2.5.0"
     },
+    "phpstan/phpstan": {
+        "version": "2.4.0"
+    },
     "phpunit/phpunit": {
         "version": "12.5",
         "recipe": {

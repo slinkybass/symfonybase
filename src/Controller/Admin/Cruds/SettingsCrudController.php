@@ -5,6 +5,7 @@ namespace App\Controller\Admin\Cruds;
 use App\Controller\Admin\AbstractCrudController;
 use App\Entity\Config;
 use App\Field\FieldGenerator;
+use App\Repository\ConfigRepository;
 use App\Security\VirtualPermission;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
@@ -100,7 +101,9 @@ class SettingsCrudController extends AbstractCrudController
 
     public function configureActions(Actions $actions): Actions
     {
-        $config = $this->em->getRepository($this->getEntityFqcn())->filterFirst();
+        /** @var ConfigRepository $configRepo */
+        $configRepo = $this->em->getRepository(Config::class);
+        $config = $configRepo->filterFirst();
         $hasPermission = $this->hasPermissionCrud();
 
         $denied = [Action::INDEX, Action::DELETE, Action::BATCH_DELETE];
@@ -116,7 +119,9 @@ class SettingsCrudController extends AbstractCrudController
     {
         $redirect = parent::new($context);
         if ($redirect instanceof RedirectResponse) {
-            $config = $this->em->getRepository($this->getEntityFqcn())->filterFirst();
+            /** @var ConfigRepository $configRepo */
+            $configRepo = $this->em->getRepository(Config::class);
+            $config = $configRepo->filterFirst();
             $url = $this->adminUrl()
                 ->setAction(Crud::PAGE_DETAIL)
                 ->setEntityId($config->getId())

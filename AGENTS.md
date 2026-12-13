@@ -90,6 +90,10 @@ CI: `.github/workflows/ci.yml` runs PHPUnit, PHP CS Fixer (`--dry-run`), and
 `friendsofphp/php-cs-fixer` with `@Symfony` and `yoda_style: false`
 (`.php-cs-fixer.dist.php`). Run `vendor/bin/php-cs-fixer fix`.
 
+Static analysis: PHPStan level 5 (`phpstan.dist.neon`). Run
+`composer phpstan` (or `vendor/bin/phpstan analyse`). CI warms the
+dev container XML first so the Symfony extension can resolve services.
+
 ## Discover, don't guess
 
 Framework APIs change; prefer the project over memory:

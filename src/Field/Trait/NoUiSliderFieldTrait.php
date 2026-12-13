@@ -222,7 +222,7 @@ trait NoUiSliderFieldTrait
     public function isSliderSnap(bool|array $snap = true): self
     {
         if (\is_array($snap)) {
-            return $this->setDataAttr(self::OPTION_SLIDER_SNAP, array_values($snap));
+            return $this->setDataAttr(self::OPTION_SLIDER_SNAP, $snap);
         }
 
         return $this->setDataAttr(self::OPTION_SLIDER_SNAP, $snap);

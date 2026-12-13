@@ -26,8 +26,7 @@ final readonly class ConfigService
     }
 
     /**
-     * Returns the cached DTO, building it on a miss. Drops the cache once if a legacy entry still
-     * carried a removed `roleDefaultRegister` object property, then rebuilds.
+     * Returns the cached DTO, building it on a miss.
      */
     public function get(): AppConfig
     {
@@ -62,13 +61,6 @@ final readonly class ConfigService
 
             return $config;
         });
-
-        // Heal legacy cached objects that still include a removed role entity property.
-        if ($config->roleDefaultRegisterId === null && property_exists($config, 'roleDefaultRegister')) {
-            $this->cache->delete(self::CACHE_KEY);
-
-            return $this->get();
-        }
 
         return $config;
     }

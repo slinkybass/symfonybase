@@ -16,7 +16,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Option\EA;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController as EasyAbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator;
 use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\HttpFoundation\Session\Session;
+use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\Icons\IconRendererInterface;
 
@@ -122,9 +122,9 @@ abstract class AbstractCrudController extends EasyAbstractCrudController
     /**
      * Current session if the request stack exposes one.
      */
-    public function session(): ?Session
+    public function session(): ?SessionInterface
     {
-        return $this->request()?->getSession();
+        return $this->request()->getCurrentRequest()?->getSession();
     }
 
     /**
@@ -226,8 +226,7 @@ abstract class AbstractCrudController extends EasyAbstractCrudController
         if ($request === null) {
             return [];
         }
-        $value = $request?->query->all(EA::FILTERS);
-        $filters = \is_array($value) ? $value : [];
+        $filters = $request->query->all(EA::FILTERS);
         if (!$withHiddenFilters) {
             unset($filters['hidden_filters']);
         }
@@ -416,8 +415,8 @@ abstract class AbstractCrudController extends EasyAbstractCrudController
     {
         $icon = $iconName ? $this->iconRenderer->renderIcon($iconName, [
             'class' => 'icon',
-            'width' => 16,
-            'height' => 16,
+            'width' => '16',
+            'height' => '16',
         ]).' ' : '';
 
         $tag = '</h3>';

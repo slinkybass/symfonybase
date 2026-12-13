@@ -45,6 +45,15 @@ jobs:
       - name: PHP CS Fixer
         run: vendor/bin/php-cs-fixer fix --dry-run --diff --ansi
 
+      - name: PHPStan
+        env:
+          APP_ENV: dev
+          APP_DEBUG: '1'
+          DATABASE_URL: 'sqlite:///%kernel.project_dir%/var/phpstan.db'
+        run: |
+          php bin/console cache:warmup --no-optional-warmers
+          vendor/bin/phpstan analyse --memory-limit=1G --no-progress --ansi
+
       - name: Lint container
         run: php bin/console lint:container
 
