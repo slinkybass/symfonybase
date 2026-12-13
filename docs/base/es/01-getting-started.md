@@ -53,12 +53,12 @@ El panel de administración está en `/admin/{_locale}` (`DashboardController`);
 
 Al construir una app sobre un clon (y traer actualizaciones de la base por merge):
 
-- Escribe el producto bajo islas **`project`**: `assets/js/project/`, `assets/css/project/`, `templates/project/`, `translations/project/messages.*.yaml` (mismo dominio `messages`; p. ej. `entities.*` de dominio), CRUDs en `src/Controller/Admin/Cruds/Project/` (`App\Controller\Admin\Cruds\Project`), y docs de producto en `docs/project/`.
-- Trata el resto de la plataforma como de solo lectura salvo goma deliberada: `README.md` de raíz (cara del producto), `DashboardController` (menú), home pública, `.env*`.
-- Overview del starter: [`docs/base/`](../README.es.md). Docs técnicas de plataforma: `docs/base/en/` / `docs/base/es/`. No pongas docs de producto ahí.
+- Escribe el producto bajo islas **`project`**: `assets/js/project/`, `assets/css/project/`, `templates/project/`, `translations/project/messages.*.yaml` (mismo dominio `messages`; p. ej. `entities.*` de dominio), CRUDs en `src/Controller/Admin/Cruds/Project/` (`App\Controller\Admin\Cruds\Project`), docs de producto en `docs/project/`, y notas de agente de producto en `AGENTS.project.md` / `.cursor/rules/project.mdc`.
+- Trata el resto de la plataforma como de solo lectura salvo goma deliberada: `README.md` de raíz (cara del producto), `AGENTS.md` / `CLAUDE.md` finos de raíz, `DashboardController` (menú), home pública, `.env*`.
+- Overview del starter: [`docs/base/`](../README.es.md). Docs técnicas: `docs/base/en/` / `docs/base/es/`. Guía de agente de plataforma: `AGENTS.base.md` / `.cursor/rules/base.mdc`. No pongas docs ni reglas de IA de producto ahí.
 - Añade entidades/repos de dominio como archivos nuevos; evita reformatear ficheros de plataforma en la rama de producto.
 
-Detalle de ownership: rules del repo (`.cursor/rules/project.mdc`) y [assets](13-assets.md).
+Detalle de ownership: rules del repo (`.cursor/rules/base.mdc`) y [assets](13-assets.md).
 
 ## Entidad de demo opcional
 

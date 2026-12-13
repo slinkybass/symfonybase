@@ -2,9 +2,10 @@
 
 Clone of [Symfony Base](docs/base/README.md). Replace this file with your product README.
 
-| Docs | Path |
+| Area | Path |
 | --- | --- |
-| **Product** (this app) | [`docs/project/`](docs/project/) |
-| **Platform** (starter + technical) | [`docs/base/`](docs/base/) · [en](docs/base/en/) · [es](docs/base/es/) |
+| **Product docs** | [`docs/project/`](docs/project/) |
+| **Platform docs** | [`docs/base/`](docs/base/) · [en](docs/base/en/) · [es](docs/base/es/) |
+| **Agents** | Root [`AGENTS.md`](AGENTS.md) loads [`AGENTS.base.md`](AGENTS.base.md) + [`AGENTS.project.md`](AGENTS.project.md); Cursor rules: [`.cursor/rules/base.mdc`](.cursor/rules/base.mdc) · [`.cursor/rules/project.mdc`](.cursor/rules/project.mdc) |
 
-On a clone: keep product docs under `docs/project/`. Do not edit `docs/base/` — that updates via merge from the base.
+On a clone: product docs/AI under `docs/project/`, `AGENTS.project.md`, `.cursor/rules/project.mdc`. Do not edit `docs/base/`, `AGENTS.base.md`, or `.cursor/rules/base.mdc`.
