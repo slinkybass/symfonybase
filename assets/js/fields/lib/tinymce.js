@@ -154,8 +154,7 @@ export const PRESETS = {
     [PRESET_EMAIL]: {
         plugins: ["advlist", "autolink", "autoresize", "charmap", "code", "emoticons", "image", "link", "lists", "preview", "table", "wordcount"],
         toolbar: "undo redo | bold italic underline strikethrough | fontfamily fontsize | alignleft aligncenter alignright alignjustify | outdent indent | numlist bullist | forecolor removeformat | link image table | emoticons charmap | code preview",
-        font_family_formats:
-            "Sans Serif=sans-serif;Arial=arial,helvetica,sans-serif;Georgia=georgia,palatino,serif;Courier New=courier new,courier,monospace;Tahoma=tahoma,arial,helvetica,sans-serif;Times New Roman=times new roman,times,serif;Verdana=verdana,geneva,sans-serif",
+        font_family_formats: "Sans Serif=sans-serif;Arial=arial,helvetica,sans-serif;Georgia=georgia,palatino,serif;Courier New=courier new,courier,monospace;Tahoma=tahoma,arial,helvetica,sans-serif;Times New Roman=times new roman,times,serif;Verdana=verdana,geneva,sans-serif",
         table_toolbar: false,
         menubar: false,
         contextmenu: false,
@@ -562,10 +561,7 @@ function hasEmailChrome(el) {
  * @returns {string}
  */
 function wrapEmailBody(bodyHtml, chrome) {
-    return chrome.replaceAll(
-        EMAIL_BODY_MARKER,
-        `<div id="${EMAIL_BODY_ID}" contenteditable="true">${bodyHtml}</div>`,
-    );
+    return chrome.replaceAll(EMAIL_BODY_MARKER, `<div id="${EMAIL_BODY_ID}" contenteditable="true">${bodyHtml}</div>`);
 }
 
 /**
@@ -708,28 +704,10 @@ function editorContentStyle(el) {
     }
     // Email preset without chrome attr: simulate the base content card.
     if (isEmailPreset(el)) {
-        return [
-            `html { background-color: ${theme.canvas}; }`,
-            `body {`,
-            `box-sizing: border-box; max-width: 580px; margin: 20px auto; padding: 24px;`,
-            `background-color: ${theme.background}; color: ${theme.color};`,
-            `font-family: ${theme.fontFamily}; font-size: ${theme.fontSize}; line-height: ${theme.lineHeight};`,
-            `border-radius: 4px; position: relative;`,
-            `}`,
-            `.mce-content-body[data-mce-placeholder]:not(.mce-visualblocks)::before {`,
-            `content: attr(data-mce-placeholder); position: absolute; opacity: 0.5;`,
-            `pointer-events: none; color: ${theme.color};`,
-            `}`,
-        ].join(" ");
+        return [`html { background-color: ${theme.canvas}; }`, `body {`, `box-sizing: border-box; max-width: 580px; margin: 20px auto; padding: 24px;`, `background-color: ${theme.background}; color: ${theme.color};`, `font-family: ${theme.fontFamily}; font-size: ${theme.fontSize}; line-height: ${theme.lineHeight};`, `border-radius: 4px; position: relative;`, `}`, `.mce-content-body[data-mce-placeholder]:not(.mce-visualblocks)::before {`, `content: attr(data-mce-placeholder); position: absolute; opacity: 0.5;`, `pointer-events: none; color: ${theme.color};`, `}`].join(" ");
     }
 
-    return [
-        `body { background-color: ${theme.background}; color: ${theme.color}; font-family: ${theme.fontFamily}; position: relative; }`,
-        `.mce-content-body[data-mce-placeholder]:not(.mce-visualblocks)::before {`,
-        `content: attr(data-mce-placeholder); position: absolute; opacity: 0.5;`,
-        `pointer-events: none; color: ${theme.color};`,
-        `}`,
-    ].join(" ");
+    return [`body { background-color: ${theme.background}; color: ${theme.color}; font-family: ${theme.fontFamily}; position: relative; }`, `.mce-content-body[data-mce-placeholder]:not(.mce-visualblocks)::before {`, `content: attr(data-mce-placeholder); position: absolute; opacity: 0.5;`, `pointer-events: none; color: ${theme.color};`, `}`].join(" ");
 }
 
 function applyEditorContentTheme(editor) {

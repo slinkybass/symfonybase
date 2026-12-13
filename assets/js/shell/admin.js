@@ -350,9 +350,7 @@ function createBatchActions() {
                 const customMessage = actionElement.getAttribute("data-batch-action-confirm-message");
                 const messageTemplate = customMessage ?? titleContentWithPlaceholders;
 
-                modalTitle.textContent = messageTemplate
-                    .replace("%action_name%", actionName)
-                    .replace("%num_items%", selectedItems.length.toString());
+                modalTitle.textContent = messageTemplate.replace("%action_name%", actionName).replace("%num_items%", selectedItems.length.toString());
 
                 batchConfirmButton.addEventListener("click", submitBatchAction, { once: true });
             }
@@ -412,10 +410,7 @@ function createActionConfirmationModals() {
             const customMessage = actionElement.getAttribute("data-action-confirmation-message");
             const messageTemplate = customMessage ?? defaultTitleTemplate;
 
-            modalTitle.textContent = messageTemplate
-                .replace("%action_name%", actionName)
-                .replace("%entity_name%", entityName)
-                .replace("%entity_id%", entityId);
+            modalTitle.textContent = messageTemplate.replace("%action_name%", actionName).replace("%entity_name%", entityName).replace("%entity_id%", entityId);
 
             // use custom button label if provided, otherwise use default
             const customButtonLabel = actionElement.getAttribute("data-action-confirmation-button") ?? actionName;
@@ -483,19 +478,7 @@ function createDefaultRowAction() {
 
     const clickTrigger = clickableRows[0].closest("table")?.getAttribute("data-default-action-trigger") || "single";
 
-    const interactiveSelectors = [
-        "a",
-        "button",
-        "input",
-        "select",
-        "textarea",
-        ".form-check",
-        ".dropdown",
-        ".actions",
-        "[data-bs-toggle]",
-        ".btn",
-        ".modal",
-    ];
+    const interactiveSelectors = ["a", "button", "input", "select", "textarea", ".form-check", ".dropdown", ".actions", "[data-bs-toggle]", ".btn", ".modal"];
 
     const isInteractiveElement = (element) => {
         // walk up the DOM tree to check if any ancestor is interactive

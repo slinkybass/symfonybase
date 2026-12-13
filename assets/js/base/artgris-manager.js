@@ -25,12 +25,7 @@ $(function () {
                 }
             })
             .bind("loaded.jstree", function () {
-                $("#tree")
-                    .find(".label")
-                    .removeClass("label label-default")
-                    .addClass("badge badge-sm badge-outline rounded-pill text-primary")
-                    .css("top", "-3px")
-                    .css("position", "relative");
+                $("#tree").find(".label").removeClass("label label-default").addClass("badge badge-sm badge-outline rounded-pill text-primary").css("top", "-3px").css("position", "relative");
             });
     }
 
@@ -189,10 +184,7 @@ $(function () {
             if (e.isDefaultPrevented()) {
                 return false;
             }
-            $(".progress-bar")
-                .addClass("notransition")
-                .attr("aria-valuenow", 0)
-                .css("width", "0%");
+            $(".progress-bar").addClass("notransition").attr("aria-valuenow", 0).css("width", "0%");
         });
 
     function lazy() {
