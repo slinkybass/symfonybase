@@ -82,13 +82,17 @@ PHPUnit is set up under `tests/` (`WebTestCase` / `KernelTestCase`, helpers in
 `tests/Support/`). Run `php bin/phpunit` (or via DDEV). A feature isn't done
 until a test exercises it the way a caller would.
 
-CI: `.github/workflows/ci.yml` runs PHPUnit, PHP CS Fixer (`--dry-run`), and
+CI: `.github/workflows/ci.yml` runs PHPUnit, PHP CS Fixer (`--dry-run`),
+Prettier (`npx prettier@… --check` on `assets/**/*.{js,css}`), PHPStan, and
 `lint:container` / `lint:twig` / `lint:yaml`.
 
 ## Code style
 
 `friendsofphp/php-cs-fixer` with `@Symfony` and `yoda_style: false`
 (`.php-cs-fixer.dist.php`). Run `vendor/bin/php-cs-fixer fix`.
+
+JS/CSS: Prettier (`.prettierrc.json`) via the IDE; CI pins the version with
+`npx prettier@… --check` (no `package.json` / Asset Mapper owns runtime deps).
 
 Static analysis: PHPStan level 5 (`phpstan.dist.neon`). Run
 `composer phpstan` (or `vendor/bin/phpstan analyse`). CI warms the

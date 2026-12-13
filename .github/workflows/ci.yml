@@ -45,6 +45,14 @@ jobs:
       - name: PHP CS Fixer
         run: vendor/bin/php-cs-fixer fix --dry-run --diff --ansi
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Prettier
+        run: npx --yes prettier@3.10.2 --check "assets/**/*.{js,css}"
+
       - name: PHPStan
         env:
           APP_ENV: dev
