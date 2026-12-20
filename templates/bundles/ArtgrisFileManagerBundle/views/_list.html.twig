@@ -36,6 +36,8 @@
         <tbody>
             {% for fileEntity in fileArray %}
                 {% set file = fileEntity.file %}
+                {% set isDir = file.type != 'file' %}
+                {% set hasDimension = fileEntity.isImage() or fileEntity.HTMLDimension %}
                 {% set fileSelectionable = 'class="select"' in fileEntity.attribut %}
                 <tr class="file-wrapper {{ fileEntity.isImage() ? 'img' : file.type }}">
                     {% if canEdit %}
@@ -61,7 +63,7 @@
                             {% endif %}
                         {% endblock %}
                     </td>
-                    <td data-value="{{ file.fileName }}">
+                    <td data-value="{{ file.fileName }}" data-label="{{ 'entities.media.fields.name'|trans|e('html_attr') }}">
                         {% if fileSelectionable %}
                             <input type="radio" class="form-check-input me-2 select" {{ fileEntity.attribut|replace({'class="select"': ''})|raw }}>
                         {% endif %}
@@ -69,19 +71,31 @@
                             {{ (fileEntity.preview.folder is defined ? fileEntity.preview.folder|raw : file.fileName) }}
                         {% endblock %}
                     </td>
-                    <td class="hidden-xs">
+                    <td data-label="{{ 'entities.media.fields.date'|trans|e('html_attr') }}">
                         {% block file_date %}
-                            {{ file.mTime|date('d/m/Y') }}
+                            {% if file.mTime %}
+                                {{ file.mTime|date('d/m/Y') }}
+                            {% else %}
+                                {{ include('@EasyAdmin/label/empty.html.twig') }}
+                            {% endif %}
                         {% endblock %}
                     </td>
-                    <td class="hidden-xs">
+                    <td{% if isDir %} class="d-none d-md-table-cell"{% else %} data-label="{{ 'entities.media.fields.size'|trans|e('html_attr') }}"{% endif %}>
                         {% block file_size %}
-                            {{ fileEntity.HTMLSize }}
+                            {% if fileEntity.HTMLSize %}
+                                {{ fileEntity.HTMLSize }}
+                            {% elseif not isDir %}
+                                {{ include('@EasyAdmin/label/empty.html.twig') }}
+                            {% endif %}
                         {% endblock %}
                     </td>
-                    <td class="hidden-xs">
+                    <td{% if hasDimension %} data-label="{{ 'entities.media.fields.dimension'|trans|e('html_attr') }}"{% else %} class="d-none d-md-table-cell"{% endif %}>
                         {% block file_dimension %}
-                            {{ fileEntity.HTMLDimension }}
+                            {% if fileEntity.HTMLDimension %}
+                                {{ fileEntity.HTMLDimension }}
+                            {% elseif hasDimension %}
+                                {{ include('@EasyAdmin/label/empty.html.twig') }}
+                            {% endif %}
                         {% endblock %}
                     </td>
                     <td class="w-1">
