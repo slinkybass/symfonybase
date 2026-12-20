@@ -69,11 +69,11 @@
                                     <twig:ux:icon class="icon" name="tabler:refresh" />
                                 </button>
                                 {% if canUpload %}
-                                    <span class="btn btn-success fileinput-button" title="{{ 'ui.action.upload'|trans }}" aria-label="{{ 'ui.action.upload'|trans }}">
+                                    <label class="btn btn-success fileinput-button" title="{{ 'ui.action.upload'|trans }}" aria-label="{{ 'ui.action.upload'|trans }}">
                                         <twig:ux:icon class="icon" name="tabler:upload" />
                                         <span class="btn-label d-none d-xl-inline">{{ 'ui.action.upload'|trans }}</span>
                                         <input id="fileupload" type="file" data-url="{{ path('file_manager_upload', fileManager.queryParameters) }}" name="files[]" multiple="" accept="{{ fileManager.configuration.accept is defined ? fileManager.configuration.accept : (fileManager.type ? accept(fileManager.type)) }}">
-                                    </span>
+                                    </label>
                                 {% endif %}
                                 {% if canCreateFolders %}
                                     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addFolder" title="{{ 'entities.media.actions.add_folder'|trans }}" aria-label="{{ 'entities.media.actions.add_folder'|trans }}">

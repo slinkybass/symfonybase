@@ -115,6 +115,17 @@ aside .navbar-brand img {
     align-items: center;
     justify-content: center;
 }
+/* Blueimp sizes the file input from font-size, so it misses the Tabler button box.
+   Absolute % is relative to the padding box; extend by the border so the input matches the button. */
+.fileinput-button.btn input[type="file"] {
+    top: calc(-1 * var(--tblr-btn-border-width, 1px));
+    right: auto;
+    bottom: auto;
+    left: calc(-1 * var(--tblr-btn-border-width, 1px));
+    width: calc(100% + var(--tblr-btn-border-width, 1px) * 2);
+    height: calc(100% + var(--tblr-btn-border-width, 1px) * 2);
+    font-size: 1rem !important;
+}
 
 /* File manager toolbar: keep actions intact and wrap the search group instead of overflowing */
 #dropzone .container-fluid > .row.mb-3.gy-2 > :first-child {
