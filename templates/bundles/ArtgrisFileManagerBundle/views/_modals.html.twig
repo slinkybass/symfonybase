@@ -14,7 +14,11 @@
                         {{ 'ui.action.cancel'|trans }}
                     </button>
                     {{ form_start(formDelete) }}
-                    {{ form_widget(formDelete.DELETE) }}
+                    <button type="submit" id="{{ formDelete.DELETE.vars.id }}" name="{{ formDelete.DELETE.vars.full_name }}" class="btn btn-danger">
+                        <twig:ux:icon class="icon" name="tabler:trash" />
+                        {{ 'ui.action.delete'|trans }}
+                    </button>
+                    {% do formDelete.DELETE.setRendered %}
                     {{ form_end(formDelete) }}
                 </div>
             </div>
@@ -40,7 +44,11 @@
                         <twig:ux:icon class="icon" name="tabler:x" />
                         {{ 'ui.action.cancel'|trans }}
                     </button>
-                    {{ form_widget(formRename.send) }}
+                    <button type="submit" id="{{ formRename.send.vars.id }}" name="{{ formRename.send.vars.full_name }}" class="btn btn-primary">
+                        <twig:ux:icon class="icon" name="tabler:edit" />
+                        {{ 'ui.action.rename'|trans }}
+                    </button>
+                    {% do formRename.send.setRendered %}
                 </div>
                 {{ form_end(formRename) }}
             </div>
@@ -66,7 +74,11 @@
                         <twig:ux:icon class="icon" name="tabler:x" />
                         {{ 'ui.action.cancel'|trans }}
                     </button>
-                    {{ form_widget(form.send) }}
+                    <button type="submit" id="{{ form.send.vars.id }}" name="{{ form.send.vars.full_name }}" class="btn btn-primary">
+                        <twig:ux:icon class="icon" name="tabler:device-floppy" />
+                        {{ 'ui.action.save'|trans }}
+                    </button>
+                    {% do form.send.setRendered %}
                 </div>
                 {{ form_end(form) }}
             </div>
