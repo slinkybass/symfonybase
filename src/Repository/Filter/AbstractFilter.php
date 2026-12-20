@@ -2,6 +2,7 @@
 
 namespace App\Repository\Filter;
 
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\QueryBuilder;
 
@@ -215,6 +216,27 @@ abstract class AbstractFilter implements FilterInterface
     protected function allowedDateOperators(): array
     {
         return $this->allowedNumericOperators();
+    }
+
+    /**
+     * Rebinds date parameters as DATE. Doctrine infers DateTimeImmutable as datetime, which breaks DATE columns.
+     *
+     * Call after applyComparison() on DATE fields only; datetime columns must keep the time component.
+     *
+     * @param \DateTimeImmutable|\DateTimeImmutable[]|null $value
+     */
+    protected function bindDateImmutable(QueryBuilder $qb, string $paramName, \DateTimeImmutable|array|null $value): void
+    {
+        if ($value instanceof \DateTimeImmutable) {
+            $qb->setParameter($paramName, $value, Types::DATE_IMMUTABLE);
+
+            return;
+        }
+
+        if (\is_array($value)) {
+            $qb->setParameter($paramName.'From', $value[0], Types::DATE_IMMUTABLE);
+            $qb->setParameter($paramName.'To', $value[1], Types::DATE_IMMUTABLE);
+        }
     }
 
     /**

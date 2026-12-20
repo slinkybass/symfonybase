@@ -32,5 +32,6 @@ class BirthdateFilter extends AbstractFilter
     {
         $alias = $this->getRootAlias($qb);
         $this->applyComparison($qb, "$alias.birthdate", 'birthdate', $this->resolved, $this->operator);
+        $this->bindDateImmutable($qb, 'birthdate', $this->resolved);
     }
 }
