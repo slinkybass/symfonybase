@@ -11,7 +11,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField as EasyAssociationFie
 use Symfony\Contracts\Translation\TranslatableInterface;
 
 /**
- * User association picker built on `AssociationField`: filters (active/verified), card/badge display, and avatar sizing for Twig templates.
+ * User association picker built on `AssociationField`: filters (active/verified), A–Z order, card/badge display, and avatar sizing for Twig templates.
  */
 class UserField implements FieldInterface
 {
@@ -57,8 +57,17 @@ class UserField implements FieldInterface
         $this->setAvatarSize(self::DEFAULT_AVATAR_SIZE);
         $this->setStackedAvatarSize(self::DEFAULT_STACKED_AVATAR_SIZE);
         $this->setSublabel(self::DEFAULT_SUBLABEL);
+        $this->innerField->setSortProperty('name');
         $this->onlyVerified(self::DEFAULT_ONLY_VERIFIED);
         $this->onlyActive(self::DEFAULT_ONLY_ACTIVE);
+    }
+
+    /** Property used when sorting the index by this association column. */
+    public function setSortProperty(string $property): self
+    {
+        $this->innerField->setSortProperty($property);
+
+        return $this;
     }
 
     /** CRUD controller of the user entity, used for links and autocomplete. */
@@ -81,7 +90,7 @@ class UserField implements FieldInterface
         return $this;
     }
 
-    /** Filter or sort the users. Replaces the active/verified filters from `onlyActive()` and `onlyVerified()`. */
+    /** Filter or sort the users. Replaces the default active/verified filters and A–Z order. */
     public function setQueryBuilder(\Closure $queryBuilderCallable): self
     {
         $this->innerField->setQueryBuilder($queryBuilderCallable);
@@ -175,6 +184,10 @@ class UserField implements FieldInterface
             if ($onlyActive) {
                 (new UserFilter\IsActiveFilter())->apply($qb);
             }
+
+            // Replace any index sort inherited by autocomplete so the picker stays A–Z.
+            $qb->orderBy('entity.name', 'ASC')
+                ->addOrderBy('entity.lastname', 'ASC');
 
             return $qb;
         });

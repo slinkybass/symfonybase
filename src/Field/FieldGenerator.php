@@ -413,7 +413,7 @@ class FieldGenerator extends AbstractType
     }
 
     /**
-     * User association with avatar. By default only active, verified users are listed. Chain `onlyActive(false)` / `onlyVerified(false)` to widen it.
+     * User association with avatar. By default only active, verified users are listed, ordered A–Z. Chain `onlyActive(false)` / `onlyVerified(false)` to widen it.
      *
      * @param string $name Entity property name
      */
