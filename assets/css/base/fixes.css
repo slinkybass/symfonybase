@@ -109,6 +109,13 @@ aside .navbar-brand img {
     }
 }
 
+/* Tabler sets .btn { display: block } in responsive tables, which uncenters icon buttons */
+:is(.table-mobile, .table-mobile-sm, .table-mobile-md, .table-mobile-lg, .table-mobile-xl, .table-mobile-xxl) .btn.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
 /* File manager upload: keep Tabler flex alignment; the plugin sets inline-block */
 .fileinput-button.btn {
     display: inline-flex;
