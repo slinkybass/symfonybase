@@ -251,7 +251,6 @@ entities:
     plural: Media
     actions:
       tree: Folder tree
-      parent: Parent
       delete_current: Delete current folder
       delete_selected: Delete selected files
       add_folder: New folder

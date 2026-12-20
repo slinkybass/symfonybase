@@ -251,7 +251,6 @@ entities:
     plural: Media
     actions:
       tree: Árbol de carpetas
-      parent: Padre
       delete_current: Eliminar la carpeta actual
       delete_selected: Eliminar archivos seleccionados
       add_folder: Nueva carpeta
