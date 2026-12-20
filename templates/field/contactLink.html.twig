@@ -1,0 +1,130 @@
+{# @var ea \EasyCorp\Bundle\EasyAdminBundle\Context\AdminContext #}
+{# @var field \EasyCorp\Bundle\EasyAdminBundle\Dto\FieldDto #}
+{# @var entity \EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto #}
+{% if field.value %}
+    {% set kind = field.customOptions.get(constant('App\\Field\\EmailField::OPTION_CONTACT_LINK_KIND')) %}
+    {% set isUnsafeUrl = kind == constant('App\\Field\\EmailField::CONTACT_LINK_URL')
+        and field.customOptions.get(constant('EasyCorp\\Bundle\\EasyAdminBundle\\Field\\UrlField::OPTION_IS_UNSAFE')) %}
+
+    {% if isUnsafeUrl %}
+        <span class="text-muted">{{ field.value }}</span>
+    {% else %}
+        {% set copyLabel = 'ui.action.copy'|trans %}
+        {% set prettyUrl = field.value|replace({'https://www.': '', 'http://www.': '', 'https://': '', 'http://': ''})|trim('/') %}
+        {% set contactLinks = {
+            (constant('App\\Field\\EmailField::CONTACT_LINK_EMAIL')): {
+                icon: 'tabler:mail',
+                actionIcon: 'tabler:send',
+                actionLabel: 'ui.contact.sendEmail'|trans,
+                href: 'mailto:' ~ field.value|url_encode,
+                displayValue: field.formattedValue,
+                copyValue: field.formattedValue,
+                newTab: false,
+                multiline: false,
+            },
+            (constant('App\\Field\\EmailField::CONTACT_LINK_PHONE')): {
+                icon: 'tabler:phone',
+                actionIcon: 'tabler:phone-outgoing',
+                actionLabel: 'ui.contact.call'|trans,
+                href: 'tel:' ~ field.value|replace({' ': '', '-': '', '(': '', ')': '', '.': ''})|url_encode,
+                displayValue: field.formattedValue,
+                copyValue: field.formattedValue,
+                newTab: false,
+                multiline: false,
+            },
+            (constant('App\\Field\\EmailField::CONTACT_LINK_URL')): {
+                icon: 'tabler:world',
+                actionIcon: 'tabler:external-link',
+                actionLabel: 'ui.action.open'|trans,
+                href: field.value,
+                displayValue: prettyUrl,
+                copyValue: field.value,
+                newTab: true,
+                multiline: false,
+            },
+            (constant('App\\Field\\EmailField::CONTACT_LINK_ADDRESS')): {
+                icon: 'tabler:map-pin',
+                actionIcon: 'tabler:external-link',
+                actionLabel: 'ui.contact.openMaps'|trans,
+                href: 'https://www.google.com/maps/search/?api=1&query=' ~ field.value|replace({"\r\n": ' ', "\n": ' ', "\r": ' '})|trim|url_encode,
+                displayValue: field.value,
+                copyValue: field.value,
+                newTab: true,
+                multiline: true,
+            },
+        } %}
+        {% set link = contactLinks[kind] %}
+        {% set displayValue = link.displayValue %}
+
+        {% if ea().crud.currentAction == 'index' %}
+            <div class="dropup contact-link">
+                <button
+                    type="button"
+                    class="btn btn-sm btn-icon btn-link"
+                    data-bs-toggle="dropdown"
+                    data-bs-auto-close="outside"
+                    aria-expanded="false"
+                    aria-label="{{ displayValue|e('html_attr') }}"
+                >
+                    <twig:ux:icon name="{{ link.icon }}" class="icon icon-sm" />
+                </button>
+                <div class="dropdown-menu contact-link-menu mb-1 p-1">
+                    <div class="d-flex flex-column align-items-center gap-1 px-1 pt-1">
+                        <span class="contact-link-value user-select-all fw-semibold fs-5 text-center text-body{{ link.multiline ? ' contact-link-value-multiline' : ' text-truncate' }}">{{ displayValue }}</span>
+                        <div class="d-flex align-items-center justify-content-center gap-1 w-100 mt-1 pt-1 border-top">
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-icon btn-link"
+                                data-copy-value="{{ link.copyValue|e('html_attr') }}"
+                                data-copy-label="{{ copyLabel|e('html_attr') }}"
+                                data-copied-label="{{ 'ui.contact.copied'|trans|e('html_attr') }}"
+                                title="{{ copyLabel|e('html_attr') }}"
+                                aria-label="{{ copyLabel|e('html_attr') }}"
+                                data-bs-toggle="tooltip"
+                                data-bs-placement="bottom"
+                                data-bs-delay='{"show":300,"hide":0}'
+                            >
+                                <twig:ux:icon name="tabler:copy" class="icon icon-sm" />
+                            </button>
+                            <a
+                                class="btn btn-sm btn-icon btn-link"
+                                href="{{ link.href }}"
+                                {% if link.newTab %}target="_blank" rel="noopener"{% endif %}
+                                title="{{ link.actionLabel|e('html_attr') }}"
+                                aria-label="{{ link.actionLabel|e('html_attr') }}"
+                                data-bs-toggle="tooltip"
+                                data-bs-placement="bottom"
+                                data-bs-delay='{"show":300,"hide":0}'
+                            >
+                                <twig:ux:icon name="{{ link.actionIcon }}" class="icon icon-sm" />
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% elseif kind == constant('App\\Field\\EmailField::CONTACT_LINK_ADDRESS') %}
+            {% set mapQuery = field.value|replace({"\r\n": ' ', "\n": ' ', "\r": ' '})|trim %}
+            {% set showMap = field.customOptions.get(constant('App\\Field\\EmailField::OPTION_SHOW_MAP')) %}
+            {% set mapZoom = field.customOptions.get(constant('App\\Field\\EmailField::OPTION_MAP_ZOOM')) ?? constant('App\\Field\\EmailField::DEFAULT_MAP_ZOOM') %}
+            {% set mapType = field.customOptions.get(constant('App\\Field\\EmailField::OPTION_MAP_TYPE')) ?? constant('App\\Field\\EmailField::DEFAULT_MAP_TYPE') %}
+            {% set mapHeight = field.customOptions.get(constant('App\\Field\\EmailField::OPTION_MAP_HEIGHT')) %}
+            {% set mapLanguage = app.request.locale|default('es')|slice(0, 2)|lower %}
+            {{ displayValue|nl2br }}
+            {% if showMap is not same as(false) and mapQuery %}
+                {% set mapSrc = 'https://maps.google.com/maps?q=' ~ mapQuery|url_encode ~ '&z=' ~ mapZoom ~ '&t=' ~ (mapType == constant('App\\Field\\EmailField::MAP_TYPE_SATELLITE') ? 'k' : 'm') ~ '&hl=' ~ mapLanguage|url_encode ~ '&output=embed' %}
+                <div class="contact-link-map mt-2 rounded overflow-hidden"{% if mapHeight %} style="height: {{ mapHeight|e('html_attr') }}"{% endif %}>
+                    <iframe
+                        src="{{ mapSrc }}"
+                        title="{{ 'ui.contact.map'|trans }}"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                    ></iframe>
+                </div>
+            {% endif %}
+        {% else %}
+            <a href="{{ link.href }}"{% if link.newTab %} target="_blank" rel="noopener"{% endif %}>{{ displayValue|nl2br }}</a>
+        {% endif %}
+    {% endif %}
+{% else %}
+    {{ include(ea().templatePath('label/empty')) }}
+{% endif %}

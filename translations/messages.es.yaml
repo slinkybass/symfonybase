@@ -49,6 +49,12 @@ ui:
     unlock: Desbloquear
     help: Ayuda
     signature: Firma
+  contact:
+    sendEmail: Escribir
+    call: Llamar
+    openMaps: Ver en el mapa
+    map: Mapa
+    copied: Copiado
   state:
     empty: Vacío
     none: Ninguno

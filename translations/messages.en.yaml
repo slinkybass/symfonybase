@@ -49,6 +49,12 @@ ui:
     unlock: Unlock
     help: Help
     signature: Signature
+  contact:
+    sendEmail: Write
+    call: Call
+    openMaps: Open in maps
+    map: Map
+    copied: Copied
   state:
     empty: Empty
     none: None

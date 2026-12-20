@@ -73,7 +73,7 @@ class FieldGenerator extends AbstractType
     }
 
     /**
-     * Single-line plain text.
+     * Single-line plain text. Chain `asContactLink()` with an explicit kind (`address`, `email`, `phone` or `url`) for the compact index UI. Address maps accept `setMapZoom()`, `setMapType()`, `setShowMap()` and `setMapHeight()`.
      *
      * @param string $name Entity property name
      */
@@ -83,7 +83,7 @@ class FieldGenerator extends AbstractType
     }
 
     /**
-     * Single-line text forced through an IMask pattern (phone, IBAN, custom). Chain `setPattern()` or `setMaskType()`.
+     * Single-line text forced through an IMask pattern (phone, IBAN, custom). Chain `setPattern()` or `setMaskType()`. For a phone on index, chain `asContactLink('phone')`.
      *
      * @param string $name Entity property name
      */
@@ -113,7 +113,7 @@ class FieldGenerator extends AbstractType
     }
 
     /**
-     * Multi-line plain text. The textarea grows with the content up to a max height (`setMaxHeight()`).
+     * Multi-line plain text. The textarea grows with the content up to a max height (`setMaxHeight()`). For an address on index, chain `asContactLink('address')`. Address maps accept `setMapZoom()`, `setMapType()`, `setShowMap()` and `setMapHeight()`.
      *
      * @param string $name Entity property name
      */
@@ -183,7 +183,7 @@ class FieldGenerator extends AbstractType
     }
 
     /**
-     * Email address, with the email form type and validation.
+     * Email address, with the email form type and validation. Chain `asContactLink()` for the compact index UI.
      *
      * @param string $name Entity property name
      */
@@ -193,7 +193,7 @@ class FieldGenerator extends AbstractType
     }
 
     /**
-     * Telephone number (`tel` input). For a strict digit pattern, use `mask()`.
+     * Telephone number (`tel` input). For a strict digit pattern, use `mask()`. Chain `asContactLink()` for the compact index UI.
      *
      * @param string $name Entity property name
      */
@@ -203,7 +203,7 @@ class FieldGenerator extends AbstractType
     }
 
     /**
-     * URL, with the URL form type. Chain `setDefaultProtocol()` to prepend a scheme when the value has none.
+     * URL, with the URL form type. Chain `setDefaultProtocol()` to prepend a scheme when the value has none. Chain `asContactLink()` for the compact index UI.
      *
      * @param string $name Entity property name
      */
