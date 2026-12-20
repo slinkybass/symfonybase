@@ -95,9 +95,11 @@ class UserCrudController extends AbstractCrudController
             ->setColumns(3);
         $email = FieldGenerator::email('email')
             ->setLabel($this->transEntityField('email'))
+            ->asContactLink()
             ->setColumns(4);
         $phone = FieldGenerator::phone('phone')
             ->setLabel($this->transEntityField('phone'))
+            ->asContactLink()
             ->setColumns(3);
         $birthdate = FieldGenerator::date('birthdate')
             ->setLabel($this->transEntityField('birthdate'))
