@@ -102,7 +102,7 @@ aside .navbar-brand img {
 }
 
 /* Align responsive tables */
-@media (max-width: 767px) {
+@media (max-width: 767.98px) {
     .table-mobile-md td {
         width: auto !important;
         text-align: start !important;
