@@ -18,6 +18,12 @@ These wrappers are used both from EasyAdmin CRUD controllers and from plain Symf
 - Form-type / HTML attribute helpers: `isMapped`, `isRequired`, `isDisabled`, `isReadonly`, `setData`, `setPlaceholder`, `setMaxLength`, `setMinLength`, `isHtml`, `isSanitized`.
 - `displayIf(bool)` — translates a visibility flag into `setPermission(VirtualPermission::allowed(...))`. Used everywhere in CRUD controllers to hide entire fields conditionally.
 
+## `ContactLinkFieldTrait`
+
+`src/Field/Trait/ContactLinkFieldTrait.php`. Opt-in compact UI for email, phone, URL and address values. Chain `asContactLink()` (or pass an explicit kind). Index shows an icon dropdown with copy and a primary action (`mailto:`, `tel:`, URL, Google Maps). Detail keeps a text link, except address, which can embed a Google map (`setMapZoom()`, `setMapType()`, `setShowMap()`, `setMapHeight()`). Forms are unchanged.
+
+`EmailField` / `TelephoneField` / `UrlField` default to their kind. `TextField` requires an explicit kind. `MaskField` accepts `phone`. `TextareaField` accepts `address`. Copy, action and map labels live under `ui.contact.*`.
+
 ## `FieldGenerator`
 
 `src/Field/FieldGenerator.php`. Static factories for every wrapper. Use these directly in CRUDs and forms instead of instantiating field classes:
@@ -41,19 +47,19 @@ All classes live under `App\Field`. Each one wraps the matching EasyAdmin type (
 | ------------------------------------------------------------- | ----------------------------------------- | --------------------------------------------------------------------------------- |
 | `Field`                                                       | `Field`                                   | Generic delegate.                                                                 |
 | `IdField`                                                     | `IdField`                                 | —                                                                                 |
-| `TextField`                                                   | `TextField`                               | —                                                                                 |
-| `MaskField`                                                   | `TextField`                               | IMask integration via `form-type-mask` asset.                                     |
+| `TextField`                                                   | `TextField`                               | `asContactLink($kind)` for email, phone, URL or address.                          |
+| `MaskField`                                                   | `TextField`                               | IMask integration via `form-type-mask` asset; `asContactLink('phone')`.           |
 | `HiddenField`                                                 | `TextField`                               | —                                                                                 |
 | `SlugField`                                                   | `SlugField`                               | Slug plugin asset; `setTarget()` for source field; `setConfirmText()`.            |
-| `TextareaField`                                               | `TextareaField`                           | —                                                                                 |
+| `TextareaField`                                               | `TextareaField`                           | Autogrow; `asContactLink('address')` with optional map on detail.                 |
 | `TextEditorField`                                             | `TextEditorField`                         | TinyMCE asset.                                                                    |
 | `CodeEditorField`                                             | `CodeEditorField`                         | Ace; rich theme/language constants exposed.                                       |
 | `ChoiceField`                                                 | `ChoiceField`                             | TomSelect-compatible.                                                             |
 | `EnumField`                                                   | `ChoiceField`                             | Backed-enum aware (used with `App\Entity\Enum\UserGender`).                       |
 | `BooleanField`                                                | `BooleanField`                            | `isSwitch`, `isHiddenOnTrue/False`, `isChecked`.                                  |
-| `EmailField`                                                  | `EmailField`                              | —                                                                                 |
-| `TelephoneField`                                              | `TelephoneField`                          | —                                                                                 |
-| `UrlField`                                                    | `UrlField`                                | —                                                                                 |
+| `EmailField`                                                  | `EmailField`                              | `asContactLink()` compact index UI.                                               |
+| `TelephoneField`                                              | `TelephoneField`                          | `asContactLink()` compact index UI.                                               |
+| `UrlField`                                                    | `UrlField`                                | `asContactLink()` compact index UI.                                               |
 | `DateField`                                                   | `DateField`                               | Flatpickr integration.                                                            |
 | `DateTimeField`                                               | `DateTimeField`                           | Flatpickr.                                                                        |
 | `TimeField`                                                   | `TimeField`                               | —                                                                                 |
@@ -89,5 +95,6 @@ Custom field templates are stored in `templates/field/`:
 - `media.html.twig`, `file.html.twig`
 - `dateMultiple.html.twig`, `datetimeMultiple.html.twig`
 - `dateAgo.html.twig`, `age.html.twig`
+- `contactLink.html.twig`
 
 EasyAdmin form theme overrides (used by `MediaField`, `SignatureField`, `PasswordField`...) live under `templates/bundles/EasyAdminBundle/crud/form_theme.html.twig`.

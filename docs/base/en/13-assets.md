@@ -53,6 +53,7 @@ assets/
     ├── base/                       # Platform features (not product JS)
     │   ├── artgris-manager.js
     │   ├── color-scheme.js
+    │   ├── contact-link.js
     │   └── settings-form.js
     ├── fields/                     # EasyAdmin field plugins
     │   ├── form-type-*.js          # Per-field entrypoints (importmap + App\Field\*)
@@ -91,7 +92,7 @@ The structure mirrors what `assets/js/app.js`, `assets/js/admin.js` and `assets/
 
 - Entry points (`app/admin/public.js`) stay thin: import vendor libs + global CSS, then run `App` / `Admin` / `Public` setup methods inside `DOMContentLoaded`. They expose the page object on `window` so EasyAdmin templates can call into them.
 - Modules under `assets/js/shell/` keep the entrypoint DOM logic (named exports such as `App.createAutoCompleteFields`, `Admin.createSearchHighlight`).
-- Platform features under `assets/js/base/` are registered as their own importmap entries when they need to be loaded from Twig/CRUD (`artgris-manager`, `settings-form`) or as part of the global shell (`color-scheme`).
+- Platform features under `assets/js/base/` are registered as their own importmap entries when they need to be loaded from Twig/CRUD (`artgris-manager`, `settings-form`) or as part of the global shell (`color-scheme`). `contact-link.js` is imported by the `admin` entrypoint for the compact contact-link dropdowns.
 - `form-type-*` plugins under `assets/js/fields/` follow the `data-<plugin>-field` pattern and are registered from `App\Field\*`. General helpers live in `fields/helpers/` (e.g. autocomplete, hierarchy-fields) and are imported from the `app` entrypoint, not as per-field importmap entries.
 - Product JS for a clone goes in `assets/js/project/{app,admin,public}.js` (empty stubs in the starter, imported by the matching entrypoints).
 
