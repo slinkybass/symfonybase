@@ -14,6 +14,7 @@ On a **clone**, put product work under `**/project/**` (assets JS/CSS, templates
 `docs/project/`, `AGENTS.project.md`, `.cursor/rules/project.mdc`). Leave
 platform paths alone except deliberate glue (root `README.md`, thin root
 `AGENTS.md` / `CLAUDE.md`, `DashboardController`, public home, `.env*`).
+Root `VERSION` is the base commit count; clones inherit it on merge and must not edit it.
 
 ## Stack already present — do not re-ask
 

@@ -1,0 +1,58 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * Writes VERSION to the upcoming base commit count. No-op on clones.
+ *
+ * Marker: symfonybase-base-version
+ */
+declare(strict_types=1);
+
+$root = trim((string) shell_exec('git rev-parse --show-toplevel 2>/dev/null'));
+if ('' === $root || !is_dir($root)) {
+    exit(0);
+}
+
+$origin = trim((string) shell_exec('git remote get-url origin 2>/dev/null'));
+if (!str_contains($origin, 'symfonybase')) {
+    exit(0);
+}
+
+$gitDir = trim((string) shell_exec('git rev-parse --git-dir 2>/dev/null'));
+if ('' === $gitDir) {
+    exit(0);
+}
+if (!str_starts_with($gitDir, '/')) {
+    $gitDir = $root.'/'.$gitDir;
+}
+
+$headExists = 0 === execStatus('git rev-parse -q --verify HEAD');
+$reflog = getenv('GIT_REFLOG_ACTION') ?: '';
+
+if (!$headExists) {
+    $next = 1;
+} elseif (str_contains($reflog, 'amend')) {
+    $next = (int) trim((string) shell_exec('git rev-list --count HEAD'));
+} elseif (is_file($gitDir.'/MERGE_HEAD')) {
+    $headCount = (int) trim((string) shell_exec('git rev-list --count HEAD'));
+    $extra = (int) trim((string) shell_exec('git rev-list --count HEAD..MERGE_HEAD'));
+    $next = $headCount + $extra + 1;
+} else {
+    $next = (int) trim((string) shell_exec('git rev-list --count HEAD')) + 1;
+}
+
+$file = $root.'/VERSION';
+$current = is_readable($file) ? trim((string) file_get_contents($file)) : '';
+$written = (string) $next;
+if ($current !== $written) {
+    file_put_contents($file, $written."\n");
+}
+passthru('git add -- VERSION', $addStatus);
+exit(0 === $addStatus ? 0 : 1);
+
+function execStatus(string $command): int
+{
+    exec($command.' >/dev/null 2>&1', $_, $status);
+
+    return $status;
+}

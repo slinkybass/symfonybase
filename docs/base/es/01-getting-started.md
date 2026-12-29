@@ -57,6 +57,7 @@ Al construir una app sobre un clon (y traer actualizaciones de la base por merge
 - Trata el resto de la plataforma como de solo lectura salvo goma deliberada: `README.md` de raíz (cara del producto), `AGENTS.md` / `CLAUDE.md` finos de raíz, `DashboardController` (menú), home pública, `.env*`.
 - Overview del starter: [`docs/base/`](../README.es.md). Docs técnicas: `docs/base/en/` / `docs/base/es/`. Guía de agente de plataforma: `AGENTS.base.md` / `.cursor/rules/base.mdc`. No pongas docs ni reglas de IA de producto ahí.
 - Añade entidades/repos de dominio como archivos nuevos; evita reformatear ficheros de plataforma en la rama de producto.
+- El `VERSION` de raíz es el recuento de commits de la base; el clon lo hereda al mergear y no debe editarlo. Compáralo con el repo de la base para saber si toca actualizar.
 
 Detalle de ownership: rules del repo (`.cursor/rules/base.mdc`) y [assets](13-assets.md).
 

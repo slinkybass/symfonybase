@@ -1,279 +1,280 @@
 app:
-  flash:
-    success: Los cambios se han guardado correctamente.
-    error: Ha ocurrido un error.
-    created: El elemento se ha creado correctamente.
-    updated: El elemento se ha actualizado correctamente.
-    deleted: El elemento se ha eliminado correctamente.
-    confirm_delete: ¿Seguro que quieres eliminar este elemento? Esta acción no se puede deshacer.
-  auth:
-    userDeactivated: Tu cuenta está desactivada.
-    userUnverified: Tu cuenta de email no está confirmada. Revisa tu bandeja de entrada y haz clic en el enlace que te hemos enviado.
-    resetPasswordRequestSent: Te hemos enviado un email con un enlace para restablecer tu contraseña. Si no lo recibes, revisa la carpeta de spam.
-    resetPasswordDone: La contraseña se ha cambiado correctamente. Ya puedes iniciar sesión.
-    verifySent: Te hemos enviado un email con un enlace para verificar tu dirección. Si no lo recibes, revisa la carpeta de spam.
-    verifyDone: El email se ha confirmado correctamente. Ya puedes iniciar sesión.
-    registerMissingDefaultRole: El registro no está disponible en este momento. Contacta con el administrador.
-    emailSendFailed: No se ha podido enviar el email. Inténtalo de nuevo más tarde o contacta con el administrador.
+    flash:
+        success: Los cambios se han guardado correctamente.
+        error: Ha ocurrido un error.
+        created: El elemento se ha creado correctamente.
+        updated: El elemento se ha actualizado correctamente.
+        deleted: El elemento se ha eliminado correctamente.
+        confirm_delete: ¿Seguro que quieres eliminar este elemento? Esta acción no se puede deshacer.
+    auth:
+        userDeactivated: Tu cuenta está desactivada.
+        userUnverified: Tu cuenta de email no está confirmada. Revisa tu bandeja de entrada y haz clic en el enlace que te hemos enviado.
+        resetPasswordRequestSent: Te hemos enviado un email con un enlace para restablecer tu contraseña. Si no lo recibes, revisa la carpeta de spam.
+        resetPasswordDone: La contraseña se ha cambiado correctamente. Ya puedes iniciar sesión.
+        verifySent: Te hemos enviado un email con un enlace para verificar tu dirección. Si no lo recibes, revisa la carpeta de spam.
+        verifyDone: El email se ha confirmado correctamente. Ya puedes iniciar sesión.
+        registerMissingDefaultRole: El registro no está disponible en este momento. Contacta con el administrador.
+        emailSendFailed: No se ha podido enviar el email. Inténtalo de nuevo más tarde o contacta con el administrador.
 ui:
-  action:
-    save: Guardar
-    cancel: Cancelar
-    close: Cerrar
-    delete: Borrar
-    edit: Editar
-    new: Nuevo
-    back: Volver
-    continue: Continuar
-    confirm: Confirmar
-    search: Buscar
-    download: Descargar
-    upload: Subir
-    choose_file: Seleccionar archivo
-    add: Añadir
-    remove: Quitar
-    send: Enviar
-    open: Abrir
-    copy: Copiar
-    refresh: Actualizar
-    select_all: Seleccionar todo
-    rename: Renombrar
-    clear: Borrar
-    undo: Deshacer
-    move_up: Subir
-    move_down: Bajar
-    generate_password: Generar contraseña
-    show_password: Mostrar contraseña
-    hide_password: Ocultar contraseña
-    lock: Bloquear
-    unlock: Desbloquear
-    help: Ayuda
-    signature: Firma
-  contact:
-    sendEmail: Escribir
-    call: Llamar
-    openMaps: Ver en el mapa
-    map: Mapa
-    copied: Copiado
-  state:
-    empty: Vacío
-    none: Ninguno
-    loading: Cargando…
-    no_results: No se han encontrado resultados
-    required: Obligatorio
-    optional: Opcional
-    yes: Sí
-    no: No
-  nav:
-    home: Inicio
-    more: Más
-    less: Menos
-    all: Todos
-    actions: Acciones
-    toggle: Alternar navegación
-    language: Idioma
-  session:
-    anonymous: Usuario anónimo
-    sign_out: Cerrar sesión
-    exit_impersonation: Terminar impersonación
-  appearance:
-    label: Aspecto
-    light: Claro
-    dark: Oscuro
-  login:
-    sign_in: Iniciar sesión
-    username: Nombre de usuario
-    password: Contraseña
-    forgot_password: ¿Olvidaste tu contraseña?
-    remember_me: Recuérdame
+    action:
+        save: Guardar
+        cancel: Cancelar
+        close: Cerrar
+        delete: Borrar
+        edit: Editar
+        new: Nuevo
+        back: Volver
+        continue: Continuar
+        confirm: Confirmar
+        search: Buscar
+        download: Descargar
+        upload: Subir
+        choose_file: Seleccionar archivo
+        add: Añadir
+        remove: Quitar
+        send: Enviar
+        open: Abrir
+        copy: Copiar
+        refresh: Actualizar
+        select_all: Seleccionar todo
+        rename: Renombrar
+        clear: Borrar
+        undo: Deshacer
+        move_up: Subir
+        move_down: Bajar
+        generate_password: Generar contraseña
+        show_password: Mostrar contraseña
+        hide_password: Ocultar contraseña
+        lock: Bloquear
+        unlock: Desbloquear
+        help: Ayuda
+        signature: Firma
+    contact:
+        sendEmail: Escribir
+        call: Llamar
+        openMaps: Ver en el mapa
+        map: Mapa
+        copied: Copiado
+    state:
+        empty: Vacío
+        none: Ninguno
+        loading: Cargando…
+        no_results: No se han encontrado resultados
+        required: Obligatorio
+        optional: Opcional
+        yes: Sí
+        no: No
+    nav:
+        home: Inicio
+        more: Más
+        less: Menos
+        all: Todos
+        actions: Acciones
+        toggle: Alternar navegación
+        language: Idioma
+        base_version: "v%version%"
+    session:
+        anonymous: Usuario anónimo
+        sign_out: Cerrar sesión
+        exit_impersonation: Terminar impersonación
+    appearance:
+        label: Aspecto
+        light: Claro
+        dark: Oscuro
+    login:
+        sign_in: Iniciar sesión
+        username: Nombre de usuario
+        password: Contraseña
+        forgot_password: ¿Olvidaste tu contraseña?
+        remember_me: Recuérdame
 admin:
-  home:
-    title: Inicio
-    hello: ¡Bienvenido,
-  profile:
-    title: Mi perfil
+    home:
+        title: Inicio
+        hello: ¡Bienvenido,
+    profile:
+        title: Mi perfil
 public:
-  home:
-    title: Inicio
-  privacy:
-    title: Política de privacidad
-  cookies:
-    title: Política de cookies
-    bannerText: Usamos cookies propias y de terceros. Puedes aceptarlas, rechazarlas o configurarlas.
-    learnMore: Más información
-    acceptAll: Aceptar todas
-    reject: Rechazar
-    configure: Configurar
-    settingsTitle: Configurar cookies
-    categories:
-      essential:
-        label: Esenciales
-        help: Necesarias para el funcionamiento del sitio (seguridad, sesión, consentimiento y tema de interfaz). Siempre activas.
-      preferences:
-        label: Preferencias
-        help: Guardan opciones adicionales de personalización que no son imprescindibles para usar el sitio.
-      analytics:
-        label: Análisis
-        help: Permiten medir el uso del sitio de forma agregada para mejorar el servicio.
-      marketing:
-        label: Marketing
-        help: Permiten personalizar contenidos o publicidad según tu actividad.
-  profile:
-    title: Mi perfil
-    password: Cambiar contraseña
-    passwordIntro: Introduce tu contraseña actual y elige una nueva.
-    currentPassword: Contraseña actual
-    delete: Cerrar cuenta
-    deleteIntro: Tu cuenta se desactivará y se cerrará la sesión. No podrás volver a entrar con este usuario.
-    deleteBtn: Cerrar mi cuenta
-  login:
-    register: ¿Aún no tienes cuenta?
-    registerLink: Regístrate
-  reset:
-    title: Recuperar contraseña
-    resetText: Introduce tu email y te enviaremos un correo con un enlace para recuperarla.
-    resetBtn: Enviar correo de recuperación
-    tokenText: Introduce tu nueva contraseña. Tras restaurarla, podrás iniciar sesión de nuevo con ella.
-    tokenBtn: Restaurar contraseña
-  register:
-    title: Registro
-    registerText: Te enviaremos un correo con un enlace para confirmar tu dirección de email.
-    registerBtn: Registrarse
-    acceptTerms: Acepto los términos de uso y privacidad
-    acceptTermsUrl: Acepto los <a href="%url%" target="_blank">términos de uso y privacidad</a>
+    home:
+        title: Inicio
+    privacy:
+        title: Política de privacidad
+    cookies:
+        title: Política de cookies
+        bannerText: Usamos cookies propias y de terceros. Puedes aceptarlas, rechazarlas o configurarlas.
+        learnMore: Más información
+        acceptAll: Aceptar todas
+        reject: Rechazar
+        configure: Configurar
+        settingsTitle: Configurar cookies
+        categories:
+            essential:
+                label: Esenciales
+                help: Necesarias para el funcionamiento del sitio (seguridad, sesión, consentimiento y tema de interfaz). Siempre activas.
+            preferences:
+                label: Preferencias
+                help: Guardan opciones adicionales de personalización que no son imprescindibles para usar el sitio.
+            analytics:
+                label: Análisis
+                help: Permiten medir el uso del sitio de forma agregada para mejorar el servicio.
+            marketing:
+                label: Marketing
+                help: Permiten personalizar contenidos o publicidad según tu actividad.
+    profile:
+        title: Mi perfil
+        password: Cambiar contraseña
+        passwordIntro: Introduce tu contraseña actual y elige una nueva.
+        currentPassword: Contraseña actual
+        delete: Cerrar cuenta
+        deleteIntro: Tu cuenta se desactivará y se cerrará la sesión. No podrás volver a entrar con este usuario.
+        deleteBtn: Cerrar mi cuenta
+    login:
+        register: ¿Aún no tienes cuenta?
+        registerLink: Regístrate
+    reset:
+        title: Recuperar contraseña
+        resetText: Introduce tu email y te enviaremos un correo con un enlace para recuperarla.
+        resetBtn: Enviar correo de recuperación
+        tokenText: Introduce tu nueva contraseña. Tras restaurarla, podrás iniciar sesión de nuevo con ella.
+        tokenBtn: Restaurar contraseña
+    register:
+        title: Registro
+        registerText: Te enviaremos un correo con un enlace para confirmar tu dirección de email.
+        registerBtn: Registrarse
+        acceptTerms: Acepto los términos de uso y privacidad
+        acceptTermsUrl: Acepto los <a href="%url%" target="_blank">términos de uso y privacidad</a>
 email:
-  verify_email:
-    subject: Confirmación de dirección de email
-    body: '<p>Confirma tu dirección de email haciendo clic en el siguiente enlace.</p><p><a href="{{ url }}" target="_blank">Confirmar mi dirección de correo</a></p><p>Este enlace caducará aproximadamente en {{ expiresIn }}.</p>'
-  reset_password:
-    subject: Solicitud de recuperación de contraseña
-    body: '<p>Has recibido este email porque has solicitado la recuperación de tu contraseña.</p><p><a href="{{ url }}" target="_blank">Recuperar contraseña</a></p><p>Este enlace caducará aproximadamente en {{ expiresIn }}.</p>'
-  user_welcome:
-    subject: Nueva cuenta creada
-    body: '<p>Hola {{ name }},</p><p>Se ha creado una cuenta para ti con el email <strong>{{ email }}</strong>.</p><p>Puedes iniciar sesión aquí:</p><p><a href="{{ url }}" target="_blank">Acceder</a></p>'
-  variables:
-    url: Enlace
-    expiresIn: Tiempo de caducidad
-    name: Nombre
-    email: Email
+    verify_email:
+        subject: Confirmación de dirección de email
+        body: '<p>Confirma tu dirección de email haciendo clic en el siguiente enlace.</p><p><a href="{{ url }}" target="_blank">Confirmar mi dirección de correo</a></p><p>Este enlace caducará aproximadamente en {{ expiresIn }}.</p>'
+    reset_password:
+        subject: Solicitud de recuperación de contraseña
+        body: '<p>Has recibido este email porque has solicitado la recuperación de tu contraseña.</p><p><a href="{{ url }}" target="_blank">Recuperar contraseña</a></p><p>Este enlace caducará aproximadamente en {{ expiresIn }}.</p>'
+    user_welcome:
+        subject: Nueva cuenta creada
+        body: '<p>Hola {{ name }},</p><p>Se ha creado una cuenta para ti con el email <strong>{{ email }}</strong>.</p><p>Puedes iniciar sesión aquí:</p><p><a href="{{ url }}" target="_blank">Acceder</a></p>'
+    variables:
+        url: Enlace
+        expiresIn: Tiempo de caducidad
+        name: Nombre
+        email: Email
 entities:
-  demoEntity:
-    singular: Demo
-    plural: Demo
-  config:
-    singular: Configuración
-    plural: Configuración
-    sections:
-      data: Datos de la aplicación
-      privacy: Datos de RGPD
-    fields:
-      enablePublic: Habilitar zona pública
-      enableResetPassword: Habilitar restablecimiento de contraseña
-      enableRegister: Habilitar registro de usuarios
-      roleDefaultRegister: Rol por defecto para el registro
-      enableProfileAvatar: Permitir avatar en el perfil público
-      enableCookies: Habilitar cookies
-  settings:
-    singular: Ajustes
-    plural: Ajustes
-    sections:
-      data: Datos de la aplicación
-      privacy: Datos de RGPD
-    fields:
-      appName: Nombre
-      appColor: Color principal
-      appLogo: Logo
-      appFavicon: Icono
-      appDescription: Descripción
-      appTimezone: Zona horaria
-      senderEmail: Email que enviará los correos electrónicos
-      privacyText: Texto de política y privacidad
-      cookiesText: Texto de política de cookies
-  admin:
-    singular: Administrador
-    plural: Administradores
-    actions:
-      impersonate: Impersonar
-  user:
-    singular: Usuario
-    plural: Usuarios
-    sections:
-      data: Datos de usuario
-      security: Seguridad
-    actions:
-      impersonate: Impersonar
-    fields:
-      email: Email
-      password: Contraseña
-      repeatPassword: Repetir contraseña
-      name: Nombre
-      lastname: Apellidos
-      birthdate: Fecha de nacimiento
-      gender: Género
-      genders:
-        male: Masculino
-        female: Femenino
-        nonbinary: No binario
-      phone: Teléfono
-      avatar: Avatar
-      active: Activo
-      inactive: Inactivo
-      verified: Verificado
-      createdAt: Fecha de alta
-      sendWelcomeEmail: Enviar email de bienvenida
-  role:
-    singular: Rol
-    plural: Roles
-    sections:
-      data: Datos de rol
-      permissions: Permisos
-    fields:
-      name: Nombre ID
-      displayName: Nombre
-      isAdmin: ¿Es administrador?
-      permissions: Permisos
-      permission: Permiso
-    permissions:
-      media: Media
-      media_tree: Árbol de carpetas
-      media_upload: Subir archivos
-      media_edit: Editar archivos
-      media_folders: Crear carpetas
-  emailTemplate:
-    singular: Plantilla de email
-    plural: Plantillas de emails
-    singularLayout: Plantilla base
-    pluralLayout: Plantillas base
-    sections:
-      data: Datos de la plantilla
-    fields:
-      code: ID
-      locale: Idioma
-      subject: Asunto
-      name: Nombre
-      body: Contenido
-  media:
-    singular: Media
-    plural: Media
-    actions:
-      tree: Árbol de carpetas
-      delete_current: Eliminar la carpeta actual
-      delete_selected: Eliminar archivos seleccionados
-      add_folder: Nueva carpeta
-      crop: Recortar
-      rotate_left: Girar a la izquierda
-      rotate_right: Girar a la derecha
-      flip_horizontal: Voltear horizontalmente
-      flip_vertical: Voltear verticalmente
-      view_list: Vista de lista
-      view_thumbnail: Vista de miniaturas
-    fields:
-      name: Nombre
-      date: Fecha
-      size: Tamaño
-      dimension: Dimensión
-      x: X
-      y: Y
-      width: Ancho
-      height: Alto
-      ratio: Ratio
+    demoEntity:
+        singular: Demo
+        plural: Demo
+    config:
+        singular: Configuración
+        plural: Configuración
+        sections:
+            data: Datos de la aplicación
+            privacy: Datos de RGPD
+        fields:
+            enablePublic: Habilitar zona pública
+            enableResetPassword: Habilitar restablecimiento de contraseña
+            enableRegister: Habilitar registro de usuarios
+            roleDefaultRegister: Rol por defecto para el registro
+            enableProfileAvatar: Permitir avatar en el perfil público
+            enableCookies: Habilitar cookies
+    settings:
+        singular: Ajustes
+        plural: Ajustes
+        sections:
+            data: Datos de la aplicación
+            privacy: Datos de RGPD
+        fields:
+            appName: Nombre
+            appColor: Color principal
+            appLogo: Logo
+            appFavicon: Icono
+            appDescription: Descripción
+            appTimezone: Zona horaria
+            senderEmail: Email que enviará los correos electrónicos
+            privacyText: Texto de política y privacidad
+            cookiesText: Texto de política de cookies
+    admin:
+        singular: Administrador
+        plural: Administradores
+        actions:
+            impersonate: Impersonar
+    user:
+        singular: Usuario
+        plural: Usuarios
+        sections:
+            data: Datos de usuario
+            security: Seguridad
+        actions:
+            impersonate: Impersonar
+        fields:
+            email: Email
+            password: Contraseña
+            repeatPassword: Repetir contraseña
+            name: Nombre
+            lastname: Apellidos
+            birthdate: Fecha de nacimiento
+            gender: Género
+            genders:
+                male: Masculino
+                female: Femenino
+                nonbinary: No binario
+            phone: Teléfono
+            avatar: Avatar
+            active: Activo
+            inactive: Inactivo
+            verified: Verificado
+            createdAt: Fecha de alta
+            sendWelcomeEmail: Enviar email de bienvenida
+    role:
+        singular: Rol
+        plural: Roles
+        sections:
+            data: Datos de rol
+            permissions: Permisos
+        fields:
+            name: Nombre ID
+            displayName: Nombre
+            isAdmin: ¿Es administrador?
+            permissions: Permisos
+            permission: Permiso
+        permissions:
+            media: Media
+            media_tree: Árbol de carpetas
+            media_upload: Subir archivos
+            media_edit: Editar archivos
+            media_folders: Crear carpetas
+    emailTemplate:
+        singular: Plantilla de email
+        plural: Plantillas de emails
+        singularLayout: Plantilla base
+        pluralLayout: Plantillas base
+        sections:
+            data: Datos de la plantilla
+        fields:
+            code: ID
+            locale: Idioma
+            subject: Asunto
+            name: Nombre
+            body: Contenido
+    media:
+        singular: Media
+        plural: Media
+        actions:
+            tree: Árbol de carpetas
+            delete_current: Eliminar la carpeta actual
+            delete_selected: Eliminar archivos seleccionados
+            add_folder: Nueva carpeta
+            crop: Recortar
+            rotate_left: Girar a la izquierda
+            rotate_right: Girar a la derecha
+            flip_horizontal: Voltear horizontalmente
+            flip_vertical: Voltear verticalmente
+            view_list: Vista de lista
+            view_thumbnail: Vista de miniaturas
+        fields:
+            name: Nombre
+            date: Fecha
+            size: Tamaño
+            dimension: Dimensión
+            x: X
+            y: Y
+            width: Ancho
+            height: Alto
+            ratio: Ratio

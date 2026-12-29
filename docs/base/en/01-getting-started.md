@@ -57,6 +57,7 @@ When building an app on a clone (and merging base updates):
 - Treat the rest of the platform as read-only except deliberate glue: root `README.md` (product face), thin root `AGENTS.md` / `CLAUDE.md`, `DashboardController` (menu), public home, `.env*`.
 - Starter overview: [`docs/base/`](../README.md). Technical platform docs: `docs/base/en/` / `docs/base/es/`. Platform agent guide: `AGENTS.base.md` / `.cursor/rules/base.mdc`. Do not put product docs or product AI rules under those paths.
 - Add domain entities/repos as new files; avoid reformatting platform files on the product branch.
+- Root `VERSION` is the base commit count; clones inherit it on merge and must not edit it. Compare it with the base repo to see if an update is due.
 
 Ownership detail: repo rules (`.cursor/rules/base.mdc`) and [assets](13-assets.md).
 

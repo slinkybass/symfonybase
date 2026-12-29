@@ -1,7 +1,6 @@
 /* -----------------------------------------------------------------------------
    EasyAdmin
    ----------------------------------------------------------------------------- */
-
 /* Table row default action */
 .table tr[data-default-action-url] {
     cursor: pointer;
@@ -66,4 +65,24 @@
     color: var(--tblr-success);
     background-color: var(--tblr-success-lt);
     border-color: transparent;
+}
+
+/* Platform version pinned under the admin menu */
+.sidebar-base-version {
+    margin-top: auto;
+    padding: 0.75rem 1rem 0.25rem;
+    color: var(--tblr-muted);
+    font-size: 0.75rem;
+}
+
+@media (min-width: 992px) {
+    .navbar-vertical > .container-fluid {
+        min-height: 100vh;
+    }
+
+    .navbar-vertical #sidebar-menu.navbar-collapse {
+        display: flex !important;
+        flex-direction: column;
+        flex: 1 1 auto;
+    }
 }

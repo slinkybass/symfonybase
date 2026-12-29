@@ -94,10 +94,12 @@
             "importmap:install": "symfony-cmd"
         },
         "post-install-cmd": [
-            "@auto-scripts"
+            "@auto-scripts",
+            "php tools/git/install-hooks.php"
         ],
         "post-update-cmd": [
-            "@auto-scripts"
+            "@auto-scripts",
+            "php tools/git/install-hooks.php"
         ],
         "phpstan": "phpstan analyse --memory-limit=1G"
     },

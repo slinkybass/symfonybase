@@ -19,6 +19,18 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Base VERSION
+        if: github.repository == 'slinkybass/symfonybase'
+        run: |
+          expected="$(git rev-list --count HEAD)"
+          actual="$(tr -d '[:space:]' < VERSION)"
+          if [ "$actual" != "$expected" ]; then
+            echo "VERSION is '$actual', expected commit count $expected"
+            exit 1
+          fi
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2

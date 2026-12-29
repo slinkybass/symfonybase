@@ -30,7 +30,13 @@
         {% endblock main_menu %}
     </ul>
 
-    {% block main_menu_after %}{% endblock %}
+    {% block main_menu_after %}
+        {% if baseVersion %}
+            <div class="sidebar-base-version d-none d-lg-block">
+                {{ 'ui.nav.base_version'|trans({ '%version%': baseVersion }, 'messages') }}
+            </div>
+        {% endif %}
+    {% endblock %}
 </nav>
 
 {% macro render_html_attributes(item) %}
