@@ -6,6 +6,7 @@ use ApiPlatform\Metadata\ApiResource;
 use App\Entity\Enum\UserGender;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Context;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
@@ -24,540 +25,761 @@ class DemoEntity
     private ?int $id = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Assert\Length(max: 255)]
     #[Groups(['demo:read', 'demo:write'])]
     private ?string $text = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank]
+    #[Assert\Length(min: 3, max: 10)]
     #[Groups(['demo:read', 'demo:write'])]
     private ?string $textRequired = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $textHelp = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Email]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $email = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $phone = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Url]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $url = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:write'])]
     private ?string $password = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:write'])]
     private ?string $confirmPassword = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Email]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $confirmEmail = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?int $integerNumber = null;
 
     #[ORM\Column(nullable: true)]
+    #[Assert\GreaterThanOrEqual(0)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?int $integerPositive = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?float $floatNumber = null;
 
     #[ORM\Column(nullable: true)]
+    #[Assert\GreaterThanOrEqual(0)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?float $floatPositive = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?float $floatStepHalf = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?float $percent = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?float $money = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?float $moneyCustomCurrency = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?bool $checkbox = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?bool $switch = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $file = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $filePDF = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $image = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $textarea = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $textareaBounds = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $textareaNoAutogrow = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $textareaStatic = null;
 
     #[ORM\Column(length: 255, nullable: true, enumType: UserGender::class)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?UserGender $choice = null;
 
     #[ORM\Column(length: 255, nullable: true, enumType: UserGender::class)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?UserGender $choiceExpanded = null;
 
     #[ORM\Column(length: 255, nullable: true, enumType: UserGender::class)]
+    #[Assert\NotBlank]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?UserGender $choiceExpandedRequired = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $choiceMultiple = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $choiceMultipleExpanded = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $selectDefault = null;
 
     #[ORM\Column(nullable: true, enumType: UserGender::class)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?UserGender $selectEnum = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Assert\NotBlank]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $selectRequired = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $selectCreate = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $selectCreateOnBlur = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $selectHtml = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $selectMultiple = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $selectMaxOptions = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Assert\Count(max: 2)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $selectMaxItems = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $selectOnTab = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $selectDiacritics = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $selectNoClear = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $selectNoDropdown = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $selectCloseAfterSelect = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $selectHideSelected = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $selectCheckbox = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $selectNoRemove = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $selectDuplicates = null;
 
     #[ORM\ManyToOne(targetEntity: Role::class)]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?Role $selectRole = null;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?User $selectUser = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $codeeditor = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $codeeditorPhpGithub = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $codeeditorPlaceholder = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $codeeditorBounds = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $codeeditorIndentSpaces = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $codeeditorWrap = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $codeeditorPrintMargin = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $codeeditorMinimalUi = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $codeeditorReadonly = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $array = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $collection = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $collectionNoAdd = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $collectionNoDelete = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $collectionLabels = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Assert\NotBlank]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $collectionPlugins = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $color = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $colorFlat = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $colorAlpha = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $colorButtons = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $colorPalette = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $colorPaletteOnly = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $colorFlatPalette = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $colorFlatPaletteOnly = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $colorCustomPalette = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $colorTogglePalette = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $colorSelection = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[Context(normalizationContext: ['datetime_format' => 'Y-m-d'], denormalizationContext: ['datetime_format' => 'Y-m-d'])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $date = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $datetime = null;
 
     #[ORM\Column(type: Types::TIME_MUTABLE, nullable: true)]
+    #[Context(normalizationContext: ['datetime_format' => 'H:i:s'], denormalizationContext: ['datetime_format' => 'H:i:s'])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $time = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[Context(normalizationContext: ['datetime_format' => 'Y-m-d'], denormalizationContext: ['datetime_format' => 'Y-m-d'])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $dateDefaultValue = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $datetimeDefaultValue = null;
 
     #[ORM\Column(type: Types::TIME_MUTABLE, nullable: true)]
+    #[Context(normalizationContext: ['datetime_format' => 'H:i:s'], denormalizationContext: ['datetime_format' => 'H:i:s'])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $timeDefaultValue = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[Assert\Range(min: '2024-01-15', max: '2024-01-21')]
+    #[Context(normalizationContext: ['datetime_format' => 'Y-m-d'], denormalizationContext: ['datetime_format' => 'Y-m-d'])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $dateMinMax = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[Assert\Range(min: '1992-03-07 06:00:00', max: '1992-03-15 10:00:00')]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $datetimeMinMax = null;
 
     #[ORM\Column(type: Types::TIME_MUTABLE, nullable: true)]
+    #[Assert\Range(min: '06:00:00', max: '10:00:00')]
+    #[Context(normalizationContext: ['datetime_format' => 'H:i:s'], denormalizationContext: ['datetime_format' => 'H:i:s'])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $timeMinMax = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[Context(normalizationContext: ['datetime_format' => 'Y-m-d'], denormalizationContext: ['datetime_format' => 'Y-m-d'])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $dateEnable = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[Context(normalizationContext: ['datetime_format' => 'Y-m-d'], denormalizationContext: ['datetime_format' => 'Y-m-d'])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $dateDisable = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $dateMultiple = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $datetimeMultiple = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $dateMultipleCustom = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Assert\All([new Assert\Range(min: '1992-03-07 06:00:00', max: '1992-03-15 10:00:00')])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $datetimeMultipleCustom = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $dateRange = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $datetimeRange = null;
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
+    #[Assert\All([new Assert\Range(min: '1992-03-09', max: '1992-03-15')])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?array $dateRangeCustom = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[Context(normalizationContext: ['datetime_format' => 'Y-m-d'], denormalizationContext: ['datetime_format' => 'Y-m-d'])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $dateInline = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $datetimeInline = null;
 
     #[ORM\Column(type: Types::TIME_MUTABLE, nullable: true)]
+    #[Context(normalizationContext: ['datetime_format' => 'H:i:s'], denormalizationContext: ['datetime_format' => 'H:i:s'])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $timeInline = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[Context(normalizationContext: ['datetime_format' => 'Y-m-d'], denormalizationContext: ['datetime_format' => 'Y-m-d'])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $dateCalendarUi = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[Context(normalizationContext: ['datetime_format' => 'Y-m-d'], denormalizationContext: ['datetime_format' => 'Y-m-d'])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $dateStatic = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[Context(normalizationContext: ['datetime_format' => 'Y-m-d'], denormalizationContext: ['datetime_format' => 'Y-m-d'])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $datePickerOpts = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[Context(normalizationContext: ['datetime_format' => 'Y-m-d'], denormalizationContext: ['datetime_format' => 'Y-m-d'])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $dateAltFormat = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[Context(normalizationContext: ['datetime_format' => 'Y-m-d'], denormalizationContext: ['datetime_format' => 'Y-m-d'])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $dateNative = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $datetimeClock = null;
 
     #[ORM\Column(type: Types::TIME_MUTABLE, nullable: true)]
+    #[Context(normalizationContext: ['datetime_format' => 'H:i:s'], denormalizationContext: ['datetime_format' => 'H:i:s'])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $timeHour12 = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $datetimeHour12 = null;
 
     #[ORM\Column]
-    private ?bool $hierarchySwitch = null;
+    #[Groups(['demo:read', 'demo:write'])]
+    private ?bool $hierarchySwitch = false;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $hierarchySwitchChild = null;
 
     #[ORM\Column]
-    private ?bool $hierarchySwitchChecked = null;
+    #[Groups(['demo:read', 'demo:write'])]
+    private ?bool $hierarchySwitchChecked = false;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[Context(normalizationContext: ['datetime_format' => 'Y-m-d'], denormalizationContext: ['datetime_format' => 'Y-m-d'])]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?\DateTimeInterface $hierarchySwitchCheckedChild = null;
 
     #[ORM\Column]
-    private ?bool $hierarchySwitchShow = null;
+    #[Groups(['demo:read', 'demo:write'])]
+    private ?bool $hierarchySwitchShow = false;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $hierarchySwitchShowChild = null;
 
     #[ORM\Column]
-    private ?bool $hierarchySwitchDefaultValue = null;
+    #[Groups(['demo:read', 'demo:write'])]
+    private ?bool $hierarchySwitchDefaultValue = false;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $hierarchySwitchDefaultValueChild = null;
 
     #[ORM\Column]
-    private ?bool $hierarchySwitchInvertValue = null;
+    #[Groups(['demo:read', 'demo:write'])]
+    private ?bool $hierarchySwitchInvertValue = false;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $hierarchySwitchInvertValueChild = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $hierarchyText = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $hierarchyTextChild = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $hierarchyTextCustomValue = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $hierarchyTextCustomValueChild = null;
 
     #[ORM\Column]
-    private ?bool $hierarchyKeepValue = null;
+    #[Groups(['demo:read', 'demo:write'])]
+    private ?bool $hierarchyKeepValue = false;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $hierarchyKeepValueChild = null;
 
     #[ORM\Column]
-    private ?bool $hierarchySaveValue = null;
+    #[Groups(['demo:read', 'demo:write'])]
+    private ?bool $hierarchySaveValue = false;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $hierarchySaveValueChild = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $media = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $mediaImage = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $mediaImageUsers = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $mediaWithoutFileManager = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $mediaWithCrop = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $maskPhone = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $maskPlate = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $maskPin = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $maskDate = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $maskSecure = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $maskNumber = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $maskPrepareDigits = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $maskDefinitions = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $signature = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $signatureNoUndo = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $signatureNoClear = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $signaturePenColor = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $signatureThick = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $signatureBackground = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $signatureJpeg = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $signatureSvg = null;
 
     #[ORM\Column(nullable: true)]
+    #[Assert\Range(min: 3, max: 8)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?int $slider = null;
 
     #[ORM\Column(nullable: true)]
+    #[Assert\Range(min: 0, max: 10)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?float $sliderFloat = null;
 
     #[ORM\Column(nullable: true)]
+    #[Assert\Range(min: 0, max: 100)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?int $sliderShowInput = null;
 
     #[ORM\Column(nullable: true)]
+    #[Assert\Range(min: 0, max: 100)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?int $sliderConnectUpper = null;
 
     #[ORM\Column(nullable: true)]
+    #[Assert\Range(min: 0, max: 100)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?int $sliderNoTooltip = null;
 
     #[ORM\Column(nullable: true)]
+    #[Assert\Range(min: 0, max: 100)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?int $sliderRtl = null;
 
     #[ORM\Column(nullable: true)]
+    #[Assert\Range(min: 0, max: 100)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?int $sliderVertical = null;
 
     #[ORM\Column(nullable: true)]
+    #[Assert\Range(min: 0, max: 100)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?float $sliderSnap = null;
 
     #[ORM\Column(nullable: true)]
+    #[Assert\Range(min: 0, max: 100)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?int $sliderBehaviour = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $slugTarget = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $slug = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $slugConfirm = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $slugLocaleEs = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $slugKeepCase = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $slugKeepDots = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $texteditor = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $texteditorBasic = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $texteditorPlaceholder = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $texteditorFixedHeight = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $texteditorAutoresize = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $texteditorResizeBoth = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $texteditorCustomToolbar = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $texteditorStickyToolbar = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $texteditorMenubar = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $texteditorSelectionQuickbar = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $texteditorInsertQuickbar = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $texteditorPasteAsText = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $texteditorContextMenu = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $texteditorReadonly = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $texteditorNoStatusbar = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $texteditorNoElementPath = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $texteditorReducedPlugins = null;
+
+    public function __toString(): string
+    {
+        return $this->textRequired ?? '';
+    }
 
     public function getId(): ?int
     {

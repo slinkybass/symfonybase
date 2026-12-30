@@ -7,7 +7,7 @@ The base exposes an opt-in JSON API on [API Platform](https://api-platform.com/)
 - `AppConfig.enableApi` is independent of `enablePublic`. When it is off, every `api` firewall request returns **404** `application/problem+json` (`ApiAccessSubscriber`).
 - Firewall `api` (`^/api`) is **stateless**. Firewall `main` still handles session login and EasyAdmin.
 - `POST /api/auth/token` and `/api/docs` are public. Other `^/api` routes require a Bearer token.
-- CORS origins come from `CORS_ALLOW_ORIGIN`. Default format is `application/json` (no GraphQL, Hydra, or JSON-LD).
+- CORS origins come from `CORS_ALLOW_ORIGIN`. Default format is `application/json` (no GraphQL, Hydra, or JSON-LD). Null fields are serialized (`skip_null_values: false`).
 - `/api/docs` is available when the API is on. OpenAPI `title` follows `AppConfig.appName`.
 
 ## Tokens
@@ -29,7 +29,7 @@ Integrations use a service `User` and a token created in the admin CRUD (`crud_a
 
 1. Enable **Enable API** in Config.
 2. Create a token in admin or mint one with email/password.
-3. Mark the entity and groups:
+3. Mark the entity and groups. Doctrine `auto_mapping` applies `NotNull`/`Length`; extra CRUD rules (`NotBlank`, ranges, email…) belong on the entity as `#[Assert]`:
 
 ```php
 #[ApiResource(

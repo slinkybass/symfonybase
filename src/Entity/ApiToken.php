@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\ApiTokenRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Persistent API credential owned by a `User`. Only the hash is stored.
@@ -27,6 +28,7 @@ class ApiToken
     private ?string $name = null;
 
     #[ORM\Column(length: 64)]
+    #[Assert\DisableAutoMapping]
     private ?string $tokenHash = null;
 
     #[ORM\Column(nullable: true)]
@@ -36,6 +38,7 @@ class ApiToken
     private ?\DateTimeImmutable $lastUsedAt = null;
 
     #[ORM\Column]
+    #[Assert\DisableAutoMapping]
     private ?\DateTimeImmutable $createdAt = null;
 
     #[ORM\Column(nullable: true)]

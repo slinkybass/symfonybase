@@ -3,6 +3,11 @@ api_platform:
     show_webby: false
     graphql:
         enabled: false
+    swagger:
+        persist_authorization: true
+        http_auth:
+            Bearer:
+                scheme: bearer
     formats:
         json: ['application/json']
     patch_formats:
@@ -19,6 +24,8 @@ api_platform:
     defaults:
         stateless: true
         pagination_items_per_page: 30
+        normalization_context:
+            skip_null_values: false
         cache_headers:
             vary: ['Content-Type', 'Authorization', 'Origin']
 

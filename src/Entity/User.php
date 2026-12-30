@@ -9,6 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: 'user')]
@@ -26,6 +27,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $email = null;
 
     #[ORM\Column]
+    #[Assert\DisableAutoMapping]
     private ?string $password = null;
 
     private ?string $plainPassword = null;
@@ -34,6 +36,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\ManyToOne(inversedBy: 'users')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\DisableAutoMapping]
     private ?Role $role = null;
 
     #[ORM\Column(length: 255)]
@@ -61,6 +64,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?bool $verified = true;
 
     #[ORM\Column]
+    #[Assert\DisableAutoMapping]
     private ?\DateTime $createdAt = null;
 
     public function __toString(): string
