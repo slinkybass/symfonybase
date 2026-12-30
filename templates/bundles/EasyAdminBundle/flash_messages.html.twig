@@ -12,10 +12,12 @@
                     {% set flash_title = message.title is defined ? message.title|trans : null %}
                     {% set flash_message = (message.message ?? '')|trans %}
                     {% set icon = message.icon ?? null %}
+                    {% set flash_confirm = message.confirm ?? false %}
                 {% else %}
                     {% set flash_title = null %}
                     {% set flash_message = message|trans %}
                     {% set icon = null %}
+                    {% set flash_confirm = false %}
                 {% endif %}
                 {% if icon is null %}
                     {% if label == 'success' or label == 'done' %}
@@ -32,9 +34,9 @@
                 {% endif %}
                 Swal.fire({
                     {% if flash_title %}title: '{{ flash_title|e('js') }}',{% endif %}
-                    text: '{{ flash_message|e('js') }}',
+                    html: '{{ flash_message|e('js') }}',
                     icon: '{{ icon|e('js') }}',
-                    showConfirmButton: false
+                    showConfirmButton: {{ flash_confirm ? 'true' : 'false' }}
                 });
             {% endfor %}
         {% endfor %}
