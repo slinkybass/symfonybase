@@ -28,7 +28,6 @@ class ProfilePasswordForm extends AbstractType
                 ->setPlaceholder('public.profile.currentPassword')
                 ->setHtmlAttribute('autofocus', true)
                 ->isMapped(false)
-                ->setColumns(12)
                 ->setFormTypeOption('constraints', [
                     new UserPassword(message: 'currentPasswordInvalid'),
                 ]),
@@ -42,7 +41,6 @@ class ProfilePasswordForm extends AbstractType
                 ->setSecondPlaceholder('entities.user.fields.repeatPassword')
                 ->setMinLength(8)
                 ->isMapped(false)
-                ->setColumns(12)
                 ->setFormTypeOption('constraints', [
                     new NotBlank(),
                     new Length(min: 8),

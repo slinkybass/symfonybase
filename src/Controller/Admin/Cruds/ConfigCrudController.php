@@ -47,21 +47,18 @@ class ConfigCrudController extends AbstractCrudController
         $enablePublic = FieldGenerator::switch('enablePublic')
             ->setLabel($this->transEntityField('enablePublic'))
             ->isSwitch($isForm)
-            ->setHtmlAttribute('data-hf-parent', 'enablePublic')
-            ->setColumns(12);
+            ->setHtmlAttribute('data-hf-parent', 'enablePublic');
         $enableResetPassword = FieldGenerator::switch('enableResetPassword')
             ->setLabel($this->transEntityField('enableResetPassword'))
             ->isSwitch($isForm)
             ->setHtmlAttribute('data-hf-child', 'enablePublic')
-            ->displayIf($isForm || $isEnablePublic)
-            ->setColumns(12);
+            ->displayIf($isForm || $isEnablePublic);
         $enableRegister = FieldGenerator::switch('enableRegister')
             ->setLabel($this->transEntityField('enableRegister'))
             ->isSwitch($isForm)
             ->setHtmlAttribute('data-hf-child', 'enablePublic')
             ->setHtmlAttribute('data-hf-parent', 'enableRegister')
-            ->displayIf($isForm || $isEnablePublic)
-            ->setColumns(12);
+            ->displayIf($isForm || $isEnablePublic);
         $roleDefaultRegister = FieldGenerator::role('roleDefaultRegister')
             ->setLabel($this->transEntityField('roleDefaultRegister'))
             ->setHtmlAttribute('data-hf-child', 'enableRegister')
@@ -71,8 +68,7 @@ class ConfigCrudController extends AbstractCrudController
             ->setLabel($this->transEntityField('enableProfileAvatar'))
             ->isSwitch($isForm)
             ->setHtmlAttribute('data-hf-child', 'enablePublic')
-            ->displayIf($isForm || $isEnablePublic)
-            ->setColumns(12);
+            ->displayIf($isForm || $isEnablePublic);
 
         /*** Privacy ***/
         $privacyPanel = FieldGenerator::panel($this->transEntitySection('privacy'))
@@ -84,8 +80,7 @@ class ConfigCrudController extends AbstractCrudController
             ->isSwitch($isForm)
             ->setHtmlAttribute('data-hf-child', 'enablePublic')
             ->setHtmlAttribute('data-hf-container', '.hf-config-privacy')
-            ->displayIf($isForm || $isEnablePublic)
-            ->setColumns(12);
+            ->displayIf($isForm || $isEnablePublic);
 
         yield $dataPanel;
         yield $enablePublic;

@@ -61,18 +61,15 @@ class EmailTemplateCrudController extends AbstractCrudController
             ->isRequired(false)
             ->setColumns(4);
         $subject = FieldGenerator::text('subject')
-            ->setLabel($this->transEntityField($isLayout ? 'name' : 'subject'))
-            ->setColumns(12);
+            ->setLabel($this->transEntityField($isLayout ? 'name' : 'subject'));
         $body = FieldGenerator::texteditor('body')
             ->setLabel($this->transEntityField('body'))
             ->setPreset(TextEditorField::PRESET_EMAIL)
             ->setFormTypeOption('block_prefix', 'texteditor_variables')
-            ->addFormTheme('field/emailTemplateContentVariables.html.twig')
-            ->setColumns(12);
+            ->addFormTheme('field/emailTemplateContentVariables.html.twig');
         $bodyPreview = FieldGenerator::text('body')
             ->setLabel($this->transEntityField('body'))
-            ->setTemplatePath('field/emailTemplatePreview.html.twig')
-            ->setColumns(12);
+            ->setTemplatePath('field/emailTemplatePreview.html.twig');
 
         if ($this->isIndex()) {
             yield $subject;

@@ -28,8 +28,7 @@ class ProfileAccountForm extends AbstractType
         if ($config->enableProfileAvatar) {
             $fields[] = FieldGenerator::userAvatar('avatar')
                 ->setLabel('entities.user.fields.avatar')
-                ->displayFileManager(false)
-                ->setColumns(12);
+                ->displayFileManager(false);
         }
 
         $fields = [

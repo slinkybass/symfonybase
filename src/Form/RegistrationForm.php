@@ -72,8 +72,7 @@ class RegistrationForm extends AbstractType
             FieldGenerator::switch('acceptTerms')
                 ->setLabel($termsLabel)
                 ->setFormTypeOption('label_html', true)
-                ->isMapped(false)
-                ->setColumns(12),
+                ->isMapped(false),
         ], User::class);
     }
 
