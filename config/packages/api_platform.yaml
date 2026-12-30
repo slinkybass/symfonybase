@@ -8,6 +8,9 @@ api_platform:
         enabled: false
     swagger:
         persist_authorization: true
+        swagger_ui_extra_configuration:
+            docExpansion: none
+            defaultModelsExpandDepth: 0
         http_auth:
             Bearer:
                 scheme: bearer

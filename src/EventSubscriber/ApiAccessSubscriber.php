@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 
 /**
- * Hides the JSON API when `AppConfig::enableApi` is off: every `api` firewall request returns 404 problem+json.
+ * Hides the JSON API when `AppConfig::enableApi` is off: `api` firewall requests and `/api/docs` return 404 problem+json.
  */
 final class ApiAccessSubscriber
 {
@@ -27,7 +27,9 @@ final class ApiAccessSubscriber
         }
 
         $request = $event->getRequest();
-        if ('api' !== $this->security->getFirewallConfig($request)?->getName()) {
+        $firewall = $this->security->getFirewallConfig($request)?->getName();
+        $isDocs = 'api_doc' === $request->attributes->get('_route');
+        if ('api' !== $firewall && !$isDocs) {
             return;
         }
 

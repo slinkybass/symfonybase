@@ -213,11 +213,41 @@ final class ApiAccessTest extends WebTestCase
 
     public function testDocsArePublicWhenApiEnabled(): void
     {
-        $this->factory()->config(enableApi: true);
+        $config = $this->factory()->config(enableApi: true);
 
-        $this->client->request('GET', '/api/docs');
+        $this->client->request('GET', '/api/docs', server: [
+            'HTTP_ACCEPT' => 'text/html',
+        ]);
 
         self::assertResponseIsSuccessful();
+        $html = (string) $this->client->getResponse()->getContent();
+        self::assertStringContainsString('css/base/api-docs', $html);
+        self::assertStringContainsString('rel="shortcut icon"', $html);
+        self::assertStringContainsString('navbar-brand', $html);
+        self::assertStringContainsString('footer-transparent', $html);
+        self::assertStringNotContainsString('logo-header.svg', $html);
+        self::assertStringNotContainsString('API Platform', $html);
+        self::assertStringNotContainsString('nav-link-title', $html);
+        self::assertStringNotContainsString('btn-ghost-primary', $html);
+
+        $config->setEnablePublic(true);
+        static::getContainer()->get('doctrine')->getManager()->flush();
+        $this->client->request('GET', '/api/docs', server: [
+            'HTTP_ACCEPT' => 'text/html',
+        ]);
+        $html = (string) $this->client->getResponse()->getContent();
+        self::assertStringContainsString('nav-link-title', $html);
+        self::assertStringContainsString('btn-ghost-primary', $html);
+
+        $admin = $this->factory()->user($this->factory()->adminRole(), 'admin-docs@example.test');
+        $this->client->loginUser($admin);
+        $this->client->request('GET', '/api/docs', server: [
+            'HTTP_ACCEPT' => 'text/html',
+        ]);
+        $html = (string) $this->client->getResponse()->getContent();
+        self::assertStringContainsString('navbar-brand', $html);
+        self::assertStringNotContainsString('nav-link-title', $html);
+        self::assertStringNotContainsString('btn-ghost-primary', $html);
     }
 
     public function testDocsTitleFollowsAppName(): void
@@ -233,7 +263,7 @@ final class ApiAccessTest extends WebTestCase
         self::assertResponseIsSuccessful();
         $payload = json_decode((string) $this->client->getResponse()->getContent(), true, 512, \JSON_THROW_ON_ERROR);
         self::assertIsArray($payload);
-        self::assertSame('Kit', $payload['info']['title'] ?? null);
+        self::assertSame('API Kit', $payload['info']['title'] ?? null);
         self::assertSame('bearer', $payload['components']['securitySchemes']['Bearer']['scheme'] ?? null);
     }
 

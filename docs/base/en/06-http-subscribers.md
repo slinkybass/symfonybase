@@ -52,7 +52,7 @@ The Artgris config matrix:
 
 ## ApiAccessSubscriber
 
-`src/EventSubscriber/ApiAccessSubscriber.php`. When `AppConfig.enableApi` is false, any main request on the `api` firewall (including `/api/docs` and `/api/auth/token`) is short-circuited with 404 `application/problem+json`. See [JSON API](17-api.md).
+`src/EventSubscriber/ApiAccessSubscriber.php`. When `AppConfig.enableApi` is false, any main request on the `api` firewall (including `/api/auth/token`) and `/api/docs` is short-circuited with 404 `application/problem+json`. See [JSON API](17-api.md).
 
 ## AccessSubscriber
 

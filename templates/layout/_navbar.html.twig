@@ -1,11 +1,14 @@
+{% set showNav = showNav ?? true %}
 {% set darkMode = darkMode ?? (app.request.cookies.get('colorScheme') == 'dark') %}
 
 <header class="navbar navbar-expand-md d-print-none">
     <div class="container-xl">
         {# Collapse menu icon #}
+        {% if showNav %}
         <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader" aria-label="{{ 'ui.nav.toggle'|trans }}">
             <span class="navbar-toggler-icon"></span>
         </button>
+        {% endif %}
         {# Logo #}
         <a class="navbar-brand me-auto me-md-3 ms-2 ms-md-0" href="{{ path('home') }}">
             <img src="{{ appConfig.appLogo }}" alt="{{ appConfig.appName }}" style="max-height: 32px;">
@@ -38,7 +41,7 @@
                 </div>
             {% endif %}
             {# User menu / Login button #}
-            {% if not is_granted('ROLE_ADMIN') or is_granted('IS_IMPERSONATOR') %}
+            {% if showNav and (not is_granted('ROLE_ADMIN') or is_granted('IS_IMPERSONATOR')) %}
             <div class="nav-item {% if is_granted('IS_AUTHENTICATED') %}dropdown{% endif %}">
                 {% if is_granted('IS_AUTHENTICATED') %}
                     <a href="#" class="nav-link" data-bs-toggle="dropdown" title="{{ app.user }}" aria-label="{{ app.user }}">
@@ -72,6 +75,7 @@
             {% endif %}
         </div>
         {# Main Menu #}
+        {% if showNav %}
         <div id="navbarHeader" class="navbar-collapse collapse">
             <div class="d-flex flex-column flex-md-row flex-fill align-items-stretch align-items-md-center">
                 <ul class="navbar-nav">
@@ -86,5 +90,6 @@
                 </ul>
             </div>
         </div>
+        {% endif %}
     </div>
 </header>

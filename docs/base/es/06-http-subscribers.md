@@ -52,7 +52,7 @@ La matriz de configuración de Artgris:
 
 ## ApiAccessSubscriber
 
-`src/EventSubscriber/ApiAccessSubscriber.php`. Si `AppConfig.enableApi` es falso, cualquier petición principal del firewall `api` (incluidos `/api/docs` y `/api/auth/token`) se corta con 404 `application/problem+json`. Ver [API JSON](17-api.md).
+`src/EventSubscriber/ApiAccessSubscriber.php`. Si `AppConfig.enableApi` es falso, cualquier petición principal del firewall `api` (incluido `/api/auth/token`) y `/api/docs` se corta con 404 `application/problem+json`. Ver [API JSON](17-api.md).
 
 ## AccessSubscriber
 

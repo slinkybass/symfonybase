@@ -1,0 +1,69 @@
+/* /api/docs: Swagger UI inside the public layout. Do not load API Platform style.css (it restyles header/body). */
+
+.svg-icons {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+#swagger-ui .topbar {
+    display: none;
+}
+
+/* Same-origin API: API Platform always emits a single "/" server. */
+#swagger-ui .scheme-container .servers,
+#swagger-ui .scheme-container .servers-title {
+    display: none;
+}
+
+#swagger-ui.api-platform .info .title {
+    color: var(--tblr-primary);
+}
+
+#swagger-ui .information-container .info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+#swagger-ui .information-container .info .auth-wrapper {
+    margin: 0 0 0 auto;
+}
+
+#swagger-ui.docs-auth-placed .scheme-container {
+    display: none;
+}
+
+#swagger-ui.api-platform .opblock.opblock-get .opblock-summary-method {
+    background-color: var(--tblr-primary);
+}
+
+#swagger-ui.api-platform .opblock.opblock-get .opblock-summary {
+    border-color: var(--tblr-primary);
+}
+
+#swagger-ui.api-platform .btn.execute,
+#swagger-ui.api-platform .btn.execute:hover {
+    background-color: var(--tblr-primary);
+    border-color: var(--tblr-primary);
+}
+
+/* Spec version is ApiPlatform OpenApi::VERSION; keep the API version badge. */
+#swagger-ui .info .title small.version-stamp {
+    display: none;
+}
+
+/* Tabler styles pre/small; Swagger puts version badges in pre.version */
+.swagger-ui .info .title small {
+    background-color: #7d8492;
+}
+
+.swagger-ui .info .title small pre.version {
+    background: transparent;
+    color: #fff;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}

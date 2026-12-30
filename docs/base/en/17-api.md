@@ -19,10 +19,10 @@ Operations without `security` map to `crud_<shortName>` (class name if omitted).
 ## Flags and routing
 
 - `AppConfig.enableApi` is independent of `enablePublic`. When it is off, every `api` firewall request returns **404** `application/problem+json` (`ApiAccessSubscriber`).
-- Firewall `api` (`^/api`) is **stateless**. Firewall `main` still handles session login and EasyAdmin.
+- Firewall `api` (`^/api` except `/api/docs`) is **stateless**. `/api/docs` stays on `main` so the session chrome can hide Home/login for admins. Firewall `main` still handles session login and EasyAdmin.
 - `POST /api/auth/token` and `/api/docs` are public. Other `^/api` routes require a Bearer token.
 - CORS origins come from `CORS_ALLOW_ORIGIN`. Default format is `application/json` (no GraphQL, Hydra, or JSON-LD). Null fields are serialized (`skip_null_values: false`).
-- `/api/docs` is available when the API is on. OpenAPI `title` follows `AppConfig.appName`.
+- `/api/docs` is available when the API is on. OpenAPI `title` is `API` plus `AppConfig.appName`. The page extends `templates/layout/base.html.twig`; Home/login appear when `enablePublic` is on and the visitor is not `ROLE_ADMIN`.
 
 ## Tokens
 

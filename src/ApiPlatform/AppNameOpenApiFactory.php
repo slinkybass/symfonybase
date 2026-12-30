@@ -9,7 +9,7 @@ use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
 use Symfony\Component\DependencyInjection\Attribute\AutowireDecorated;
 
 /**
- * Uses `AppConfig::appName` as the OpenAPI title so `/api/docs` follows Settings.
+ * Uses `API` + `AppConfig::appName` as the OpenAPI title so `/api/docs` follows Settings.
  */
 #[AsDecorator(decorates: 'api_platform.openapi.factory')]
 final readonly class AppNameOpenApiFactory implements OpenApiFactoryInterface
@@ -28,6 +28,6 @@ final readonly class AppNameOpenApiFactory implements OpenApiFactoryInterface
     {
         $openApi = ($this->decorated)($context);
 
-        return $openApi->withInfo($openApi->getInfo()->withTitle($this->configService->get()->appName));
+        return $openApi->withInfo($openApi->getInfo()->withTitle('API '.$this->configService->get()->appName));
     }
 }

@@ -19,10 +19,10 @@ Las operaciones sin `security` se mapean a `crud_<shortName>` (nombre de clase s
 ## Flags y enrutado
 
 - `AppConfig.enableApi` es independiente de `enablePublic`. Si está apagado, toda petición del firewall `api` responde **404** `application/problem+json` (`ApiAccessSubscriber`).
-- El firewall `api` (`^/api`) es **stateless**. El firewall `main` sigue cubriendo el login de sesión y EasyAdmin.
+- El firewall `api` (`^/api` salvo `/api/docs`) es **stateless**. `/api/docs` sigue en `main` para que el chrome de sesión oculte Inicio/login a los admin. El firewall `main` sigue cubriendo el login de sesión y EasyAdmin.
 - `POST /api/auth/token` y `/api/docs` son públicos. El resto de `^/api` exige un token Bearer.
 - Los orígenes CORS salen de `CORS_ALLOW_ORIGIN`. El formato por defecto es `application/json` (sin GraphQL, Hydra ni JSON-LD). Los campos `null` se serializan (`skip_null_values: false`).
-- `/api/docs` está disponible con la API encendida. El `title` de OpenAPI sigue `AppConfig.appName`.
+- `/api/docs` está disponible con la API encendida. El `title` de OpenAPI es `API` más `AppConfig.appName`. La página extiende `templates/layout/base.html.twig`; Inicio/login aparecen si `enablePublic` está activo y el visitante no es `ROLE_ADMIN`.
 
 ## Tokens
 
