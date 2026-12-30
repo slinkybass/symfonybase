@@ -15,6 +15,7 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireDecorated;
 /**
  * Maps API Platform operations without an explicit `security` expression onto the `crud_*` permission tree.
  *
+ * The CRUD key is the resource `shortName` (falling back to the class short name).
  * Operations whose CRUD permission id is missing are denied (`security: "false"`).
  */
 #[AsDecorator(decorates: 'api_platform.metadata.resource.metadata_collection_factory')]
@@ -50,7 +51,7 @@ final readonly class CrudSecurityResourceMetadataCollectionFactory implements Re
                     continue;
                 }
 
-                $secured[$name] = $operation->withSecurity($this->securityFor($operation, $resourceClass, $permissions));
+                $secured[$name] = $operation->withSecurity($this->securityFor($operation, $resourceClass, $permissions, $resource->getShortName()));
             }
 
             $collection[$index] = $resource->withOperations(new Operations($secured));
@@ -62,10 +63,11 @@ final readonly class CrudSecurityResourceMetadataCollectionFactory implements Re
     /**
      * @param array<string, true> $permissions
      */
-    private function securityFor(HttpOperation $operation, string $resourceClass, array $permissions): string
+    private function securityFor(HttpOperation $operation, string $resourceClass, array $permissions, ?string $shortName = null): string
     {
-        $entity = lcfirst((new \ReflectionClass($operation->getClass() ?? $resourceClass))->getShortName());
+        $class = $operation->getClass() ?? $resourceClass;
         $method = strtoupper($operation->getMethod());
+        $entity = lcfirst($shortName ?? $operation->getShortName() ?? (new \ReflectionClass($class))->getShortName());
 
         $permission = match (true) {
             \in_array($method, ['GET', 'HEAD'], true) && $operation instanceof CollectionOperationInterface => Permission::crud($entity),
@@ -75,6 +77,10 @@ final readonly class CrudSecurityResourceMetadataCollectionFactory implements Re
             'DELETE' === $method => Permission::crudAction($entity, 'delete'),
             default => null,
         };
+
+        if ((null === $permission || !isset($permissions[$permission])) && \in_array($method, ['GET', 'HEAD', 'PATCH', 'PUT'], true)) {
+            $permission = Permission::crud($entity);
+        }
 
         if (null === $permission || !isset($permissions[$permission])) {
             return 'false';

@@ -22,12 +22,12 @@ This starter is meant to be **cloned**; apps typically pull base updates via a m
 
 | Layer | Where | Who writes |
 | --- | --- | --- |
-| Platform | `assets/js/{shell,base,fields}`, `assets/css/base`, Auth/Security/Field/…, base CRUDs, `templates/bundles`, `messages.*.yaml`, `docs/base/` (incl. `en/`/`es/`/`images/`), `docs/Demo/`, `AGENTS.base.md`, `.cursor/rules/base.mdc`, … | Base repo / merge from base |
-| Product (`project`) | `assets/js/project/`, `assets/css/project/`, `templates/project/`, `translations/project/messages.*.yaml`, `Controller/Admin/Cruds/Project/`, `Controller/Api/Project/`, `docs/project/`, `AGENTS.project.md`, `.cursor/rules/project.mdc` | Clone only |
+| Platform | `assets/js/{shell,base,fields}`, `assets/css/base`, Auth/Security/Field/ApiPlatform/…, base CRUDs, `templates/bundles`, `messages.*.yaml`, `docs/base/` (incl. `en/`/`es/`/`images/`), `docs/Demo/`, `AGENTS.base.md`, `.cursor/rules/base.mdc`, … | Base repo / merge from base |
+| Product (`project`) | `assets/js/project/`, `assets/css/project/`, `templates/project/`, `translations/project/messages.*.yaml`, `Controller/Admin/Cruds/Project/`, `Controller/Api/Project/`, `ApiPlatform/Project/`, `docs/project/`, `AGENTS.project.md`, `.cursor/rules/project.mdc` | Clone only |
 | Glue | Root `README.md`, root `AGENTS.md` / `CLAUDE.md` (thin loaders), `DashboardController`, public home, `.env*` | Clone may override; conflicts expected |
 
 - Root `VERSION` is the base commit count (platform). Clones inherit it on merge; do not edit it on a product branch.
-- Prefer **adding** domain entities/CRUDs/repos over editing User/Role/Config platform code.
+- Prefer **adding** domain entities/CRUDs/repos over editing User/Role/Config platform code. Product CRUDs go under `Cruds/Project/`.
 - Do not reformat or “clean” platform files in a product branch.
 - Product i18n: add or override `entities.*`, `ui.*`, `app.flash.*` / `app.auth.*`, `admin`/`public` in `translations/project/messages.*.yaml` (same `messages` domain; project loads last). EasyAdmin / EA-only (incl. Arkounay media) use `EasyAdminBundle`; public and project-owned code use `ui.*` / `public.*` / `app.*` — never EA keys there. `transEntityField()` etc. unchanged.
 - **Docs:** root `README.md` is the product face (replace the stub on a clone). All platform docs live under `docs/base/` (overview + `en/`/`es/`); product docs only under `docs/project/`. Do not edit `docs/base/` on a product branch.
@@ -94,7 +94,7 @@ src/
 ├── Entity/                     # Persisted model: User, Role, Config, EmailTemplate, ApiToken, ResetPasswordRequest; Enum/UserGender
 ├── EventListener/              # Doctrine entity listener: config cache invalidation (ConfigCacheListener)
 ├── EventSubscriber/            # Locale (40), MediaAccess (35), Media/Artgris dirs (30), ApiAccess (10), Access via route lists + privacy/cookies constants (7), InactiveUser (5), UserLogin (security.interactive_login)
-├── ApiPlatform/                # Default-deny map of API operations onto crud_*
+├── ApiPlatform/                # Platform API wiring; product under ApiPlatform/Project/
 ├── Field/                      # EasyAdmin wrappers + FieldGenerator; plugin traits in Field/Trait/ (FieldTrait)
 ├── Form/                       # FormGenerator (forms outside EA), auth/register/password types, RegistrationForm…
 ├── Model/
@@ -174,7 +174,7 @@ Code norms and patterns by area (read once; avoid repeating the same points else
 - **`MediaAccessSubscriber`:** Artgris/UxMedia permissions after the `ROLE_ADMIN` floor in `access_control` (`^/file-manager`, `^/ux-media`). Full-page browse requires `media`; picker (`module=1`) does not. Rename/delete → `media_edit`; create folder (POST) → `media_folders`. Upload/crop are UI-only (`media_upload` in Twig) — not enforced here (field options may extend).
 - **`MediaSubscriber`:** Artgris directories from `file_manager` + `conf` query.
 - **`User::__serialize()`:** password hash replaced by `crc32c` in session; no `eraseCredentials()` (removed in Symfony 8).
-- **API:** firewall `api` is stateless (`^/api`); `enableApi` off → 404 JSON. Do not put `#[ApiResource]` on platform entities (`User`, `Role`, `Config`, `EmailTemplate`, `ApiToken`). Operations without `security` map to `crud_*`; missing CRUD id → deny.
+- **API:** firewall `api` is stateless (`^/api`); `enableApi` off → 404 JSON. Platform wiring is `src/ApiPlatform/` (read-only on a clone). `Config` → `/api/config` + `/api/settings`. `User`/`Role` GET-only; hide `password`. `User` → `/api/users` (`user:read`, if `enablePublic`) and `/api/admins` (`admin:read`). `EmailTemplate` and `ApiToken` are not API resources. Associations serialize as ids. Operations without `security` map to `crud_<shortName>` (class name if omitted); if `detail`/`edit` ids are missing, fall back to `crud_<entity>`; otherwise deny. Several CRUDs on one entity use several `shortName`s. Clones add domain entities as new files and product CRUDs/API wiring under `Cruds/Project/` + `Api/Project/` + `ApiPlatform/Project/`; they do not edit platform entities or platform `ApiPlatform/`.
 
 ### Forms & fields
 

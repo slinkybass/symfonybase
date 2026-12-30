@@ -9,11 +9,14 @@ Detailed platform rules (architecture, permissions, Config, JS layout, clone
 Human docs: platform under `docs/base/` (overview + `en/`/`es/`); product under
 `docs/project/`. Prefer those over guessing.
 
-On a **clone**, put product work under `**/project/**` (assets JS/CSS, templates,
-`translations/project/messages.*.yaml` for `entities.*` / product copy,
+On a **clone**, put product work under `**/project/**` or `**/Project/**`
+(assets JS/CSS, templates, `translations/project/messages.*.yaml`,
 `Controller/Admin/Cruds/Project/`, `Controller/Api/Project/`,
-`docs/project/`, `AGENTS.project.md`, `.cursor/rules/project.mdc`). Leave
-platform paths alone except deliberate glue (root `README.md`, thin root
+`ApiPlatform/Project/`, `docs/project/`, `AGENTS.project.md`,
+`.cursor/rules/project.mdc`). Add domain entities, repos, and filters as
+new files next to the platform ones. Leave platform paths alone (including
+`src/ApiPlatform/` except `Project/`, and `User`/`Role`/`Config`)
+except deliberate glue (root `README.md`, thin root
 `AGENTS.md` / `CLAUDE.md`, `DashboardController`, public home, `.env*`).
 Root `VERSION` is the base commit count; clones inherit it on merge and must not edit it.
 
@@ -27,8 +30,8 @@ Default assumptions unless the task says otherwise:
 - UI: server-rendered Twig; admin via EasyAdmin (`App\Controller\Admin\…`)
 - Auth: Security form login + SymfonyCasts verify/reset; app permissions via
   `Permission` / `PermissionVoter` / `RolePermissions`
-- JSON API: API Platform 5, opt-in `#[ApiResource]` + groups, Bearer `ApiToken`,
-  gated by `enableApi`. Follow the clone recipe in `docs/base/en/17-api.md`.
+- JSON API: API Platform 5, `#[ApiResource]` + groups, Bearer `ApiToken`,
+  gated by `enableApi`. Platform entities are published (`Config` as `/api/config` and `/api/settings`; `User` as `/api/users` and `/api/admins`, GET-only with `Role`; `EmailTemplate` and `ApiToken` are not resources). Clones publish new domain entities; follow `docs/base/en/17-api.md`.
 
 If a task is ambiguous about a *new* surface (JSON API vs Twig page), prefer
 the existing Twig/EasyAdmin patterns unless the request is clearly the JSON API.

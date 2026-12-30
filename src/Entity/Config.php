@@ -2,65 +2,106 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\Patch;
+use App\ApiPlatform\State\ConfigProcessor;
+use App\ApiPlatform\State\ConfigProvider;
 use App\Repository\ConfigRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity(repositoryClass: ConfigRepository::class)]
 #[ORM\Table(name: 'config')]
+#[ApiResource(
+    shortName: 'Config',
+    operations: [
+        new Get(uriTemplate: '/config', uriVariables: [], provider: ConfigProvider::class),
+        new Patch(uriTemplate: '/config', uriVariables: [], provider: ConfigProvider::class, processor: ConfigProcessor::class),
+    ],
+    normalizationContext: ['groups' => ['config:read']],
+    denormalizationContext: ['groups' => ['config:write']],
+)]
+#[ApiResource(
+    shortName: 'Settings',
+    operations: [
+        new Get(uriTemplate: '/settings', uriVariables: [], provider: ConfigProvider::class),
+        new Patch(uriTemplate: '/settings', uriVariables: [], provider: ConfigProvider::class, processor: ConfigProcessor::class),
+    ],
+    normalizationContext: ['groups' => ['settings:read']],
+    denormalizationContext: ['groups' => ['settings:write']],
+)]
 class Config
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['config:read', 'settings:read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['settings:read', 'settings:write'])]
     private ?string $appName = null;
 
     #[ORM\Column(length: 7, nullable: true)]
+    #[Groups(['settings:read', 'settings:write'])]
     private ?string $appColor = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['settings:read', 'settings:write'])]
     private ?string $appLogo = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['settings:read', 'settings:write'])]
     private ?string $appFavicon = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['settings:read', 'settings:write'])]
     private ?string $appDescription = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['settings:read', 'settings:write'])]
     private ?string $appTimezone = null;
 
     #[ORM\Column]
+    #[Groups(['config:read', 'config:write'])]
     private ?bool $enablePublic = false;
 
     #[ORM\Column]
+    #[Groups(['config:read', 'config:write'])]
     private ?bool $enableApi = false;
 
     #[ORM\Column]
+    #[Groups(['config:read', 'config:write'])]
     private ?bool $enableResetPassword = false;
 
     #[ORM\Column]
+    #[Groups(['config:read', 'config:write'])]
     private ?bool $enableRegister = false;
 
     #[ORM\ManyToOne]
+    #[Groups(['config:read', 'config:write'])]
     private ?Role $roleDefaultRegister = null;
 
     #[ORM\Column]
+    #[Groups(['config:read', 'config:write'])]
     private ?bool $enableProfileAvatar = false;
 
     #[ORM\Column]
+    #[Groups(['config:read', 'config:write'])]
     private ?bool $enableCookies = false;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['settings:read', 'settings:write'])]
     private ?string $senderEmail = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['settings:read', 'settings:write'])]
     private ?string $privacyText = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['settings:read', 'settings:write'])]
     private ?string $cookiesText = null;
 
     public function __toString(): string

@@ -2,6 +2,9 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
 use App\Entity\Enum\UserGender;
 use App\Repository\UserRepository;
 use Doctrine\DBAL\Types\Types;
@@ -9,6 +12,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
@@ -16,14 +20,32 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
 #[UniqueEntity(fields: ['email'], message: 'userEmailAlreadyExists')]
 #[ORM\HasLifecycleCallbacks]
+#[ApiResource(
+    shortName: 'User',
+    operations: [
+        new GetCollection(),
+        new Get(),
+    ],
+    normalizationContext: ['groups' => ['user:read']],
+)]
+#[ApiResource(
+    shortName: 'Admin',
+    operations: [
+        new GetCollection(uriTemplate: '/admins'),
+        new Get(uriTemplate: '/admins/{id}'),
+    ],
+    normalizationContext: ['groups' => ['admin:read']],
+)]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['user:read', 'admin:read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 180)]
+    #[Groups(['user:read', 'admin:read'])]
     private ?string $email = null;
 
     #[ORM\Column]
@@ -37,39 +59,62 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\ManyToOne(inversedBy: 'users')]
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\DisableAutoMapping]
+    #[Groups(['user:read', 'admin:read'])]
     private ?Role $role = null;
 
     #[ORM\Column(length: 255)]
+    #[Groups(['user:read', 'admin:read'])]
     private ?string $name = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['user:read', 'admin:read'])]
     private ?string $lastname = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[Groups(['user:read', 'admin:read'])]
     private ?\DateTime $birthdate = null;
 
     #[ORM\Column(enumType: UserGender::class, nullable: true)]
+    #[Groups(['user:read', 'admin:read'])]
     private ?UserGender $gender = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['user:read', 'admin:read'])]
     private ?string $phone = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['user:read', 'admin:read'])]
     private ?string $avatar = null;
 
     #[ORM\Column]
+    #[Groups(['user:read', 'admin:read'])]
     private ?bool $active = true;
 
     #[ORM\Column]
+    #[Groups(['user:read', 'admin:read'])]
     private ?bool $verified = true;
 
     #[ORM\Column]
     #[Assert\DisableAutoMapping]
+    #[Groups(['user:read', 'admin:read'])]
     private ?\DateTime $createdAt = null;
 
     public function __toString(): string
     {
         return $this->getFullName();
+    }
+
+    /**
+     * Session payload: CRC32C of the password hash (not the hash itself) and no plaintext password.
+     * Symfony 8 dropped UserInterface::eraseCredentials(); sensitive fields belong here.
+     */
+    public function __serialize(): array
+    {
+        $data = (array) $this;
+        $data["\0".self::class."\0password"] = hash('crc32c', (string) $this->password);
+        unset($data["\0".self::class."\0plainPassword"], $data["\0".self::class."\0sendWelcomeEmail"]);
+
+        return $data;
     }
 
     public function getId(): ?int
@@ -136,19 +181,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->sendWelcomeEmail = $sendWelcomeEmail;
 
         return $this;
-    }
-
-    /**
-     * Session payload: CRC32C of the password hash (not the hash itself) and no plaintext password.
-     * Symfony 8 dropped UserInterface::eraseCredentials(); sensitive fields belong here.
-     */
-    public function __serialize(): array
-    {
-        $data = (array) $this;
-        $data["\0".self::class."\0password"] = hash('crc32c', (string) $this->password);
-        unset($data["\0".self::class."\0plainPassword"], $data["\0".self::class."\0sendWelcomeEmail"]);
-
-        return $data;
     }
 
     public function getRole(): ?Role

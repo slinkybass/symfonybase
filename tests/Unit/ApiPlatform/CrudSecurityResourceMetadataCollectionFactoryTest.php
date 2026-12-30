@@ -52,6 +52,36 @@ final class CrudSecurityResourceMetadataCollectionFactoryTest extends TestCase
         self::assertSame("is_granted('ROLE_USER')", $operation->getSecurity());
     }
 
+    public function testMapsShortNameToCrudPermission(): void
+    {
+        $decorated = $this->createStub(ResourceMetadataCollectionFactoryInterface::class);
+        $decorated->method('create')->willReturnCallback(static function () {
+            $resource = (new ApiResource(shortName: 'Settings'))->withOperations(new Operations([new Get()]));
+            $collection = new ResourceMetadataCollection(\App\Entity\Config::class);
+            $collection[] = $resource;
+
+            return $collection;
+        });
+
+        $kernel = $this->createStub(KernelInterface::class);
+        $kernel->method('getProjectDir')->willReturn(dirname(__DIR__, 3));
+        $kernel->method('getEnvironment')->willReturn('test');
+
+        $factory = new CrudSecurityResourceMetadataCollectionFactory($decorated, new RolePermissions($kernel));
+        $operation = $factory->create(\App\Entity\Config::class)[0]->getOperations()?->getIterator()->current();
+        self::assertInstanceOf(HttpOperation::class, $operation);
+        self::assertSame("is_granted('crud_settings')", $operation->getSecurity());
+    }
+
+    public function testFallsBackToCrudWhenDetailPermissionIsMissing(): void
+    {
+        $factory = $this->factory(\App\Entity\Config::class, [new Get()]);
+
+        $operation = $factory->create(\App\Entity\Config::class)[0]->getOperations()?->getIterator()->current();
+        self::assertInstanceOf(HttpOperation::class, $operation);
+        self::assertSame("is_granted('crud_config')", $operation->getSecurity());
+    }
+
     public function testDeniesResourceWithoutMatchingCrud(): void
     {
         $factory = $this->factory(ApiOrphanItem::class, [new GetCollection()]);

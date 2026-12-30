@@ -1,6 +1,20 @@
 # JSON API
 
-The base exposes an opt-in JSON API on [API Platform](https://api-platform.com/) 5. Platform entities (`User`, `Role`, `Config`, `EmailTemplate`, `ApiToken`) are not published. A clone exposes a domain entity by adding `#[ApiResource]` and serialization groups.
+The base exposes an opt-in JSON API on [API Platform](https://api-platform.com/) 5. Platform wiring lives in `src/ApiPlatform/` (CRUD ACL, association ids, `User`/`Admin` scope, `Config`/`Settings` singleton). A clone publishes domain entities with `#[ApiResource]` and groups; it does not edit that folder or the platform entities.
+
+## Platform resources
+
+| Resource | CRUD key | Notes |
+| --- | --- | --- |
+| `GET`/`PATCH /api/config` | `crud_config` | Feature toggles. Same singleton row as Settings. |
+| `GET`/`PATCH /api/settings` | `crud_settings` | Branding. Same singleton row as Config. |
+| `GET /api/users` | `crud_user` | Non-admin users. Hidden when `enablePublic` is off. Read-only. Groups `user:read`. |
+| `GET /api/admins` | `crud_admin` | Admin users. Read-only. Groups `admin:read`. |
+| `GET /api/roles` | `crud_role` | Read-only. |
+
+`password` is never serialized. `EmailTemplate` and `ApiToken` are not API resources (admin / `POST /api/auth/token`). Shared `User` fields use both `user:read` and `admin:read`; a field for one side uses only that group. Associations serialize as ids.
+
+Operations without `security` map to `crud_<shortName>` (class name if omitted). If `detail`/`edit` ids are missing, the mapper falls back to `crud_<entity>`; otherwise access is denied. Several CRUDs on one entity use several `#[ApiResource(shortName: …)]`.
 
 ## Flags and routing
 
@@ -23,13 +37,16 @@ Content-Type: application/json
 {"email":"user@example.com","password":"…","name":"SPA"}
 ```
 
-Integrations use a service `User` and a token created in the admin CRUD (`crud_apiToken`). Permissions are those of the user's `Role`, not `ROLE_ADMIN`.
+Integrations use a service `User` and a token created in the admin CRUD (`crud_apiToken`) or minted with `POST /api/auth/token`. Permissions are those of the user's `Role`, not `ROLE_ADMIN`.
 
 ## Clone recipe
 
+On a clone, leave `src/ApiPlatform/`, `User`, `Role`, `Config`, and the factory alone. Product work stays in new files so a base merge stays small.
+
 1. Enable **Enable API** in Config.
 2. Create a token in admin or mint one with email/password.
-3. Mark the entity and groups. Doctrine `auto_mapping` applies `NotNull`/`Length`; extra CRUD rules (`NotBlank`, ranges, email…) belong on the entity as `#[Assert]`:
+3. Add a domain entity and its repository as new files under `src/Entity/` and `src/Repository/`. Do not add product columns to `User` / `Role` / `Config`; hang extra data off a related entity and publish that resource.
+4. Mark the entity and groups. Doctrine `auto_mapping` applies `NotNull`/`Length`; extra CRUD rules (`NotBlank`, ranges, email…) belong on the entity as `#[Assert]`:
 
 ```php
 #[ApiResource(
@@ -43,7 +60,8 @@ class Product
 }
 ```
 
-4. Keep a matching `ProductCrudController` in `Cruds/Project/` so `crud_product*` exists, then run `app:update-permissions`.
-5. Call `GET /api/products` with `Authorization: Bearer <token>`.
+5. Keep a matching `ProductCrudController` in `Cruds/Project/` so `crud_product*` exists, then run `app:update-permissions`. ACL is automatic from `shortName` / class name.
+6. Custom operations: set `security` on the operation. Product API controllers go in `src/Controller/Api/Project/`; providers, processors, and query extensions in `src/ApiPlatform/Project/`.
+7. Call `GET /api/products` with `Authorization: Bearer <token>`.
 
-If an operation has no `security` and no matching `crud_*` id, access is denied. Custom operations need `Permission` extras or an explicit `security` expression. Put clone API controllers, providers, and processors in `src/Controller/Api/Project/`. See [permissions](05-permissions.md) and [configuration](03-configuration.md).
+See [permissions](05-permissions.md), [configuration](03-configuration.md), and [getting started](01-getting-started.md).

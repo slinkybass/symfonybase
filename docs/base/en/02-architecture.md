@@ -17,7 +17,7 @@ src/
 │   ├── AuthController.php       # login / register / verify / reset password
 │   ├── PrivacyController.php    # /privacy and /cookies pages
 │   └── PublicController.php     # / (public home)
-├── Entity/                      # User, Role, Config, ApiToken, ResetPasswordRequest + Enum/UserGender
+├── Entity/                      # Platform model
 ├── EventListener/               # Doctrine entity listeners (config cache invalidation)
 ├── EventSubscriber/             # Locale, Media, ApiAccess, Access, InactiveUser, UserLogin
 ├── Field/                       # EasyAdmin-style field wrappers + FieldGenerator factory
@@ -26,7 +26,7 @@ src/
 ├── Repository/                  # AbstractRepository + entity repositories
 │   └── Filter/                  # Filter system: AbstractFilter + per-entity filter classes
 ├── Security/                    # AdminUserTrait + Permission helper + PermissionVoter + ApiTokenHandler
-├── ApiPlatform/                 # Maps API operations onto crud_* permissions
+├── ApiPlatform/                 # Platform API wiring; product providers/processors under ApiPlatform/Project/
 ├── Email/                       # EmailComposer, EmailCode, PlaceholderRenderer (DB content)
 ├── Service/                     # ConfigService, MailService, RolePermissions
 ├── Twig/

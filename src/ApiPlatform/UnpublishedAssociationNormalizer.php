@@ -16,7 +16,7 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
 /**
- * Serializes associations to non-resource entities as ids so clones can relate to `User`/`Role` without extra normalizers.
+ * Serializes resource associations as ids so clones can POST relations without IRIs.
  */
 final class UnpublishedAssociationNormalizer implements NormalizerInterface, DenormalizerInterface, NormalizerAwareInterface, DenormalizerAwareInterface
 {
@@ -114,12 +114,8 @@ final class UnpublishedAssociationNormalizer implements NormalizerInterface, Den
         $metadata = $this->em->getClassMetadata($class);
         $associations = [];
         foreach ($metadata->getAssociationMappings() as $field => $mapping) {
-            $target = $mapping['targetEntity'];
-            if ($this->resourceClassResolver->isResourceClass($target)) {
-                continue;
-            }
             $associations[$field] = [
-                'target' => $target,
+                'target' => $mapping['targetEntity'],
                 'toMany' => $metadata->isCollectionValuedAssociation($field),
             ];
         }
