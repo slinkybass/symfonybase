@@ -51,7 +51,7 @@ The Artgris config matrix:
 
 ## AccessSubscriber
 
-`src/EventSubscriber/AccessSubscriber.php`. Decides whether anonymous / authenticated users can hit certain public routes, based on [`AppConfig`](03-configuration.md) flags. Routes are grouped via private constants:
+`src/EventSubscriber/AccessSubscriber.php`. Runs only on the `main` firewall. Decides whether anonymous / authenticated users can hit certain public routes, based on [`AppConfig`](03-configuration.md) flags. Routes are grouped via private constants:
 
 | Group constant    | Routes                                                                    | Behavior                                                                   |
 | ----------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
@@ -67,7 +67,7 @@ When adding a route under any of these policies, register its name in the matchi
 
 ## InactiveUserSubscriber
 
-`src/EventSubscriber/InactiveUserSubscriber.php`. After login, an account can still be deactivated mid-session. On every main request (except the `logout` route) this subscriber checks `User::isActive()` and triggers `Security::logout(false)` if false, replacing the response.
+`src/EventSubscriber/InactiveUserSubscriber.php`. After login, an account can still be deactivated mid-session. On every `main` firewall request (except the `logout` route) this subscriber checks `User::isActive()` and triggers `Security::logout(false)` if false, replacing the response.
 
 ## UserLoginSubscriber
 

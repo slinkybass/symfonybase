@@ -3,16 +3,16 @@
 namespace App\EventSubscriber;
 
 use App\Service\ConfigService;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\Routing\RouterInterface;
-use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 /**
  * Request-time access rules: public/auth/register/reset/profile/privacy/cookies routes vs `AppConfig` and authentication.
  *
- * Runs only on the main request (priority 7). Extend the route name constants when adding routes under the same policy.
+ * Runs only on the main request of the `main` firewall (priority 7). Extend the route name constants when adding routes under the same policy.
  */
 final class AccessSubscriber
 {
@@ -41,7 +41,7 @@ final class AccessSubscriber
 
     public function __construct(
         private readonly RouterInterface $router,
-        private readonly AuthorizationCheckerInterface $authorizationChecker,
+        private readonly Security $security,
         private readonly ConfigService $configService,
     ) {
     }
@@ -57,6 +57,10 @@ final class AccessSubscriber
         }
 
         $request = $event->getRequest();
+        if ('main' !== $this->security->getFirewallConfig($request)?->getName()) {
+            return;
+        }
+
         $routeName = $request->attributes->get('_route');
 
         if (!\is_string($routeName) || $routeName === '') {
@@ -64,8 +68,8 @@ final class AccessSubscriber
         }
 
         $config = $this->configService->get();
-        $isLogged = $this->authorizationChecker->isGranted('IS_AUTHENTICATED');
-        $isAdmin = $this->authorizationChecker->isGranted('ROLE_ADMIN');
+        $isLogged = $this->security->isGranted('IS_AUTHENTICATED');
+        $isAdmin = $this->security->isGranted('ROLE_ADMIN');
         $redirect = null;
 
         if (in_array($routeName, self::PUBLIC_ROUTES, true)) {

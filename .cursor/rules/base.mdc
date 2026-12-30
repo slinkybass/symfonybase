@@ -165,7 +165,8 @@ Code norms and patterns by area (read once; avoid repeating the same points else
 
 - **`HttpKernel`** listeners: `#[AsEventListener]` with priority; **`$event->isMainRequest()`** if they mutate request/response (`LocaleSubscriber` 40, `MediaAccessSubscriber` 35, `MediaSubscriber` 30, `AccessSubscriber` 7, `InactiveUserSubscriber` 5).
 - Container parameters via **`#[Autowire('%…%')]`**, not extra definitions in `services.yaml`.
-- **`AccessSubscriber`:** route name lists (`PUBLIC_ROUTES`, `LOGIN_ROUTES`, …) plus **`PRIVACY_ROUTE`** / **`COOKIES_ROUTE`** constants; flags on `AppConfig`. When adding routes under the same policy, update those constants.
+- **`AccessSubscriber`:** only on the `main` firewall; route name lists (`PUBLIC_ROUTES`, `LOGIN_ROUTES`, …) plus **`PRIVACY_ROUTE`** / **`COOKIES_ROUTE`** constants; flags on `AppConfig`. When adding routes under the same policy, update those constants.
+- **`InactiveUserSubscriber`:** only on the `main` firewall; logout inactive `User` accounts except the `logout` route.
 - **`MediaAccessSubscriber`:** Artgris/UxMedia permissions after the `ROLE_ADMIN` floor in `access_control` (`^/file-manager`, `^/ux-media`). Full-page browse requires `media`; picker (`module=1`) does not. Rename/delete → `media_edit`; create folder (POST) → `media_folders`. Upload/crop are UI-only (`media_upload` in Twig) — not enforced here (field options may extend).
 - **`MediaSubscriber`:** Artgris directories from `file_manager` + `conf` query.
 - **`User::__serialize()`:** password hash replaced by `crc32c` in session; no `eraseCredentials()` (removed in Symfony 8).

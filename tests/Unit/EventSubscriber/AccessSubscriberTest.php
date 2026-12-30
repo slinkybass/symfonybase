@@ -8,27 +8,33 @@ use App\Repository\ConfigRepository;
 use App\Service\ConfigService;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
+use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Bundle\SecurityBundle\Security\FirewallConfig;
 use Symfony\Component\AssetMapper\AssetMapperInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\Routing\RouterInterface;
-use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Contracts\Cache\CacheInterface;
 
 final class AccessSubscriberTest extends TestCase
 {
     private RouterInterface&Stub $router;
-    private AuthorizationCheckerInterface&Stub $auth;
+    private Security&Stub $security;
     private AccessSubscriber $subscriber;
     private AppConfig $config;
+    private string $firewallName = 'main';
 
     protected function setUp(): void
     {
         $this->router = $this->createStub(RouterInterface::class);
-        $this->auth = $this->createStub(AuthorizationCheckerInterface::class);
+        $this->security = $this->createStub(Security::class);
         $this->config = new AppConfig();
+        $this->firewallName = 'main';
+        $this->security->method('getFirewallConfig')->willReturnCallback(
+            fn () => new FirewallConfig($this->firewallName, 'security.user_checker'),
+        );
 
         $cache = $this->createStub(CacheInterface::class);
         $cache->method('get')->willReturnCallback(fn () => $this->config);
@@ -40,7 +46,7 @@ final class AccessSubscriberTest extends TestCase
         );
 
         $this->router->method('generate')->willReturnCallback(static fn (string $name) => '/'.$name);
-        $this->subscriber = new AccessSubscriber($this->router, $this->auth, $configService);
+        $this->subscriber = new AccessSubscriber($this->router, $this->security, $configService);
     }
 
     public function testIgnoresSubRequests(): void
@@ -138,9 +144,36 @@ final class AccessSubscriberTest extends TestCase
         self::assertRedirect($event, '/home');
     }
 
+    public function testNonMainFirewallIsIgnored(): void
+    {
+        $this->firewallName = 'dev';
+        $this->config->enablePublic = false;
+        $this->authAs(logged: false, admin: false);
+        $event = $this->event('home');
+        $this->subscriber->onKernelRequest($event);
+        self::assertNull($event->getResponse());
+    }
+
+    public function testMissingFirewallConfigIsIgnored(): void
+    {
+        $security = $this->createStub(Security::class);
+        $cache = $this->createStub(CacheInterface::class);
+        $cache->method('get')->willReturnCallback(fn () => $this->config);
+        $subscriber = new AccessSubscriber($this->router, $security, new ConfigService(
+            $cache,
+            $this->createStub(ConfigRepository::class),
+            $this->createStub(AssetMapperInterface::class),
+        ));
+        $this->config->enablePublic = false;
+        $security->method('isGranted')->willReturn(false);
+        $event = $this->event('home');
+        $subscriber->onKernelRequest($event);
+        self::assertNull($event->getResponse());
+    }
+
     private function authAs(bool $logged, bool $admin): void
     {
-        $this->auth->method('isGranted')->willReturnCallback(
+        $this->security->method('isGranted')->willReturnCallback(
             static function (mixed $attribute) use ($logged, $admin): bool {
                 return match ($attribute) {
                     'IS_AUTHENTICATED' => $logged,

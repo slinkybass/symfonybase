@@ -51,7 +51,7 @@ La matriz de configuración de Artgris:
 
 ## AccessSubscriber
 
-`src/EventSubscriber/AccessSubscriber.php`. Decide si los usuarios anónimos o autenticados pueden acceder a ciertas rutas públicas, basándose en los flags de [`AppConfig`](03-configuration.md). Las rutas se agrupan mediante constantes privadas:
+`src/EventSubscriber/AccessSubscriber.php`. Solo se ejecuta en el firewall `main`. Decide si los usuarios anónimos o autenticados pueden acceder a ciertas rutas públicas, basándose en los flags de [`AppConfig`](03-configuration.md). Las rutas se agrupan mediante constantes privadas:
 
 | Constante de grupo | Rutas                                                                     | Comportamiento                                                              |
 | ------------------ | ------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
@@ -67,7 +67,7 @@ Al añadir una ruta bajo alguna de estas políticas, registra su nombre en la co
 
 ## InactiveUserSubscriber
 
-`src/EventSubscriber/InactiveUserSubscriber.php`. Tras el login, una cuenta puede desactivarse a mitad de sesión. En cada petición principal (excepto la ruta `logout`) este suscriptor comprueba `User::isActive()` y ejecuta `Security::logout(false)` si devuelve `false`, sustituyendo la respuesta.
+`src/EventSubscriber/InactiveUserSubscriber.php`. Tras el login, una cuenta puede desactivarse a mitad de sesión. En cada petición del firewall `main` (excepto la ruta `logout`) este suscriptor comprueba `User::isActive()` y ejecuta `Security::logout(false)` si devuelve `false`, sustituyendo la respuesta.
 
 ## UserLoginSubscriber
 
