@@ -2,7 +2,10 @@
 
 namespace App\Tests\Functional\Api;
 
+use App\Entity\ApiToken;
+use App\Security\Permission;
 use App\Service\ApiTokenService;
+use App\Service\RolePermissions;
 use App\Tests\Fixtures\Entity\ApiOrphanItem;
 use App\Tests\Fixtures\Entity\ApiTestItem;
 use App\Tests\Support\DatabaseTestTrait;
@@ -303,7 +306,7 @@ final class ApiAccessTest extends WebTestCase
 
     public function testAdminWithoutApiTokenPermissionIsDenied(): void
     {
-        $rolePermissions = static::getContainer()->get(\App\Service\RolePermissions::class);
+        $rolePermissions = static::getContainer()->get(RolePermissions::class);
         $keys = array_values(array_filter(
             $rolePermissions->getPermissions(),
             static fn (string $key) => $key !== 'crud_apiToken' && !str_starts_with($key, 'crud_apiToken_'),
@@ -316,6 +319,64 @@ final class ApiAccessTest extends WebTestCase
         $this->client->request('GET', '/admin/en/api-token');
 
         self::assertResponseStatusCodeSame(403);
+    }
+
+    public function testOwnApiTokenScopeHidesOtherUsersTokens(): void
+    {
+        $rolePermissions = static::getContainer()->get(RolePermissions::class);
+        $keys = array_values(array_filter(
+            $rolePermissions->getPermissions(),
+            static fn (string $key) => $key !== Permission::crudAction('apiToken', Permission::ACTION_ALL_USERS),
+        ));
+        $owner = $this->factory()->user($this->factory()->adminRole('Own tokens', $keys), 'own-token@example.test');
+        $other = $this->factory()->user($this->factory()->adminRole('All tokens'), 'other-token@example.test');
+        $this->factory()->config(enablePublic: true, enableApi: true);
+
+        $tokenService = static::getContainer()->get(ApiTokenService::class);
+        $tokenService->issue($owner, 'Mine');
+        $theirs = $tokenService->issue($other, 'Theirs');
+
+        $this->client->loginUser($owner);
+        $crawler = $this->client->request('GET', '/admin/en/api-token');
+        self::assertResponseIsSuccessful();
+        $html = (string) $this->client->getResponse()->getContent();
+        self::assertStringContainsString('Mine', $html);
+        self::assertStringNotContainsString('Theirs', $html);
+
+        $this->client->request('GET', '/admin/en/api-token/'.$theirs['token']->getId());
+        self::assertResponseStatusCodeSame(403);
+
+        $csrf = $crawler->filter('#action-confirmation-form input[name="token"]')->attr('value');
+        $this->client->request('POST', '/admin/en/api-token/'.$theirs['token']->getId().'/revoke', [
+            'token' => $csrf,
+        ]);
+        self::assertResponseStatusCodeSame(403);
+    }
+
+    public function testOwnApiTokenScopeCreatesTokenForCurrentUser(): void
+    {
+        $rolePermissions = static::getContainer()->get(RolePermissions::class);
+        $keys = array_values(array_filter(
+            $rolePermissions->getPermissions(),
+            static fn (string $key) => $key !== Permission::crudAction('apiToken', Permission::ACTION_ALL_USERS),
+        ));
+        $owner = $this->factory()->user($this->factory()->adminRole('Own tokens', $keys), 'own-create@example.test');
+        $this->factory()->config(enablePublic: true, enableApi: true);
+
+        $this->client->loginUser($owner);
+        $crawler = $this->client->request('GET', '/admin/en/api-token/new');
+        self::assertResponseIsSuccessful();
+        $this->client->submit($crawler->selectButton('Save')->form([
+            'ApiToken' => [
+                'name' => 'Own create',
+            ],
+        ]));
+
+        self::assertResponseRedirects();
+        $em = static::getContainer()->get('doctrine')->getManager();
+        $token = $em->getRepository(ApiToken::class)->findOneBy(['name' => 'Own create']);
+        self::assertInstanceOf(ApiToken::class, $token);
+        self::assertSame($owner->getId(), $token->getUser()?->getId());
     }
 
     private function persistItem(string $name, ?string $secret): ApiTestItem

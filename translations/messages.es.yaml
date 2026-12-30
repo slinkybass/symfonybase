@@ -249,6 +249,7 @@ entities:
             data: Datos del token
         actions:
             revoke: Revocar
+            allUsers: Incluir ajenos
         fields:
             user: Usuario
             name: Nombre

@@ -36,6 +36,7 @@ Permission ids are stored and used with underscore notation end-to-end (`crud_us
 | `crud_<entity>`               | `crud_user`             | Existence of `UserCrudController.php`       |
 | `crud_<entity>_<action>`      | `crud_user_edit`        | Auto-generated for `new/detail/edit/delete` |
 | `crud_<entity>_<extraAction>` | `crud_user_impersonate` | `Permission::EXTRA_CRUD_ACTIONS`            |
+|                               | `crud_apiToken_allUsers` | list every token; without it `crud_apiToken` is own tokens only |
 | `<custom>`                    | `media_upload`          | `Permission::EXTRA_PERMISSIONS`             |
 
 Identifiers are normalized by splitting on `_`, lowercasing the first letter of each segment, and rejoining: `DemoEntity` → `demoEntity`, `config_Edit` → `config_edit`. This preserves multi-word camelCase entities.

@@ -17,6 +17,7 @@ final class Permission
 
     public const ACTION_IMPERSONATE = 'impersonate';
     public const ACTION_REVOKE = 'revoke';
+    public const ACTION_ALL_USERS = 'allUsers';
 
     public const MEDIA = 'media';
     public const MEDIA_TREE = 'media_tree';
@@ -43,6 +44,7 @@ final class Permission
         ],
         'apiToken' => [
             self::ACTION_REVOKE,
+            self::ACTION_ALL_USERS,
         ],
     ];
 

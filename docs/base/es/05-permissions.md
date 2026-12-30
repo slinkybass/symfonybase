@@ -36,6 +36,7 @@ Los ids de permisos se almacenan y se usan de extremo a extremo con guiones bajo
 | `crud_<entity>`               | `crud_user`             | Existencia de `UserCrudController.php`                 |
 | `crud_<entity>_<action>`      | `crud_user_edit`        | Generado automáticamente para `new/detail/edit/delete` |
 | `crud_<entity>_<extraAction>` | `crud_user_impersonate` | `Permission::EXTRA_CRUD_ACTIONS`                       |
+|                               | `crud_apiToken_allUsers` | lista los tokens de todos; sin él, `crud_apiToken` es solo los propios |
 | `<custom>`                    | `media_upload`          | `Permission::EXTRA_PERMISSIONS`                        |
 
 Los identificadores se normalizan dividiendo por `_`, poniendo en minúscula la primera letra de cada segmento y volviendo a unir: `DemoEntity` → `demoEntity`, `config_Edit` → `config_edit`. Esto preserva las entidades camelCase de varias palabras.

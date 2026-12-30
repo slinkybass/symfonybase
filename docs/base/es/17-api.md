@@ -12,7 +12,7 @@ La base expone una API JSON opt-in sobre [API Platform](https://api-platform.com
 
 ## Tokens
 
-`App\Entity\ApiToken` guarda `tokenHash` de un `User`. El secreto en claro se muestra una sola vez (flash de admin o respuesta del mint). `ApiTokenHandler` rechaza tokens revocados o caducados y cuentas inactivas o no verificadas. En admin se revoca un token vivo (`crud_apiToken_revoke`); borrar solo está permitido tras la revocación.
+`App\Entity\ApiToken` guarda `tokenHash` de un `User`. El secreto en claro se muestra una sola vez (flash de admin o respuesta del mint). `ApiTokenHandler` rechaza tokens revocados o caducados y cuentas inactivas o no verificadas. En admin se revoca un token vivo (`crud_apiToken_revoke`); borrar solo está permitido tras la revocación. `crud_apiToken` limita el CRUD a los tokens del usuario actual; `crud_apiToken_allUsers` muestra los de todos.
 
 Emisión:
 

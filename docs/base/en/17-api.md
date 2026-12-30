@@ -12,7 +12,7 @@ The base exposes an opt-in JSON API on [API Platform](https://api-platform.com/)
 
 ## Tokens
 
-`App\Entity\ApiToken` stores `tokenHash` for a `User`. The plaintext secret is shown once (admin flash or mint response). `ApiTokenHandler` rejects revoked, expired, inactive, and unverified accounts. Admin revokes a live token (`crud_apiToken_revoke`); delete is allowed only after revocation.
+`App\Entity\ApiToken` stores `tokenHash` for a `User`. The plaintext secret is shown once (admin flash or mint response). `ApiTokenHandler` rejects revoked, expired, inactive, and unverified accounts. Admin revokes a live token (`crud_apiToken_revoke`); delete is allowed only after revocation. `crud_apiToken` scopes the CRUD to the current user's tokens; `crud_apiToken_allUsers` lists every token.
 
 Mint:
 

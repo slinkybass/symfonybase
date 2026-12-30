@@ -5,15 +5,24 @@ namespace App\Controller\Admin\Cruds;
 use App\Controller\Admin\AbstractCrudController;
 use App\Entity\ApiToken;
 use App\Field\FieldGenerator;
+use App\Repository\Filter\ApiToken as ApiTokenFilter;
 use App\Security\Permission;
 use App\Service\ApiTokenService;
 use App\Service\ConfigService;
 use App\Service\RolePermissions;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\QueryBuilder;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminRoute;
+use EasyCorp\Bundle\EasyAdminBundle\Collection\FieldCollection;
+use EasyCorp\Bundle\EasyAdminBundle\Collection\FilterCollection;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
+use EasyCorp\Bundle\EasyAdminBundle\Config\KeyValueStore;
+use EasyCorp\Bundle\EasyAdminBundle\Context\AdminContext;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\SearchDto;
+use EasyCorp\Bundle\EasyAdminBundle\Orm\EntityRepository;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
@@ -48,6 +57,7 @@ class ApiTokenCrudController extends AbstractCrudController
 
     public function configureFields(string $pageName): iterable
     {
+        $canSeeAll = $this->canSeeAllTokens();
         $dataPanel = FieldGenerator::panel($this->transEntitySection())
             ->setIcon('key');
         $user = FieldGenerator::user('user')
@@ -70,7 +80,9 @@ class ApiTokenCrudController extends AbstractCrudController
             ->setLabel($this->transEntityField('tokenHash'));
 
         if ($this->isIndex()) {
-            yield $user;
+            if ($canSeeAll) {
+                yield $user;
+            }
             yield $name;
             yield $expiresAt;
             yield $lastUsedAt;
@@ -87,10 +99,23 @@ class ApiTokenCrudController extends AbstractCrudController
             yield $tokenHash->setColumns(3);
         } elseif ($this->isNew()) {
             yield $dataPanel;
-            yield $user;
+            if ($canSeeAll) {
+                yield $user;
+            }
             yield $name;
             yield $expiresAt;
         }
+    }
+
+    public function createIndexQueryBuilder(SearchDto $searchDto, EntityDto $entityDto, FieldCollection $fields, FilterCollection $filters): QueryBuilder
+    {
+        $qb = $this->container->get(EntityRepository::class)->createQueryBuilder($searchDto, $entityDto, $fields, $filters);
+
+        if (!$this->canSeeAllTokens()) {
+            (new ApiTokenFilter\UserFilter($this->user()))->apply($qb);
+        }
+
+        return $qb;
     }
 
     public function configureActions(Actions $actions): Actions
@@ -117,6 +142,16 @@ class ApiTokenCrudController extends AbstractCrudController
         return $actions;
     }
 
+    public function createEntity(string $entityFqcn): ApiToken
+    {
+        $token = new ApiToken();
+        if (!$this->canSeeAllTokens()) {
+            $token->setUser($this->user());
+        }
+
+        return $token;
+    }
+
     public function persistEntity(EntityManagerInterface $entityManager, $entityInstance): void
     {
         if (!$entityInstance instanceof ApiToken) {
@@ -137,11 +172,28 @@ class ApiTokenCrudController extends AbstractCrudController
 
     public function deleteEntity(EntityManagerInterface $entityManager, $entityInstance): void
     {
-        if ($entityInstance instanceof ApiToken && !$entityInstance->isRevoked()) {
-            throw new AccessDeniedException();
+        if ($entityInstance instanceof ApiToken) {
+            $this->denyUnlessOwnToken($entityInstance);
+            if (!$entityInstance->isRevoked()) {
+                throw new AccessDeniedException();
+            }
         }
 
         parent::deleteEntity($entityManager, $entityInstance);
+    }
+
+    public function detail(AdminContext $context): KeyValueStore|Response
+    {
+        $this->denyUnlessOwnToken($context->getEntity()->getInstance());
+
+        return parent::detail($context);
+    }
+
+    public function delete(AdminContext $context): KeyValueStore|Response
+    {
+        $this->denyUnlessOwnToken($context->getEntity()->getInstance());
+
+        return parent::delete($context);
     }
 
     #[AdminRoute('/{id}/revoke', name: 'revoke', options: ['methods' => ['POST']])]
@@ -150,6 +202,8 @@ class ApiTokenCrudController extends AbstractCrudController
         if (!$this->isGranted($this->permissionCrudAction(Permission::ACTION_REVOKE))) {
             throw new AccessDeniedException();
         }
+
+        $this->denyUnlessOwnToken($apiToken);
 
         $csrfToken = $request->request->has('token') ? (string) $request->request->get('token') : null;
         if (!$this->isCsrfTokenValid('ea-delete', $csrfToken)) {
@@ -163,5 +217,21 @@ class ApiTokenCrudController extends AbstractCrudController
         }
 
         return $this->redirect($this->adminUrl()->setController(self::class)->setAction(Action::INDEX)->generateUrl());
+    }
+
+    private function canSeeAllTokens(): bool
+    {
+        return $this->hasPermissionCrudAction(Permission::ACTION_ALL_USERS);
+    }
+
+    private function denyUnlessOwnToken(mixed $entity): void
+    {
+        if ($this->canSeeAllTokens()) {
+            return;
+        }
+
+        if (!$entity instanceof ApiToken || $entity->getUser()?->getId() !== $this->user()->getId()) {
+            throw new AccessDeniedException();
+        }
     }
 }
