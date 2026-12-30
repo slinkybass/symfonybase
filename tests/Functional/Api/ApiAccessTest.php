@@ -93,6 +93,20 @@ final class ApiAccessTest extends WebTestCase
         self::assertStringContainsString('Alpha', $encoded);
         self::assertStringNotContainsString('hidden', $encoded);
         self::assertStringNotContainsString('secret', $encoded);
+        $request = $this->client->getRequest();
+        self::assertFalse($request->hasSession(true) && $request->getSession()->isStarted());
+    }
+
+    public function testInvalidBearerIsUnauthorized(): void
+    {
+        $this->factory()->config(enableApi: true);
+
+        $this->client->request('GET', '/api/api_test_items', server: [
+            'HTTP_ACCEPT' => 'application/json',
+            'HTTP_AUTHORIZATION' => 'Bearer '.str_repeat('ab', 32),
+        ]);
+
+        self::assertResponseStatusCodeSame(401);
     }
 
     public function testMintRejectsInactiveUser(): void
@@ -217,6 +231,7 @@ final class ApiAccessTest extends WebTestCase
         $payload = json_decode((string) $this->client->getResponse()->getContent(), true, 512, \JSON_THROW_ON_ERROR);
         self::assertIsArray($payload);
         self::assertSame('Kit', $payload['info']['title'] ?? null);
+        self::assertSame('bearer', $payload['components']['securitySchemes']['Bearer']['scheme'] ?? null);
     }
 
     public function testAdminTokenCrudSmoke(): void
