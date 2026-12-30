@@ -2,6 +2,7 @@
 
 namespace App\EventSubscriber;
 
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -10,6 +11,7 @@ use Symfony\Component\HttpKernel\Event\RequestEvent;
  * Resolves `Request::setLocale()` from session `_locale`, optionally primed by `_locale` in route attributes or query.
  *
  * `$locales` is a pipe-separated allow-list from configuration (priority 40, main request only).
+ * Runs only on the `main` firewall so JSON routes stay stateless.
  */
 final class LocaleSubscriber
 {
@@ -17,6 +19,7 @@ final class LocaleSubscriber
     private readonly array $locales;
 
     public function __construct(
+        private readonly Security $security,
         #[Autowire('%kernel.default_locale%')]
         private readonly string $defaultLocale,
         #[Autowire('%locales%')]
@@ -36,6 +39,9 @@ final class LocaleSubscriber
         }
 
         $request = $event->getRequest();
+        if ('main' !== $this->security->getFirewallConfig($request)?->getName()) {
+            return;
+        }
 
         if (!$request->hasSession()) {
             return;
