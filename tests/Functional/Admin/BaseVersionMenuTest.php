@@ -30,6 +30,6 @@ final class BaseVersionMenuTest extends WebTestCase
         $this->client->request('GET', '/admin/en');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.sidebar-base-version', 'Base '.$version);
+        self::assertSelectorTextContains('.sidebar-base-version', 'v'.$version);
     }
 }
