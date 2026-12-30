@@ -1,0 +1,76 @@
+{% set darkMode = app.request.cookies.get('colorScheme') == 'dark' %}
+{% set bsTheme = darkMode ? 'dark' : 'light' %}
+
+<!DOCTYPE html>
+<html
+    lang="{{ app.request.locale }}"
+    data-turbo="{{ enable_turbo|default(false) ? 'true' : 'false' }}"
+    data-bs-theme="{{ bsTheme }}"
+    style="color-scheme: {{ bsTheme }}"
+    data-bs-navbar-position="vertical">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+        {% set page_title_text %}{% block page_title %}{% endblock %}{% endset %}
+        <title>{{ appConfig.appName }} - {{ page_title_text|striptags|trim }}</title>
+        {% block page_robots %}{% endblock %}
+        {% block page_description %}
+            {% if appConfig.appDescription %}
+                <meta name="description" content="{{ appConfig.appDescription }}">
+            {% endif %}
+        {% endblock %}
+        {% block page_open_graph %}
+            {% set og_title = page_title_text|striptags|trim %}
+            {% set og_title = og_title ? appConfig.appName ~ ' - ' ~ og_title : appConfig.appName %}
+            <meta property="og:title" content="{{ og_title }}">
+            {% if appConfig.appDescription %}
+                <meta property="og:description" content="{{ appConfig.appDescription }}">
+            {% endif %}
+            {% if appConfig.appLogo %}
+                <meta property="og:image" content="{{ absolute_url(appConfig.appLogo) }}">
+            {% endif %}
+        {% endblock %}
+        {% block head_favicon %}
+            <link rel="shortcut icon" href="{{ asset(appConfig.appFavicon) }}">
+        {% endblock %}
+        {% block importmap %}
+            {{ importmap('app') }}
+            {{ importmap('public') }}
+            {{ include('layout/_flash_messages.html.twig') }}
+            {% set hexColor = appConfig.appColor %}
+            <style>
+                :root, [data-bs-theme="light"], [data-bs-theme="dark"] {
+                    --tblr-primary: {{ hexColor }} !important;
+                }
+            </style>
+        {% endblock %}
+        {% block css %}{% endblock %}
+    </head>
+
+    {% block body %}
+        <body id="{% block body_id %}{% endblock %}" class="{% block body_class %}{% endblock %}" {% block body_attr %}{% endblock %}>
+            <div class="page {% block page_class %}{% endblock %}">
+                {% block header %}
+                    {{ include('layout/_navbar.html.twig') }}
+                {% endblock %}
+
+                {% block page_body %}
+                    <main class="page-body">
+                        <div class="{% block container_class %}container-xl{% endblock %}">
+                            {% block main %}{% endblock %}
+                        </div>
+                    </main>
+                {% endblock %}
+
+                {% block footer %}
+                    {{ include('layout/_footer.html.twig') }}
+                {% endblock %}
+            </div>
+
+            {{ include('layout/_cookie_banner.html.twig') }}
+        </body>
+    {% endblock %}
+
+    {% block js %}{% endblock %}
+</html>

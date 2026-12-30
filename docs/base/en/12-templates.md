@@ -26,16 +26,21 @@ templates/
 │   ├── user.html.twig
 │   ├── userAvatar.html.twig
 │   └── userIndexSelf.html.twig
+├── layout/                      # Front chrome (Tabler, branding, theme, navbar)
+│   ├── base.html.twig
+│   ├── _navbar.html.twig
+│   ├── _footer.html.twig
+│   ├── _flash_messages.html.twig
+│   └── _cookie_banner.html.twig
 ├── mails/                       # Email HTML chrome (content in DB)
 │   ├── base.html.twig
 │   └── db_body.html.twig
 ├── privacy/                     # /privacy and /cookies pages
 │   ├── cookies.html.twig
 │   └── privacy.html.twig
-├── public/                      # Public site (typical clone glue: home / layout)
+├── public/                      # Public site (typical clone glue: home)
 │   ├── home.html.twig
-│   ├── includes/
-│   └── layout/
+│   └── profile/
 ├── project/                     # Product views when cloning (empty in the starter)
 └── bundles/                     # Bundle overrides
     ├── EasyAdminBundle/         # Layout, menu, flash messages, login, CRUD pages, fields, components

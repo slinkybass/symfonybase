@@ -1,5 +1,5 @@
 {# @var ea \EasyCorp\Bundle\EasyAdminBundle\Provider\AdminContextProvider #}
-{% extends "public/layout/base.html.twig" %}
+{% extends 'layout/base.html.twig' %}
 {% trans_default_domain ea() ? ea().i18n.translationDomain : (translation_domain is defined ? translation_domain ?? 'messages') %}
 
 {% block page_class 'page-center' %}

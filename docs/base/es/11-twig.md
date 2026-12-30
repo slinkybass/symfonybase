@@ -76,7 +76,8 @@ Añade el filtro Twig `json_decode` que envuelve la función PHP `json_decode()`
 - `templates/admin/` — páginas exclusivas de administración (`home`, `media`).
 - `templates/auth/` — plantillas de login, registro y restablecimiento de contraseña.
 - `templates/privacy/` — páginas de privacidad y cookies.
-- `templates/public/` — `home.html.twig` más los parciales compartidos de `layout/` e `includes/`.
+- `templates/layout/` — chrome del front (`base`, navbar, pie, flashes, cookies). Lo extienden las páginas públicas, auth y privacidad. EasyAdmin conserva su propio layout.
+- `templates/public/` — `home.html.twig` y perfil.
 - `templates/field/` — plantillas de campos personalizados de EasyAdmin / formulario.
 - `templates/mails/` — chrome HTML de correo (`base`, `db_body`); el contenido va en BD (ver [email](14-email.md)).
 - `templates/bundles/` — sobrescrituras de EasyAdmin / Artgris / UxMedia (ver [templates](12-templates.md)).

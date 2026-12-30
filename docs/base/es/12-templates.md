@@ -26,16 +26,21 @@ templates/
 │   ├── user.html.twig
 │   ├── userAvatar.html.twig
 │   └── userIndexSelf.html.twig
+├── layout/                      # Chrome del front (Tabler, marca, tema, navbar)
+│   ├── base.html.twig
+│   ├── _navbar.html.twig
+│   ├── _footer.html.twig
+│   ├── _flash_messages.html.twig
+│   └── _cookie_banner.html.twig
 ├── mails/                       # Chrome HTML de correo (contenido en BD)
 │   ├── base.html.twig
 │   └── db_body.html.twig
 ├── privacy/                     # Páginas /privacy y /cookies
 │   ├── cookies.html.twig
 │   └── privacy.html.twig
-├── public/                      # Sitio público (goma típica al clonar: home / layout)
+├── public/                      # Sitio público (goma típica al clonar: home)
 │   ├── home.html.twig
-│   ├── includes/
-│   └── layout/
+│   └── profile/
 ├── project/                     # Vistas del producto al clonar (vacío en el starter)
 └── bundles/                     # Sobrescrituras de bundles
     ├── EasyAdminBundle/         # Layout, menú, mensajes flash, login, páginas CRUD, campos, componentes

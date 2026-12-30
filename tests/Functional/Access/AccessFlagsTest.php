@@ -37,5 +37,6 @@ final class AccessFlagsTest extends WebTestCase
         $this->client->request('GET', '/');
 
         self::assertResponseIsSuccessful();
+        self::assertStringContainsString('nav-link-title', (string) $this->client->getResponse()->getContent());
     }
 }

@@ -108,7 +108,7 @@ Misma idea de capas que el JS:
 - `assets/css/base/` es CSS de plataforma (tema Jost/Tabler, color-scheme, utils, fixes de UI, overrides de vendors, estilos EasyAdmin).
 - `assets/css/project/` es CSS de producto al clonar (`app` / `admin` / `public`; vacíos en el starter).
 
-EasyAdmin carga `app` y `admin` mediante `DashboardController::configureAssets()`; el sitio público carga `app` y `public` desde `templates/public/layout/`.
+EasyAdmin carga `app` y `admin` mediante `DashboardController::configureAssets()`; las páginas front cargan `app` y `public` desde `templates/layout/`.
 
 ## Añadir un nuevo plugin de campo
 

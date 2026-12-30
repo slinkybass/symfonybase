@@ -108,7 +108,7 @@ Same layering idea as JS:
 - `assets/css/base/` is platform CSS (Jost/Tabler theme, color-scheme, utils, UI fixes, vendor overrides, EasyAdmin styles).
 - `assets/css/project/` is product CSS when cloning (`app` / `admin` / `public`; empty in the starter).
 
-EasyAdmin pulls `app` and `admin` via `DashboardController::configureAssets()`; the public site loads `app` and `public` from `templates/public/layout/`.
+EasyAdmin pulls `app` and `admin` via `DashboardController::configureAssets()`; front pages load `app` and `public` from `templates/layout/`.
 
 ## Adding a new field plugin
 
