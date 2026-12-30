@@ -14,6 +14,7 @@ Single configuration row stored in the `config` table (`src/Entity/Config.php`).
 
 - App identity: `appName`, `appColor`, `appLogo`, `appFavicon`, `appDescription`, `appTimezone`, `senderEmail`.
 - Public-area toggles: `enablePublic`, `enableResetPassword`, `enableRegister`, `enableProfileAvatar`, `enableCookies`.
+- API toggle: `enableApi` (independent of `enablePublic`; see [JSON API](17-api.md)).
 - `roleDefaultRegister` — `ManyToOne` to `Role` used when a public visitor registers.
 - Free HTML blocks: `privacyText`, `cookiesText`.
 

@@ -11,6 +11,7 @@ Human docs: platform under `docs/base/` (overview + `en/`/`es/`); product under
 
 On a **clone**, put product work under `**/project/**` (assets JS/CSS, templates,
 `translations/project/messages.*.yaml` for `entities.*` / product copy,
+`Controller/Admin/Cruds/Project/`, `Controller/Api/Project/`,
 `docs/project/`, `AGENTS.project.md`, `.cursor/rules/project.mdc`). Leave
 platform paths alone except deliberate glue (root `README.md`, thin root
 `AGENTS.md` / `CLAUDE.md`, `DashboardController`, public home, `.env*`).
@@ -26,10 +27,11 @@ Default assumptions unless the task says otherwise:
 - UI: server-rendered Twig; admin via EasyAdmin (`App\Controller\Admin\…`)
 - Auth: Security form login + SymfonyCasts verify/reset; app permissions via
   `Permission` / `PermissionVoter` / `RolePermissions`
+- JSON API: API Platform 5, opt-in `#[ApiResource]` + groups, Bearer `ApiToken`,
+  gated by `enableApi`. Follow the clone recipe in `docs/base/en/17-api.md`.
 
-If a task is ambiguous about a *new* surface (e.g. JSON API vs Twig page), ask.
-If you cannot ask, state the assumption and pick the smallest option that fits
-this stack (Twig + existing patterns), not a greenfield scaffold.
+If a task is ambiguous about a *new* surface (JSON API vs Twig page), prefer
+the existing Twig/EasyAdmin patterns unless the request is clearly the JSON API.
 
 ## Adding features: Flex, not hand-wiring
 

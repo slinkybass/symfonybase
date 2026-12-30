@@ -21,6 +21,7 @@ final class ConfigServiceTest extends TestCase
 
         self::assertSame('Symfony Base', $config->appName);
         self::assertFalse($config->enablePublic);
+        self::assertFalse($config->enableApi);
         self::assertFalse($config->enableRegister);
         self::assertFalse($config->enableResetPassword);
         self::assertNull($config->roleDefaultRegisterId);
@@ -36,6 +37,7 @@ final class ConfigServiceTest extends TestCase
         $db = new Config();
         $db->setAppName('Kit');
         $db->setEnablePublic(true);
+        $db->setEnableApi(true);
         $db->setEnableRegister(true);
         $db->setRoleDefaultRegister($role);
 
@@ -43,6 +45,7 @@ final class ConfigServiceTest extends TestCase
 
         self::assertSame('Kit', $config->appName);
         self::assertTrue($config->enablePublic);
+        self::assertTrue($config->enableApi);
         self::assertTrue($config->enableRegister);
         self::assertSame(42, $config->roleDefaultRegisterId);
     }

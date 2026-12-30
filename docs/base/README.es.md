@@ -180,6 +180,7 @@ La documentación técnica está [organizada por idioma](../README.md).
 | Correo electrónico (`MailService`, plantillas transaccionales)       | [14-email.md](es/14-email.md)                       |
 | Internacionalización                                                 | [15-i18n.md](es/15-i18n.md)                         |
 | Comandos de consola                                                  | [16-console.md](es/16-console.md)                   |
+| API JSON (API Platform, tokens, receta del clon)                     | [17-api.md](es/17-api.md)                           |
 
 ## Convenciones
 

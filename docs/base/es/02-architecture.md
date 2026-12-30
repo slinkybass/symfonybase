@@ -13,18 +13,20 @@ src/
 │   │   ├── AbstractCrudController.php
 │   │   └── DashboardController.php
 │   ├── AdminController.php      # Rutas de administración no-CRUD (p. ej. /media)
+│   ├── Api/                     # Controladores de la API JSON (emisión de token); producto en Api/Project/
 │   ├── AuthController.php       # login / registro / verificación / recuperación de contraseña
 │   ├── PrivacyController.php    # Páginas /privacy y /cookies
 │   └── PublicController.php     # / (portada pública)
-├── Entity/                      # User, Role, Config, ResetPasswordRequest + Enum/UserGender
+├── Entity/                      # User, Role, Config, ApiToken, ResetPasswordRequest + Enum/UserGender
 ├── EventListener/               # Entity listeners de Doctrine (invalidación de caché de config)
-├── EventSubscriber/             # Locale, Media, Access, InactiveUser, UserLogin
+├── EventSubscriber/             # Locale, Media, ApiAccess, Access, InactiveUser, UserLogin
 ├── Field/                       # Wrappers de campos estilo EasyAdmin + factoría FieldGenerator
 ├── Form/                        # FormGenerator + formularios de auth/registro/contraseña + Form\Type
 ├── Model/                       # DTO AppConfig (configuración en caché)
 ├── Repository/                  # AbstractRepository + repositorios por entidad
 │   └── Filter/                  # Sistema de filtros: AbstractFilter + clases de filtro por entidad
-├── Security/                    # AdminUserTrait + helper Permission + PermissionVoter + centinela VirtualPermission
+├── Security/                    # AdminUserTrait + helper Permission + PermissionVoter + ApiTokenHandler
+├── ApiPlatform/                 # Asigna operaciones API a permisos crud_*
 ├── Email/                       # EmailComposer, EmailCode, PlaceholderRenderer (contenido en BD)
 ├── Service/                     # ConfigService, MailService, RolePermissions
 ├── Twig/

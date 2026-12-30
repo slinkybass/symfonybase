@@ -14,6 +14,7 @@ Fila de configuración única almacenada en la tabla `config` (`src/Entity/Confi
 
 - Identidad de la app: `appName`, `appColor`, `appLogo`, `appFavicon`, `appDescription`, `appTimezone`, `senderEmail`.
 - Toggles del área pública: `enablePublic`, `enableResetPassword`, `enableRegister`, `enableProfileAvatar`, `enableCookies`.
+- Toggle de API: `enableApi` (independiente de `enablePublic`; ver [API JSON](17-api.md)).
 - `roleDefaultRegister` — `ManyToOne` hacia `Role`, utilizado cuando un visitante público se registra.
 - Bloques HTML libres: `privacyText`, `cookiesText`.
 

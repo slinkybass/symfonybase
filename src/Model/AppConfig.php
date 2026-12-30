@@ -16,6 +16,7 @@ final class AppConfig
     public string $appDescription = 'Created with Symfony';
     public string $appTimezone = 'Europe/Madrid';
     public bool $enablePublic = false;
+    public bool $enableApi = false;
     public bool $enableResetPassword = false;
     public bool $enableRegister = false;
     public ?int $roleDefaultRegisterId = null;

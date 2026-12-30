@@ -180,6 +180,7 @@ Technical documentation organized [by locale](../README.md).
 | Email (`MailService`, transactional templates)       | [14-email.md](en/14-email.md)                       |
 | Internationalization                                 | [15-i18n.md](en/15-i18n.md)                         |
 | Console commands                                     | [16-console.md](en/16-console.md)                   |
+| JSON API (API Platform, tokens, clone recipe)        | [17-api.md](en/17-api.md)                           |
 
 ## Conventions
 

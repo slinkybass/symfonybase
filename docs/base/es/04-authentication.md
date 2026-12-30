@@ -8,8 +8,10 @@ La autenticación se construye sobre el componente de seguridad estándar de Sym
 
 - Hashers de contraseña: `auto` para `PasswordAuthenticatedUserInterface` (coste reducido en `when@test`).
 - Proveedor: `app_user_provider` basado en `App\Entity\User.email`.
-- Firewall único `main` con `lazy: true`, `form_login` (`login_path` / `check_path` ambos en `login`, `enable_csrf: true`), `login_throttling` (5 intentos / 1 minuto), `logout` en `/logout` (`enable_csrf: true`), `remember_me` y `switch_user: { role: ROLE_ADMIN }` para suplantación de identidad.
+- Firewall `api` (`^/api`, stateless) autentica `Authorization: Bearer` mediante `ApiTokenHandler`. Firewall `main` con `lazy: true`, `form_login` (`login_path` / `check_path` ambos en `login`, `enable_csrf: true`), `login_throttling` (5 intentos / 1 minuto), `logout` en `/logout` (`enable_csrf: true`), `remember_me` y `switch_user: { role: ROLE_ADMIN }` para suplantación de identidad.
+- Emisión de token JSON y `enableApi`: [API JSON](17-api.md).
 - `access_control` (todos con `%env(REQUIRED_SCHEME)%`):
+    - `^/api/auth/token` es público; el resto de `^/api` exige autenticación.
     - `^/admin`, `^/file-manager`, `^/ux-media` requieren `ROLE_ADMIN`.
     - `^/` solo exige el canal.
 

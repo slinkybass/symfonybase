@@ -23,7 +23,7 @@ This starter is meant to be **cloned**; apps typically pull base updates via a m
 | Layer | Where | Who writes |
 | --- | --- | --- |
 | Platform | `assets/js/{shell,base,fields}`, `assets/css/base`, Auth/Security/Field/…, base CRUDs, `templates/bundles`, `messages.*.yaml`, `docs/base/` (incl. `en/`/`es/`/`images/`), `docs/Demo/`, `AGENTS.base.md`, `.cursor/rules/base.mdc`, … | Base repo / merge from base |
-| Product (`project`) | `assets/js/project/`, `assets/css/project/`, `templates/project/`, `translations/project/messages.*.yaml`, `Controller/Admin/Cruds/Project/`, `docs/project/`, `AGENTS.project.md`, `.cursor/rules/project.mdc` | Clone only |
+| Product (`project`) | `assets/js/project/`, `assets/css/project/`, `templates/project/`, `translations/project/messages.*.yaml`, `Controller/Admin/Cruds/Project/`, `Controller/Api/Project/`, `docs/project/`, `AGENTS.project.md`, `.cursor/rules/project.mdc` | Clone only |
 | Glue | Root `README.md`, root `AGENTS.md` / `CLAUDE.md` (thin loaders), `DashboardController`, public home, `.env*` | Clone may override; conflicts expected |
 
 - Root `VERSION` is the base commit count (platform). Clones inherit it on merge; do not edit it on a product branch.
@@ -85,14 +85,16 @@ src/
 │   │   ├── AbstractCrudController.php   # EasyAdmin base: $em + translator + ConfigService + RolePermissions via constructor; adminUrl()/request() via container; Config, Settings, Admin…
 │   │   └── DashboardController.php
 │   ├── AdminController.php     # Admin entry point (not an entity CRUD)
+│   ├── Api/                    # JSON token mint (`POST /api/auth/token`); product under Api/Project/
 │   ├── AuthController.php      # Login, register, verify-email, reset-password (SymfonyCasts traits + repos/filters)
 │   ├── PrivacyController.php   # Legal/cookies pages gated by Config
 │   ├── ProfileController.php   # Public profile for the authenticated user (not admin)
 │   └── PublicController.php    # Public home route
 ├── Email/                      # EmailComposer, EmailCode, PlaceholderRenderer (content in DB)
-├── Entity/                     # Persisted model: User, Role, Config, EmailTemplate, ResetPasswordRequest; Enum/UserGender
+├── Entity/                     # Persisted model: User, Role, Config, EmailTemplate, ApiToken, ResetPasswordRequest; Enum/UserGender
 ├── EventListener/              # Doctrine entity listener: config cache invalidation (ConfigCacheListener)
-├── EventSubscriber/            # Locale (40), MediaAccess (35), Media/Artgris dirs (30), Access via route lists + privacy/cookies constants (7), InactiveUser (5), UserLogin (security.interactive_login)
+├── EventSubscriber/            # Locale (40), MediaAccess (35), Media/Artgris dirs (30), ApiAccess (10), Access via route lists + privacy/cookies constants (7), InactiveUser (5), UserLogin (security.interactive_login)
+├── ApiPlatform/                # Default-deny map of API operations onto crud_*
 ├── Field/                      # EasyAdmin wrappers + FieldGenerator; plugin traits in Field/Trait/ (FieldTrait)
 ├── Form/                       # FormGenerator (forms outside EA), auth/register/password types, RegistrationForm…
 ├── Model/
@@ -100,9 +102,10 @@ src/
 ├── Repository/
 │   ├── Filter/                 # Composable filters per entity (User/, Role/, EmailTemplate/), OrderFilter, enums ComparisonOperator / OrderDirection
 │   ├── AbstractRepository.php  # Shared API: filter, filterOne, filterFirst, filterCount, filterExists, filterPaginated, applyFilters
-│   └── *Repository.php         # UserRepository (+ PasswordUpgraderInterface), RoleRepository, ConfigRepository, EmailTemplateRepository, ResetPasswordRequestRepository
+│   └── *Repository.php         # UserRepository (+ PasswordUpgraderInterface), RoleRepository, ConfigRepository, EmailTemplateRepository, ApiTokenRepository, ResetPasswordRequestRepository
 ├── Security/
 │   ├── AdminUserTrait.php      # user(): User in controllers under ^/admin
+│   ├── ApiTokenHandler.php     # Bearer token hash → User (stateless firewall api)
 │   ├── Permission.php          # Ids and EXTRA_PERMISSIONS, EXTRA_CRUD_ACTIONS, DISABLED_CRUD_ACTIONS registries
 │   ├── VirtualPermission.php   # DENY sentinel to hide in EasyAdmin without a persisted permission
 │   └── Voter/
@@ -129,6 +132,7 @@ src/
 | `Config` | `config` | In **DB / Doctrine** an optional **ManyToOne** to `Role` remains on persisted **`roleDefaultRegister`** (EasyAdmin forms and `Config` entity). Cached DTO `AppConfig` uses **`roleDefaultRegisterId`** (see Rules → Configuration). Logical singleton via `ConfigRepository::filterFirst()` + `ConfigService`. |
 | `ResetPasswordRequest` | `resetPasswordRequest` | Required **ManyToOne** `User`. Implements `ResetPasswordRequestInterface` + SymfonyCasts trait. |
 | `EmailTemplate` | `email_template` | Typed email content (`code`+`locale` unique). Optional **ManyToOne** to another `EmailTemplate` as layout (`isLayout`). Defaults: `app:create-email-templates`. |
+| `ApiToken` | `api_token` | Persistent API credential: required **ManyToOne** `User`, lookup by unique `tokenHash`. Plaintext shown once. |
 
 **`AppConfig` (not an entity):** runtime/cache materialized view; for the default registration role exposes **`roleDefaultRegisterId` (`?int`)**, derived from `Config::getRoleDefaultRegister()` id, so Doctrine entities/proxies are not serialized inside `CacheInterface`.
 
@@ -163,13 +167,14 @@ Code norms and patterns by area (read once; avoid repeating the same points else
 
 ### HTTP subscribers & access
 
-- **`HttpKernel`** listeners: `#[AsEventListener]` with priority; **`$event->isMainRequest()`** if they mutate request/response (`LocaleSubscriber` 40, `MediaAccessSubscriber` 35, `MediaSubscriber` 30, `AccessSubscriber` 7, `InactiveUserSubscriber` 5).
+- **`HttpKernel`** listeners: `#[AsEventListener]` with priority; **`$event->isMainRequest()`** if they mutate request/response (`LocaleSubscriber` 40, `MediaAccessSubscriber` 35, `MediaSubscriber` 30, `ApiAccessSubscriber` 10, `AccessSubscriber` 7, `InactiveUserSubscriber` 5).
 - Container parameters via **`#[Autowire('%…%')]`**, not extra definitions in `services.yaml`.
 - **`AccessSubscriber`:** only on the `main` firewall; route name lists (`PUBLIC_ROUTES`, `LOGIN_ROUTES`, …) plus **`PRIVACY_ROUTE`** / **`COOKIES_ROUTE`** constants; flags on `AppConfig`. When adding routes under the same policy, update those constants.
 - **`InactiveUserSubscriber`:** only on the `main` firewall; logout inactive `User` accounts except the `logout` route.
 - **`MediaAccessSubscriber`:** Artgris/UxMedia permissions after the `ROLE_ADMIN` floor in `access_control` (`^/file-manager`, `^/ux-media`). Full-page browse requires `media`; picker (`module=1`) does not. Rename/delete → `media_edit`; create folder (POST) → `media_folders`. Upload/crop are UI-only (`media_upload` in Twig) — not enforced here (field options may extend).
 - **`MediaSubscriber`:** Artgris directories from `file_manager` + `conf` query.
 - **`User::__serialize()`:** password hash replaced by `crc32c` in session; no `eraseCredentials()` (removed in Symfony 8).
+- **API:** firewall `api` is stateless (`^/api`); `enableApi` off → 404 JSON. Do not put `#[ApiResource]` on platform entities (`User`, `Role`, `Config`, `EmailTemplate`, `ApiToken`). Operations without `security` map to `crud_*`; missing CRUD id → deny.
 
 ### Forms & fields
 

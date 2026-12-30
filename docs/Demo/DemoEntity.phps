@@ -2,25 +2,34 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
 use App\Entity\Enum\UserGender;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'demoEntity')]
+#[ApiResource(
+    normalizationContext: ['groups' => ['demo:read']],
+    denormalizationContext: ['groups' => ['demo:write']],
+)]
 class DemoEntity
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['demo:read'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\Length(max: 255)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $text = null;
 
     #[ORM\Column(length: 255)]
+    #[Groups(['demo:read', 'demo:write'])]
     private ?string $textRequired = null;
 
     #[ORM\Column(length: 255, nullable: true)]

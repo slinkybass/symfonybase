@@ -13,18 +13,20 @@ src/
 │   │   ├── AbstractCrudController.php
 │   │   └── DashboardController.php
 │   ├── AdminController.php      # Non-CRUD admin routes (e.g. /media)
+│   ├── Api/                     # JSON API controllers (token mint); product under Api/Project/
 │   ├── AuthController.php       # login / register / verify / reset password
 │   ├── PrivacyController.php    # /privacy and /cookies pages
 │   └── PublicController.php     # / (public home)
-├── Entity/                      # User, Role, Config, ResetPasswordRequest + Enum/UserGender
+├── Entity/                      # User, Role, Config, ApiToken, ResetPasswordRequest + Enum/UserGender
 ├── EventListener/               # Doctrine entity listeners (config cache invalidation)
-├── EventSubscriber/             # Locale, Media, Access, InactiveUser, UserLogin
+├── EventSubscriber/             # Locale, Media, ApiAccess, Access, InactiveUser, UserLogin
 ├── Field/                       # EasyAdmin-style field wrappers + FieldGenerator factory
 ├── Form/                        # FormGenerator + auth/registration/password forms + Form\Type
 ├── Model/                       # AppConfig DTO (cached configuration)
 ├── Repository/                  # AbstractRepository + entity repositories
 │   └── Filter/                  # Filter system: AbstractFilter + per-entity filter classes
-├── Security/                    # AdminUserTrait + Permission helper + PermissionVoter + VirtualPermission sentinel
+├── Security/                    # AdminUserTrait + Permission helper + PermissionVoter + ApiTokenHandler
+├── ApiPlatform/                 # Maps API operations onto crud_* permissions
 ├── Email/                       # EmailComposer, EmailCode, PlaceholderRenderer (DB content)
 ├── Service/                     # ConfigService, MailService, RolePermissions
 ├── Twig/

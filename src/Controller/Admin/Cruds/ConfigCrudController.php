@@ -69,6 +69,9 @@ class ConfigCrudController extends AbstractCrudController
             ->isSwitch($isForm)
             ->setHtmlAttribute('data-hf-child', 'enablePublic')
             ->displayIf($isForm || $isEnablePublic);
+        $enableApi = FieldGenerator::switch('enableApi')
+            ->setLabel($this->transEntityField('enableApi'))
+            ->isSwitch($isForm);
 
         /*** Privacy ***/
         $privacyPanel = FieldGenerator::panel($this->transEntitySection('privacy'))
@@ -88,6 +91,7 @@ class ConfigCrudController extends AbstractCrudController
         yield $enableRegister;
         yield $roleDefaultRegister;
         yield $enableProfileAvatar;
+        yield $enableApi;
         yield $privacyPanel;
         yield $enableCookies;
     }

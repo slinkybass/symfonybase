@@ -108,6 +108,7 @@ final class DashboardController extends AbstractDashboardController
         $permissionConfig = Permission::crud('config');
         $permissionEmailTemplate = Permission::crud('emailTemplate');
         $permissionDemoEntity = Permission::crud('demoEntity');
+        $permissionApiToken = Permission::crud('apiToken');
         if ($config->enablePublic) {
             $userItems[] = MenuItem::linkTo(Cruds\UserCrudController::class, $this->translator->trans('entities.user.plural'), 'user')->setPermission($permissionUser);
             $userItemsAvailable[] = $this->isGranted($permissionUser);
@@ -116,6 +117,8 @@ final class DashboardController extends AbstractDashboardController
         $userItemsAvailable[] = $this->isGranted($permissionAdmin);
         $userItems[] = MenuItem::linkTo(Cruds\RoleCrudController::class, $this->translator->trans('entities.role.plural'), 'lock')->setPermission($permissionRole);
         $userItemsAvailable[] = $this->isGranted($permissionRole);
+        $userItems[] = MenuItem::linkTo(Cruds\ApiTokenCrudController::class, $this->translator->trans('entities.apiToken.plural'), 'key')->setPermission($permissionApiToken);
+        $userItemsAvailable[] = $this->isGranted($permissionApiToken);
         if (count(array_filter($userItemsAvailable)) <= 1) {
             yield from $userItems;
         } else {

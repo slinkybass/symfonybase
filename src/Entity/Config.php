@@ -37,6 +37,9 @@ class Config
     private ?bool $enablePublic = false;
 
     #[ORM\Column]
+    private ?bool $enableApi = false;
+
+    #[ORM\Column]
     private ?bool $enableResetPassword = false;
 
     #[ORM\Column]
@@ -150,6 +153,18 @@ class Config
     public function setEnablePublic(bool $enablePublic): static
     {
         $this->enablePublic = $enablePublic;
+
+        return $this;
+    }
+
+    public function isEnableApi(): ?bool
+    {
+        return $this->enableApi;
+    }
+
+    public function setEnableApi(bool $enableApi): static
+    {
+        $this->enableApi = $enableApi;
 
         return $this;
     }

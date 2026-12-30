@@ -7,6 +7,7 @@ Symfony kernel events drive cross-cutting behavior. HTTP listeners use `#[AsEven
 | `LocaleSubscriber`       | `kernel.request`             | 40       |
 | `MediaAccessSubscriber`  | `kernel.request`             | 35       |
 | `MediaSubscriber`        | `kernel.request`             | 30       |
+| `ApiAccessSubscriber`    | `kernel.request`             | 10       |
 | `AccessSubscriber`       | `kernel.request`             | 7        |
 | `InactiveUserSubscriber` | `kernel.request`             | 5        |
 | `UserLoginSubscriber`    | `security.interactive_login` | 0        |
@@ -48,6 +49,10 @@ The Artgris config matrix:
 | `public_images`        | `public/media`        | image |
 | `public_config_images` | `public/media/config` | image |
 | `public_user_images`   | `public/media/user`   | image |
+
+## ApiAccessSubscriber
+
+`src/EventSubscriber/ApiAccessSubscriber.php`. When `AppConfig.enableApi` is false, any main request on the `api` firewall (including `/api/docs` and `/api/auth/token`) is short-circuited with 404 `application/problem+json`. See [JSON API](17-api.md).
 
 ## AccessSubscriber
 

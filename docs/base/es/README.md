@@ -35,6 +35,7 @@ Otros idiomas: ver el [hub de documentación](../../README.md). Overview del sta
 14. [Email](14-email.md)
 15. [Internacionalización](15-i18n.md)
 16. [Comandos de consola](16-console.md)
+17. [API JSON](17-api.md)
 
 ## Convenciones
 

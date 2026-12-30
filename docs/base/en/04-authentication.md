@@ -8,8 +8,10 @@ Authentication is built on stock Symfony Security plus SymfonyCasts **reset-pass
 
 - Password hashers: `auto` for `PasswordAuthenticatedUserInterface` (cost reduced in `when@test`).
 - Provider: `app_user_provider` based on `App\Entity\User.email`.
-- Single firewall `main` with `lazy: true`, `form_login` (`login_path` / `check_path` both `login`, `enable_csrf: true`), `login_throttling` (5 attempts / 1 minute), `logout` on `/logout` (`enable_csrf: true`), `remember_me`, and `switch_user: { role: ROLE_ADMIN }` for impersonation.
+- Firewall `api` (`^/api`, stateless) authenticates `Authorization: Bearer` via `ApiTokenHandler`. Firewall `main` with `lazy: true`, `form_login` (`login_path` / `check_path` both `login`, `enable_csrf: true`), `login_throttling` (5 attempts / 1 minute), `logout` on `/logout` (`enable_csrf: true`), `remember_me`, and `switch_user: { role: ROLE_ADMIN }` for impersonation.
+- JSON token mint and `enableApi`: [JSON API](17-api.md).
 - `access_control` (all with `%env(REQUIRED_SCHEME)%`):
+    - `^/api/auth/token` is public; other `^/api` routes require authentication.
     - `^/admin`, `^/file-manager`, `^/ux-media` require `ROLE_ADMIN`.
     - `^/` requires the channel only.
 

@@ -78,9 +78,11 @@ final class EntityFactory
         ?Role $roleDefaultRegister = null,
         ?string $privacyText = null,
         ?string $cookiesText = null,
+        bool $enableApi = false,
     ): Config {
         $config = new Config();
         $config->setEnablePublic($enablePublic);
+        $config->setEnableApi($enableApi);
         $config->setEnableRegister($enableRegister);
         $config->setEnableResetPassword($enableResetPassword);
         $config->setEnableCookies($enableCookies);

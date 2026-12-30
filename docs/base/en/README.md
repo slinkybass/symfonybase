@@ -35,6 +35,7 @@ Other locales: see the [documentation hub](../../README.md). Starter overview: [
 14. [Email](14-email.md)
 15. [Internationalization](15-i18n.md)
 16. [Console commands](16-console.md)
+17. [JSON API](17-api.md)
 
 ## Conventions
 

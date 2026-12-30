@@ -5,6 +5,12 @@ framework:
     # Note that the session will be started ONLY if you read or write from it.
     session: true
 
+    rate_limiter:
+        api_token_mint:
+            policy: sliding_window
+            limit: 5
+            interval: '1 minute'
+
     #esi: true
     #fragments: true
 
@@ -15,3 +21,7 @@ when@test:
             storage_factory_id: session.storage.factory.mock_file
         cache:
             app: cache.adapter.array
+            pools:
+                # Persist limiter state across kernel boots/resets so mint throttling can be tested.
+                cache.rate_limiter:
+                    adapter: cache.adapter.filesystem

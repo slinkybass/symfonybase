@@ -6,6 +6,7 @@ app:
         updated: The item has been updated successfully.
         deleted: The item has been deleted successfully.
         confirm_delete: Are you sure you want to delete this item? This action cannot be undone.
+        apiTokenCreatedTitle: API token generated
     auth:
         userDeactivated: Your account is deactivated.
         userUnverified: Your email address is not confirmed. Check your inbox and click the link we sent you.
@@ -169,6 +170,7 @@ entities:
             privacy: GDPR data
         fields:
             enablePublic: Enable public area
+            enableApi: Enable API
             enableResetPassword: Enable password reset
             enableRegister: Enable user registration
             roleDefaultRegister: Default role for registration
@@ -240,6 +242,21 @@ entities:
             media_upload: Upload files
             media_edit: Edit files
             media_folders: Create folders
+    apiToken:
+        singular: API token
+        plural: API tokens
+        sections:
+            data: Token data
+        actions:
+            revoke: Revoke
+        fields:
+            user: User
+            name: Name
+            tokenHash: Hash
+            expiresAt: Expires
+            lastUsedAt: Last used
+            createdAt: Created at
+            revokedAt: Revoked
     emailTemplate:
         singular: Email template
         plural: Email templates

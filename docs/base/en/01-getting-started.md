@@ -19,6 +19,8 @@ Frontend libraries and entry points: see `importmap.php`.
 - `Symfony\UX\Translator\UxTranslatorBundle`
 - `SymfonyCasts\Bundle\ResetPassword\SymfonyCastsResetPasswordBundle`
 - `SymfonyCasts\Bundle\VerifyEmail\SymfonyCastsVerifyEmailBundle`
+- `ApiPlatform\Symfony\Bundle\ApiPlatformBundle`
+- `Nelmio\CorsBundle\NelmioCorsBundle`
 
 ## Environment
 
@@ -35,6 +37,7 @@ Defaults live in `.env` (overridable with `.env.local`):
 | `LOCALES`                 | Pipe-separated allow-list, e.g. `es\|en` (see [i18n](15-i18n.md))       |
 | `DEFAULT_URI`             | Used for URL generation in CLI commands                                 |
 | `APP_SHARE_DIR`           | Filesystem path used as share folder (`var/share` by default)           |
+| `CORS_ALLOW_ORIGIN`       | Regex of allowed CORS origins for `^/api`                               |
 
 ## Install and bootstrap
 
@@ -53,7 +56,7 @@ The dashboard lives at `/admin/{_locale}` (`DashboardController`); the public ho
 
 When building an app on a clone (and merging base updates):
 
-- Put product work under **`project` islands**: `assets/js/project/`, `assets/css/project/`, `templates/project/`, `translations/project/messages.*.yaml` (same `messages` domain; e.g. domain `entities.*`), CRUDs in `src/Controller/Admin/Cruds/Project/` (`App\Controller\Admin\Cruds\Project`), product docs in `docs/project/`, and product agent notes in `AGENTS.project.md` / `.cursor/rules/project.mdc`.
+- Put product work under **`project` islands**: `assets/js/project/`, `assets/css/project/`, `templates/project/`, `translations/project/messages.*.yaml` (same `messages` domain; e.g. domain `entities.*`), CRUDs in `src/Controller/Admin/Cruds/Project/` (`App\Controller\Admin\Cruds\Project`), custom API controllers/providers in `src/Controller/Api/Project/`, product docs in `docs/project/`, and product agent notes in `AGENTS.project.md` / `.cursor/rules/project.mdc`.
 - Treat the rest of the platform as read-only except deliberate glue: root `README.md` (product face), thin root `AGENTS.md` / `CLAUDE.md`, `DashboardController` (menu), public home, `.env*`.
 - Starter overview: [`docs/base/`](../README.md). Technical platform docs: `docs/base/en/` / `docs/base/es/`. Platform agent guide: `AGENTS.base.md` / `.cursor/rules/base.mdc`. Do not put product docs or product AI rules under those paths.
 - Add domain entities/repos as new files; avoid reformatting platform files on the product branch.

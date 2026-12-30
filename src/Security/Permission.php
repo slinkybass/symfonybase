@@ -16,6 +16,7 @@ final class Permission
     public const CRUD = 'crud';
 
     public const ACTION_IMPERSONATE = 'impersonate';
+    public const ACTION_REVOKE = 'revoke';
 
     public const MEDIA = 'media';
     public const MEDIA_TREE = 'media_tree';
@@ -40,6 +41,9 @@ final class Permission
         'user' => [
             self::ACTION_IMPERSONATE,
         ],
+        'apiToken' => [
+            self::ACTION_REVOKE,
+        ],
     ];
 
     /** @var array<string, list<string>> */
@@ -55,6 +59,9 @@ final class Permission
             Action::DETAIL,
             Action::EDIT,
             Action::DELETE,
+        ],
+        'apiToken' => [
+            Action::EDIT,
         ],
     ];
 

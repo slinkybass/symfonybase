@@ -35,6 +35,9 @@ final class RolePermissions
         '/src/Controller/Admin/Cruds/Project',
     ];
 
+    /** Extra CRUD scan path used only by the test kernel (API fixture resources). */
+    private const TEST_CRUD_PATH = '/tests/Fixtures/Cruds';
+
     /**
      * Standard CRUD actions generated for every detected entity.
      */
@@ -208,7 +211,7 @@ final class RolePermissions
         $permissions = [];
         $disabled = Permission::disabledCrudKeys();
 
-        foreach (self::CRUD_PATHS as $relativePath) {
+        foreach ($this->crudPaths() as $relativePath) {
             $absolutePath = $this->kernel->getProjectDir().rtrim($relativePath, '/');
 
             if (!is_dir($absolutePath)) {
@@ -248,6 +251,19 @@ final class RolePermissions
         }
 
         return $permissions;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function crudPaths(): array
+    {
+        $paths = self::CRUD_PATHS;
+        if ('test' === $this->kernel->getEnvironment()) {
+            $paths[] = self::TEST_CRUD_PATH;
+        }
+
+        return $paths;
     }
 
     /**

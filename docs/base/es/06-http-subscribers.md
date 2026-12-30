@@ -7,6 +7,7 @@ Los eventos del kernel de Symfony gestionan el comportamiento transversal. Los l
 | `LocaleSubscriber`       | `kernel.request`             | 40        |
 | `MediaAccessSubscriber`  | `kernel.request`             | 35        |
 | `MediaSubscriber`        | `kernel.request`             | 30        |
+| `ApiAccessSubscriber`    | `kernel.request`             | 10        |
 | `AccessSubscriber`       | `kernel.request`             | 7         |
 | `InactiveUserSubscriber` | `kernel.request`             | 5         |
 | `UserLoginSubscriber`    | `security.interactive_login` | 0         |
@@ -48,6 +49,10 @@ La matriz de configuración de Artgris:
 | `public_images`        | `public/media`        | image |
 | `public_config_images` | `public/media/config` | image |
 | `public_user_images`   | `public/media/user`   | image |
+
+## ApiAccessSubscriber
+
+`src/EventSubscriber/ApiAccessSubscriber.php`. Si `AppConfig.enableApi` es falso, cualquier petición principal del firewall `api` (incluidos `/api/docs` y `/api/auth/token`) se corta con 404 `application/problem+json`. Ver [API JSON](17-api.md).
 
 ## AccessSubscriber
 

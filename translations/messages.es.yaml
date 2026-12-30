@@ -6,6 +6,7 @@ app:
         updated: El elemento se ha actualizado correctamente.
         deleted: El elemento se ha eliminado correctamente.
         confirm_delete: ¿Seguro que quieres eliminar este elemento? Esta acción no se puede deshacer.
+        apiTokenCreatedTitle: Token API generado
     auth:
         userDeactivated: Tu cuenta está desactivada.
         userUnverified: Tu cuenta de email no está confirmada. Revisa tu bandeja de entrada y haz clic en el enlace que te hemos enviado.
@@ -169,6 +170,7 @@ entities:
             privacy: Datos de RGPD
         fields:
             enablePublic: Habilitar zona pública
+            enableApi: Habilitar API
             enableResetPassword: Habilitar restablecimiento de contraseña
             enableRegister: Habilitar registro de usuarios
             roleDefaultRegister: Rol por defecto para el registro
@@ -240,6 +242,21 @@ entities:
             media_upload: Subir archivos
             media_edit: Editar archivos
             media_folders: Crear carpetas
+    apiToken:
+        singular: Token API
+        plural: Tokens API
+        sections:
+            data: Datos del token
+        actions:
+            revoke: Revocar
+        fields:
+            user: Usuario
+            name: Nombre
+            tokenHash: Hash
+            expiresAt: Caduca
+            lastUsedAt: Último uso
+            createdAt: Fecha de alta
+            revokedAt: Revocado
     emailTemplate:
         singular: Plantilla de email
         plural: Plantillas de emails

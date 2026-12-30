@@ -50,6 +50,7 @@ final readonly class ConfigService
             $config->appDescription = $dbConfig->getAppDescription() ?? $config->appDescription;
             $config->appTimezone = $dbConfig->getAppTimezone() ?? $config->appTimezone;
             $config->enablePublic = $dbConfig->isEnablePublic() ?? $config->enablePublic;
+            $config->enableApi = $dbConfig->isEnableApi() ?? $config->enableApi;
             $config->enableResetPassword = $dbConfig->isEnableResetPassword() ?? $config->enableResetPassword;
             $config->enableRegister = $dbConfig->isEnableRegister() ?? $config->enableRegister;
             $config->roleDefaultRegisterId = $dbConfig->getRoleDefaultRegister()?->getId() ?? $config->roleDefaultRegisterId;
