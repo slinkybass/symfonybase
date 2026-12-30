@@ -294,7 +294,6 @@ final class ApiAccessTest extends WebTestCase
         self::assertStringContainsString('/api-token/'.$id.'/revoke', $indexHtml);
         $hash = $token->getTokenHash();
         self::assertNotNull($hash);
-        self::assertStringContainsString($token->getTokenHashPreview(), $indexHtml);
         self::assertStringNotContainsString($hash, $indexHtml);
         $csrf = $crawler->filter('#action-confirmation-form input[name="token"]')->attr('value');
         self::assertNotEmpty($csrf);

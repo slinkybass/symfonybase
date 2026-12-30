@@ -76,8 +76,6 @@ class ApiTokenCrudController extends AbstractCrudController
             ->setLabel($this->transEntityField('createdAt'));
         $revokedAt = FieldGenerator::datetime('revokedAt')
             ->setLabel($this->transEntityField('revokedAt'));
-        $tokenHash = FieldGenerator::text('tokenHashPreview')
-            ->setLabel($this->transEntityField('tokenHash'));
 
         if ($this->isIndex()) {
             if ($canSeeAll) {
@@ -87,16 +85,14 @@ class ApiTokenCrudController extends AbstractCrudController
             yield $expiresAt;
             yield $lastUsedAt;
             yield $revokedAt;
-            yield $tokenHash;
         } elseif ($this->isDetail()) {
             yield $dataPanel;
             yield $user;
             yield $name;
             yield $expiresAt;
-            yield $createdAt->setColumns(3);
-            yield $lastUsedAt->setColumns(3);
-            yield $revokedAt->setColumns(3);
-            yield $tokenHash->setColumns(3);
+            yield $createdAt->setColumns(4);
+            yield $lastUsedAt->setColumns(4);
+            yield $revokedAt->setColumns(4);
         } elseif ($this->isNew()) {
             yield $dataPanel;
             if ($canSeeAll) {

@@ -253,7 +253,6 @@ entities:
         fields:
             user: User
             name: Name
-            tokenHash: Hash
             expiresAt: Expires
             lastUsedAt: Last used
             createdAt: Created at

@@ -96,12 +96,6 @@ class ApiToken
         return $this;
     }
 
-    /** First 8 hex chars of `tokenHash`, for admin identification. */
-    public function getTokenHashPreview(): string
-    {
-        return null === $this->tokenHash ? '' : substr($this->tokenHash, 0, 8).'…';
-    }
-
     public function getExpiresAt(): ?\DateTimeImmutable
     {
         return $this->expiresAt;
