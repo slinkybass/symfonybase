@@ -458,9 +458,15 @@ function createActionConfirmationModals() {
                         return;
                     }
 
-                    // Case 4: GET action with href
+                    // Case 4: POST via the shared CSRF form (custom POST actions such as revoke)
                     const href = sanitizeUrl(actionElement.getAttribute("href"));
                     if (href) {
+                        const form = document.querySelector("#action-confirmation-form");
+                        if (form) {
+                            form.setAttribute("action", href);
+                            form.submit();
+                            return;
+                        }
                         window.location.href = href;
                     }
                 },
